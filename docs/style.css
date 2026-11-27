@@ -1,4 +1,4 @@
-:root { --accent: #21724e; --gris: #64748b; --fond: #f8fafc; --bord: #e2e8f0; }
+:root { --accent: #5e00f8; --gris: #64748b; --fond: #f8fafc; --bord: #e2e8f0; }
 * { box-sizing: border-box; }
 body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #fff; }
 a { color: var(--accent); text-decoration: none; }
@@ -14,10 +14,15 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .hero { text-align: center; padding: 16px 0 8px; }
 .hero h1 { font-size: 2.3rem; margin: 40px 0 20px; }
 .lead { font-size: 1.08rem; color: #334155; max-width: 720px; margin: 0 auto 28px; }
-.band { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; max-width: 640px; margin: 0 auto 28px; padding: 14px 18px; border: 1px solid var(--accent); border-radius: 10px; background: #f0f8f4; font-size: .98rem; }
+.band { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; max-width: 640px; margin: 0 auto 28px; padding: 14px 18px; border: 1px solid var(--accent); border-radius: 10px; background: #f5efff; font-size: .98rem; }
 .band strong { color: var(--accent); }
-.tiles { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
-.tiles li { border: 1px solid var(--bord); border-left: 4px solid var(--accent); border-radius: 6px; padding: 12px 14px; background: #fff; }
+.tiles { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.tiles li { border: 1px solid var(--bord); border-radius: 10px; padding: 22px 16px 18px; background: #fff; text-align: center; }
+.ico { display: block; margin: 0 auto 14px; color: #111827; }
+.ico svg { width: 80px; height: 80px; }
+h2.svc { display: flex; align-items: center; gap: 12px; }
+h2.svc .ico { margin: 0; flex: none; }
+h2.svc .ico svg { width: 36px; height: 36px; }
 .tiles p { margin: 4px 0 0; font-size: .95rem; color: #334155; }
 .card { padding: 12px 14px; margin-bottom: 8px; border: 1px solid var(--bord); border-radius: 8px; background: var(--fond); }
 .card p { margin: 4px 0 0; }
@@ -35,7 +40,7 @@ button, .btn { background: var(--accent); color: #fff; border: 0; padding: 10px 
 .form textarea { min-height: 140px; }
 .hp { position: absolute; left: -9999px; }
 main p, main li { text-align: justify; hyphens: auto; }
-main .band, main .band span, main .hero p, main .cta p, main .meta, main .small, main .tiles li, main .tiles p { text-align: left; hyphens: none; }
+main .band, main .band span, main .hero p, main .cta p, main .meta, main .small, main .tiles li, main .tiles p { text-align: center; hyphens: none; }
 main .hero p, main .band span, main .cta p { text-align: center; }
 .foot { margin-top: 48px; padding: 20px 0; border-top: 1px solid var(--bord); color: var(--gris); font-size: .9rem; text-align: center; }
 .foot p { margin: 4px 0; text-align: center; }

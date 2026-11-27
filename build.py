@@ -16,6 +16,19 @@ NAV = [("services", "Services"), ("a-propos", "À propos"), ("blog", "Blog"), ("
 PIED = [("contact", "Contact"), ("blog", "Blog"), ("mentions-legales", "Mentions légales"), ("confidentialite", "Confidentialité")]
 e = html.escape
 
+# Pictogrammes (SVG maison, remplissage = currentColor)
+ICONES = {
+    "bulles": '<path d="M26 26h30a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-2l3 8-11-8H26a6 6 0 0 1-6-6V32a6 6 0 0 1 6-6z"/><path d="M10 8h34a6 6 0 0 1 6 6v20a6 6 0 0 1-6 6H26l-12 9 2-9h-6a6 6 0 0 1-6-6V14a6 6 0 0 1 6-6z" fill="#fff" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="19" cy="24" r="3"/><circle cx="27" cy="24" r="3"/><circle cx="35" cy="24" r="3"/>',
+    "medias": '<circle cx="40" cy="24" r="19"/><path d="M26 38l-6 10 14-6z"/><circle cx="40" cy="24" r="12.5" fill="#fff"/><g fill="none" stroke="currentColor" stroke-width="2.6"><ellipse cx="40" cy="24" rx="5.5" ry="12.5"/><path d="M27.5 24h25M30 17h20M30 31h20"/></g><circle cx="15" cy="38" r="7.5"/><path d="M3 62c0-14 5-20 12-20s12 6 12 20z"/>',
+    "marque": '<path d="M6 25h7v14H6z"/><path d="M15 25l22-11v36L15 39z"/><path d="M17 41l4 14h7l-3-13z"/><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M42 24q6 8 0 16"/><path d="M47 17q11 15 0 30"/><path d="M52 11q16 21 0 42"/></g>',
+    "visibilite": '<g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="27" cy="27" r="18"/><path d="M41 41l17 17" stroke-width="7"/></g><path d="M17 35v-5h4v5zM25 35V24h4v11zM33 35V19h4v16z"/>',
+}
+
+
+def icone(nom):
+    return f'<span class="ico" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor">{ICONES[nom]}</svg></span>'
+
+
 
 def lire(chemin):
     entete, corps = chemin.read_text(encoding="utf-8").split("\n---\n", 1)
@@ -24,6 +37,7 @@ def lire(chemin):
 
 
 def remplacer(texte):
+    texte = re.sub(r"\{\{icone:(\w+)\}\}", lambda m: icone(m.group(1)), texte)
     return texte.replace("{{base}}", BASE).replace("{{email}}", CFG["email"]).replace("{{formulaire}}", formulaire())
 
 

@@ -10,7 +10,7 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 
 ## Contenu
 - Pages : content/*.html (en-tête `clé: valeur`, puis `---`, puis HTML). Blog : content/articles/<slug>.html (modèle `_modele.html`) ; /blog/ reste noindex tant qu'il n'y a aucun article ; pas de dates affichées.
-- Style identique à Annuaire Pro Luxembourg (accent #21724e).
+- Style proche d'Annuaire Pro Luxembourg (même structure) mais accent violet #5e00f8 ; pictogrammes SVG maison dans build.py (ICONES, appelés par {{icone:nom}}).
 - Rédaction : mêmes règles que l'annuaire (voir REDACTION.md de SebRunNature/annuaireprolux) : vouvoiement, ton sobre, aucune donnée, statistique ou témoignage inventés, pas de promesse de classement, ne pas vendre des « backlinks ».
 
 ## Git
