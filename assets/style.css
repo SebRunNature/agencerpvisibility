@@ -1,0 +1,42 @@
+:root { --accent: #21724e; --gris: #64748b; --fond: #f8fafc; --bord: #e2e8f0; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #fff; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.wrap { max-width: 960px; margin: 0 auto; padding: 0 16px; }
+.top { position: sticky; top: 0; z-index: 100; border-bottom: 1px solid var(--bord); background: #fff; box-shadow: 0 1px 6px rgba(15,23,42,.06); }
+.top .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; padding-bottom: 14px; flex-wrap: wrap; gap: 8px; }
+.brand { font-weight: 700; font-size: 1.15rem; color: var(--accent); }
+.top nav a { margin-left: 16px; font-size: .95rem; }
+h1 { font-size: 1.7rem; line-height: 1.25; margin: 28px 0 12px; }
+h2 { font-size: 1.2rem; margin: 32px 0 8px; }
+h3 { font-size: 1.05rem; margin: 0 0 4px; }
+.hero { text-align: center; padding: 16px 0 8px; }
+.hero h1 { font-size: 2.3rem; margin: 40px 0 20px; }
+.lead { font-size: 1.08rem; color: #334155; max-width: 720px; margin: 0 auto 28px; }
+.band { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; max-width: 640px; margin: 0 auto 28px; padding: 14px 18px; border: 1px solid var(--accent); border-radius: 10px; background: #f0f8f4; font-size: .98rem; }
+.band strong { color: var(--accent); }
+.tiles { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.tiles li { border: 1px solid var(--bord); border-left: 4px solid var(--accent); border-radius: 6px; padding: 12px 14px; background: #fff; }
+.tiles p { margin: 4px 0 0; font-size: .95rem; color: #334155; }
+.card { padding: 12px 14px; margin-bottom: 8px; border: 1px solid var(--bord); border-radius: 8px; background: var(--fond); }
+.card p { margin: 4px 0 0; }
+.meta, .small, .crumbs { color: var(--gris); font-size: .9rem; }
+ul.check { list-style: none; padding: 0; margin: 10px 0; }
+ul.check li { position: relative; padding: 3px 0 3px 26px; }
+ul.check li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+ol { padding-left: 22px; }
+.cta { text-align: center; margin: 40px 0 8px; padding: 24px 16px; border: 1px solid var(--bord); border-radius: 10px; background: var(--fond); }
+.cta p { margin: 0 0 12px; }
+button, .btn { background: var(--accent); color: #fff; border: 0; padding: 10px 18px; border-radius: 6px; font: inherit; cursor: pointer; display: inline-block; }
+.btn:hover { text-decoration: none; opacity: .9; }
+.form label { display: block; margin: 10px 0; font-size: .95rem; }
+.form input, .form textarea { display: block; width: 100%; max-width: 480px; padding: 9px 10px; margin-top: 4px; border: 1px solid var(--bord); border-radius: 6px; font: inherit; }
+.form textarea { min-height: 140px; }
+.hp { position: absolute; left: -9999px; }
+main p, main li { text-align: justify; hyphens: auto; }
+main .band, main .band span, main .hero p, main .cta p, main .meta, main .small, main .tiles li, main .tiles p { text-align: left; hyphens: none; }
+main .hero p, main .band span, main .cta p { text-align: center; }
+.foot { margin-top: 48px; padding: 20px 0; border-top: 1px solid var(--bord); color: var(--gris); font-size: .9rem; text-align: center; }
+.foot p { margin: 4px 0; text-align: center; }
+@media (max-width: 640px) { .hero h1 { font-size: 1.8rem; } main p, main li { text-align: left; hyphens: none; } }
