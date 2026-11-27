@@ -15,6 +15,7 @@ NOM = CFG["nom"]
 NAV = [("services", "Services"), ("a-propos", "À propos"), ("blog", "Blog"), ("contact", "Contact")]
 PIED = [("contact", "Contact"), ("blog", "Blog"), ("mentions-legales", "Mentions légales"), ("confidentialite", "Confidentialité")]
 e = html.escape
+BLOG_ACTIF = any(not f.name.startswith("_") for f in (RACINE / "content" / "articles").glob("*.html"))  # lien Blog visible seulement s'il y a des articles
 
 # Pictogrammes (SVG maison, remplissage = currentColor)
 ICONES = {
@@ -63,8 +64,8 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False):
     if not INDEXABLE and not robots:
         robots = "noindex,nofollow"
     balise_robots = f'<meta name="robots" content="{robots}">\n' if robots else ""
-    nav = "".join(f'<a href="{BASE}/{s}/">{n}</a>\n      ' for s, n in NAV)
-    pied = " ·\n    ".join(f'<a href="{BASE}/{s}/">{n}</a>' for s, n in PIED)
+    nav = "".join(f'<a href="{BASE}/{s}/">{n}</a>\n      ' for s, n in NAV if s != "blog" or BLOG_ACTIF)
+    pied = " ·\n    ".join(f'<a href="{BASE}/{s}/">{n}</a>' for s, n in PIED if s != "blog" or BLOG_ACTIF)
     jsonld = ""
     if accueil:
         donnees = {"@context": "https://schema.org", "@type": "Organization", "name": NOM, "url": f"{URL}/",
