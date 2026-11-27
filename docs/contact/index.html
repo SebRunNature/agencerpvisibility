@@ -31,7 +31,15 @@
 <main class="wrap">
 <h1>Contact</h1>
 <p class="lead">Décrivez votre activité et ce que vous souhaitez obtenir. Nous répondons par e-mail.</p>
-<p class="card">Le formulaire sera disponible prochainement. En attendant, écrivez-nous à <a href="mailto:rpvisibility@proton.me">rpvisibility@proton.me</a>.</p>
+<form action="https://formspree.io/f/xaeozwzo" method="POST" class="form">
+<label>Nom<input type="text" name="nom" required autocomplete="name"></label>
+<label>E-mail<input type="email" name="email" required autocomplete="email"></label>
+<label>Entreprise (facultatif)<input type="text" name="entreprise" autocomplete="organization"></label>
+<label>Message<textarea name="message" required></textarea></label>
+<input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+<input type="hidden" name="_subject" value="Nouveau message via le site Agence R-P Visibility">
+<button type="submit">Envoyer</button>
+</form>
 <p class="small">E-mail : <a href="mailto:rpvisibility@proton.me">rpvisibility@proton.me</a>. Les informations transmises servent uniquement à répondre à votre demande (voir la <a href="/agencerpvisibility/confidentialite/">politique de confidentialité</a>).</p>
 </main>
 <footer class="foot">
