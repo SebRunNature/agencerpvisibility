@@ -18,6 +18,6 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 - Terminer les messages de commit par les lignes Co-Authored-By et Claude-Session.
 
 ## À faire
-- Recréer l'adresse Proton (le formulaire Formspree xaeozwzo est le même que celui de l'annuaire : les messages arrivent dans la même boîte, l'objet les distingue).
+- Recréer l'adresse Proton (le formulaire Formspree xeagwoyb est propre à ce site).
 - Acheter le domaine, puis ajouter la ligne « nom de domaine enregistré chez … » dans les mentions légales.
 - Activer GitHub Pages : Settings → Pages → branche main, dossier /docs.
