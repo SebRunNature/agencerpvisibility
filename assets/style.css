@@ -45,3 +45,5 @@ main .hero p, main .band span, main .cta p { text-align: center; }
 .foot { margin-top: 48px; padding: 20px 0; border-top: 1px solid var(--bord); color: var(--gris); font-size: .9rem; text-align: center; }
 .foot p { margin: 4px 0; text-align: center; }
 @media (max-width: 640px) { .hero h1 { font-size: 1.8rem; } main p, main li { text-align: left; hyphens: none; } }
+.encart { margin: 20px 0 8px; padding: 16px 20px; border: 1px solid #d9c2ff; border-radius: 10px; background: #f5efff; }
+main .encart p { text-align: left; hyphens: none; margin: 0; font-size: 1.05rem; color: #1e1b4b; }
