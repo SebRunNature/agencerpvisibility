@@ -16,7 +16,7 @@ h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .lead { font-size: 1.08rem; color: #334155; max-width: 720px; margin: 0 auto 28px; }
 .band { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; max-width: 640px; margin: 0 auto 28px; padding: 14px 18px; border: 1px solid var(--accent); border-radius: 10px; background: #f5efff; font-size: .98rem; }
 .band strong { color: var(--accent); }
-.tiles { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; }
+.tiles { list-style: none; padding: 0; margin: 12px 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 12px; }
 .tiles li { border: 1px solid var(--bord); border-radius: 10px; padding: 22px 16px 18px; background: #fff; text-align: center; }
 .ico { display: block; margin: 0 auto 14px; color: #111827; }
 .ico svg { width: 80px; height: 80px; }
