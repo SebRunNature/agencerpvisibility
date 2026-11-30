@@ -148,7 +148,7 @@ def main():
             for s, m, _ in articles)
     else:
         liste = '<p class="card">Aucun article pour le moment.</p>'
-    ecrire("blog", page("blog", "Blog", "Articles de l'Agence R-P Visibility sur les relations publiques et la visibilité en ligne.",
+    ecrire("blog", page("blog", "Blog", "Articles de l'Agence R-P Visibility sur le référencement et la visibilité en ligne.",
                         f"<h1>Blog</h1>\n{liste}", None if articles else "noindex,follow"))
     if articles:
         indexables.append("blog")
