@@ -1,5 +1,6 @@
 :root { --accent: #5e00f8; --gris: #64748b; --fond: #f8fafc; --bord: #e2e8f0; }
 * { box-sizing: border-box; }
+html { overflow-y: scroll; }
 body { margin: 0; font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #0f172a; background: #fff; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }

@@ -149,7 +149,7 @@ def main():
     else:
         liste = '<p class="card">Aucun article pour le moment.</p>'
     ecrire("blog", page("blog", "Blog", "Articles de l'Agence R-P Visibility sur le référencement et la visibilité en ligne.",
-                        f"<h1>Blog</h1>\n{liste}", None if articles else "noindex,follow"))
+                        f"<h1>Blog</h1>\n<div class=\"encart\"><p>Des articles sur le référencement et la visibilité en ligne, rédigés à partir des consignes publiées par les moteurs de recherche. Les sources sont indiquées en fin d'article.</p></div>\n{liste}", None if articles else "noindex,follow"))
     if articles:
         indexables.append("blog")
     for slug, meta, corps in articles:
