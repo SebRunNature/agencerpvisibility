@@ -48,3 +48,16 @@ main .hero p, main .band span, main .cta p { text-align: center; }
 @media (max-width: 640px) { .hero h1 { font-size: 1.8rem; } main p, main li { text-align: left; hyphens: none; } }
 .encart { margin: 20px 0 8px; padding: 16px 20px; border: 1px solid #d9c2ff; border-radius: 10px; background: #f5efff; }
 main .encart p { text-align: left; hyphens: none; margin: 0; font-size: 1.05rem; color: #1e1b4b; }
+.encart-ico { display: flex; align-items: center; gap: 18px; }
+.encart-ico .ico { margin: 0; flex: none; color: var(--accent); }
+.encart-ico .ico svg { width: 56px; height: 56px; }
+@media (max-width: 640px) { .encart-ico { flex-direction: column; align-items: flex-start; } }
+.duo { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 20px; }
+.duo .form label:first-child { margin-top: 0; }
+.duo .form input, .duo .form textarea { max-width: none; }
+.aside { padding: 18px 22px; border: 1px solid var(--bord); border-radius: 10px; background: var(--fond); }
+.aside h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.aside h2 ~ h2 { margin-top: 22px; }
+.aside p, .aside ul { margin-top: 0; }
+@media (max-width: 760px) { .duo { grid-template-columns: 1fr; gap: 20px; } }
+
