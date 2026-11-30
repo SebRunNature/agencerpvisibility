@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Génère le site statique dans docs/ à partir de content/, assets/ et site.json.
 Usage : python3 -I build.py   (aucune dépendance)."""
-import html, json, re, shutil
+import base64, html, json, re, shutil
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent
@@ -41,7 +41,33 @@ def lire(chemin):
 
 def remplacer(texte):
     texte = re.sub(r"\{\{icone:(\w+)\}\}", lambda m: icone(m.group(1)), texte)
-    return texte.replace("{{base}}", BASE).replace("{{email}}", CFG["email"]).replace("{{formulaire}}", formulaire())
+    return (texte.replace("{{base}}", BASE).replace("{{email}}", CFG["email"])
+            .replace("{{formulaire}}", formulaire()).replace("{{telephone}}", telephone()))
+
+
+def telephone():
+    """Bouton « Voir le numéro » : le numéro n'est pas écrit dans la page, il est assemblé au clic (anti-collecte automatique)."""
+    num = CFG.get("telephone", "")
+    if not num:
+        return ""
+    code = base64.b64encode(num[::-1].encode()).decode()
+    return (f'<span class="tel"><button type="button" class="tel-btn" data-t="{code}">Voir le numéro</button>'
+            f'<noscript>Numéro affiché avec JavaScript : écrivez-nous à {e(CFG["email"])}.</noscript></span>')
+
+
+SCRIPT_TEL = """<script>
+document.querySelectorAll('.tel-btn').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var n = atob(b.dataset.t).split('').reverse().join('');
+    var a = document.createElement('a');
+    a.href = 'tel:' + n.replace(/\\s/g, '');
+    a.textContent = n;
+    b.replaceWith(a);
+    a.focus();
+  });
+});
+</script>
+"""
 
 
 def formulaire():
@@ -108,7 +134,7 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False):
     <p>Édité par {e(NOM)} · Luxembourg · © {CFG["annee"]}</p>
   </div>
 </footer>
-</body>
+{SCRIPT_TEL if 'tel-btn' in corps else ""}</body>
 </html>
 '''
 

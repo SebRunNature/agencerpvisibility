@@ -31,7 +31,7 @@
 <main class="wrap">
 <h1>Mentions légales</h1>
 <h2>1. Éditeur du site</h2>
-<p>Le site Agence R-P Visibility est édité par Agence R-P Visibility, depuis le Luxembourg. Pour toute question, écrivez à <a href="mailto:rpvisibility@proton.me">rpvisibility@proton.me</a>. L'éditeur dispose d'une autorisation d'établissement délivrée par le ministère de l'Économie du Luxembourg. Il n'est pas assujetti à la TVA (régime de franchise, sous le seuil de chiffre d'affaires applicable).</p>
+<p>Le site Agence R-P Visibility est édité par Agence R-P Visibility, depuis le Luxembourg. Pour toute question, écrivez à <a href="mailto:rpvisibility@proton.me">rpvisibility@proton.me</a> ou appelez : <span class="tel"><button type="button" class="tel-btn" data-t="MjM5IDUzMSAxOTYgMjUzKw==">Voir le numéro</button><noscript>Numéro affiché avec JavaScript : écrivez-nous à rpvisibility@proton.me.</noscript></span>. L'éditeur dispose d'une autorisation d'établissement délivrée par le ministère de l'Économie du Luxembourg. Il n'est pas assujetti à la TVA (régime de franchise, sous le seuil de chiffre d'affaires applicable).</p>
 <h2>2. Hébergement</h2>
 <p>Le site est hébergé par GitHub Pages (GitHub, Inc., San Francisco, États-Unis).</p>
 <h2>3. Objet du site</h2>
@@ -43,7 +43,8 @@
 <h2>6. Responsabilité</h2>
 <p>L'éditeur ne peut être tenu responsable du contenu des sites externes vers lesquels le site renvoie. Ces liens sont fournis à titre indicatif.</p>
 <h2>7. Contact</h2>
-<p><a href="mailto:rpvisibility@proton.me">rpvisibility@proton.me</a></p>
+<p>E-mail : <a href="mailto:rpvisibility@proton.me">rpvisibility@proton.me</a></p>
+<p>Téléphone : <span class="tel"><button type="button" class="tel-btn" data-t="MjM5IDUzMSAxOTYgMjUzKw==">Voir le numéro</button><noscript>Numéro affiché avec JavaScript : écrivez-nous à rpvisibility@proton.me.</noscript></span></p>
 <p class="small">Dernière mise à jour : novembre 2026.</p>
 </main>
 <footer class="foot">
@@ -55,5 +56,17 @@
     <p>Édité par Agence R-P Visibility · Luxembourg · © 2026</p>
   </div>
 </footer>
+<script>
+document.querySelectorAll('.tel-btn').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var n = atob(b.dataset.t).split('').reverse().join('');
+    var a = document.createElement('a');
+    a.href = 'tel:' + n.replace(/\s/g, '');
+    a.textContent = n;
+    b.replaceWith(a);
+    a.focus();
+  });
+});
+</script>
 </body>
 </html>

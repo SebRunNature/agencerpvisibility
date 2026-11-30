@@ -58,6 +58,8 @@
   <li>Nous convenons ensemble des actions et du tarif.</li>
   <li>Nous réalisons les actions, puis nous vous envoyons ce qui a été fait.</li>
 </ol>
+<h2>Par téléphone</h2>
+<p>Téléphone : <span class="tel"><button type="button" class="tel-btn" data-t="MjM5IDUzMSAxOTYgMjUzKw==">Voir le numéro</button><noscript>Numéro affiché avec JavaScript : écrivez-nous à rpvisibility@proton.me.</noscript></span></p>
 </aside>
 </div>
 <p class="small">E-mail : <a href="mailto:rpvisibility@proton.me">rpvisibility@proton.me</a>. Les informations transmises servent uniquement à répondre à votre demande (voir la <a href="/agencerpvisibility/confidentialite/">politique de confidentialité</a>).</p>
@@ -71,5 +73,17 @@
     <p>Édité par Agence R-P Visibility · Luxembourg · © 2026</p>
   </div>
 </footer>
+<script>
+document.querySelectorAll('.tel-btn').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var n = atob(b.dataset.t).split('').reverse().join('');
+    var a = document.createElement('a');
+    a.href = 'tel:' + n.replace(/\s/g, '');
+    a.textContent = n;
+    b.replaceWith(a);
+    a.focus();
+  });
+});
+</script>
 </body>
 </html>

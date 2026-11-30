@@ -60,4 +60,6 @@ main .encart p { text-align: left; hyphens: none; margin: 0; font-size: 1.05rem;
 .aside h2 ~ h2 { margin-top: 22px; }
 .aside p, .aside ul { margin-top: 0; }
 @media (max-width: 760px) { .duo { grid-template-columns: 1fr; gap: 20px; } }
+.tel-btn { background: #fff; color: var(--accent); border: 1px solid var(--accent); padding: 6px 14px; }
+.tel-btn:hover, .tel-btn:focus-visible { background: #f5efff; }
 
