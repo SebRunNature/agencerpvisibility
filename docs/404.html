@@ -20,7 +20,8 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/">Agence R-P Visibility</a>
-    <nav>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav id="menu-principal">
       <a href="/services/">Services</a>
       <a href="/a-propos/">À propos</a>
       <a href="/blog/">Blog</a>
@@ -28,6 +29,7 @@
     </nav>
   </div>
 </header>
+<script>document.querySelector(".burger").addEventListener("click",function(){var o=document.querySelector(".top").classList.toggle("ouvert");this.setAttribute("aria-expanded",o);this.setAttribute("aria-label",o?"Fermer le menu":"Ouvrir le menu");});</script>
 <main class="wrap">
 <h1>Page introuvable</h1>
 <p>La page demandée n'existe pas. <a href="/">Retour à l'accueil</a>.</p>

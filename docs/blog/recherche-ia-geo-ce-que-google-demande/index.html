@@ -19,7 +19,8 @@
 <header class="top">
   <div class="wrap">
     <a class="brand" href="/">Agence R-P Visibility</a>
-    <nav>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav id="menu-principal">
       <a href="/services/">Services</a>
       <a href="/a-propos/">À propos</a>
       <a href="/blog/">Blog</a>
@@ -27,6 +28,7 @@
     </nav>
   </div>
 </header>
+<script>document.querySelector(".burger").addEventListener("click",function(){var o=document.querySelector(".top").classList.toggle("ouvert");this.setAttribute("aria-expanded",o);this.setAttribute("aria-label",o?"Fermer le menu":"Ouvrir le menu");});</script>
 <main class="wrap">
 <p class="crumbs"><a href="/blog/">Blog</a></p>
 <h1>Recherche IA et GEO : ce que Google demande vraiment</h1>

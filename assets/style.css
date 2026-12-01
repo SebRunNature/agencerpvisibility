@@ -67,3 +67,18 @@ main .encart p { text-align: left; hyphens: none; margin: 0; font-size: 1.05rem;
 .tel-btn { background: #fff; color: var(--accent); border: 1px solid var(--accent); padding: 6px 14px; }
 .tel-btn:hover, .tel-btn:focus-visible { background: #f5efff; }
 
+
+/* Menu burger et logo agrandi sur mobile */
+.burger { display: none; background: none; border: 0; padding: 10px; cursor: pointer; }
+.burger span { display: block; width: 26px; height: 3px; background: #fff; border-radius: 2px; margin: 5px 0; transition: transform .2s, opacity .2s; }
+.top.ouvert .burger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.top.ouvert .burger span:nth-child(2) { opacity: 0; }
+.top.ouvert .burger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+@media (max-width: 760px) {
+  .top .wrap { flex-wrap: wrap; }
+  .brand { font-size: 1.4rem; }
+  .burger { display: block; }
+  .top nav { display: none; width: 100%; flex-direction: column; padding: 4px 0 8px; }
+  .top.ouvert nav { display: flex; }
+  .top nav a { margin: 0; padding: 12px 0; font-size: 1.1rem; border-top: 1px solid rgba(255,255,255,.25); }
+}

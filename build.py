@@ -120,11 +120,13 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False):
 <header class="top">
   <div class="wrap">
     <a class="brand" href="{BASE}/">{e(NOM)}</a>
-    <nav>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav id="menu-principal">
       {nav.rstrip()}
     </nav>
   </div>
 </header>
+<script>document.querySelector(".burger").addEventListener("click",function(){{var o=document.querySelector(".top").classList.toggle("ouvert");this.setAttribute("aria-expanded",o);this.setAttribute("aria-label",o?"Fermer le menu":"Ouvrir le menu");}});</script>
 <main class="wrap">
 {corps}
 </main>
