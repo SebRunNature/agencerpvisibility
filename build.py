@@ -193,8 +193,31 @@ def main():
         indexables.append(chemin)
 
     # 404 (à la racine du site ; GitHub Pages ne la sert que sur un domaine à la racine)
-    (SORTIE / "404.html").write_text(page("404", "Page introuvable", "Cette page n'existe pas.",
-        f'<h1>Page introuvable</h1>\n<p>La page demandée n\'existe pas. <a href="{BASE}/">Retour à l\'accueil</a>.</p>',
+    svg404 = (
+        '<svg viewBox="0 0 520 220" role="img" aria-labelledby="e4-t e4-d"><title id="e4-t">Erreur 404</title>'
+        '<desc id="e4-d">Les chiffres 4, 0 et 4. Le 0 est une loupe qui cherche en vain, avec un point d\'interrogation à l\'intérieur.</desc>'
+        '<g font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="170" fill="#5e00f8">'
+        '<text x="30" y="170">4</text><text x="370" y="170">4</text></g>'
+        '<circle cx="260" cy="104" r="62" fill="#f5efff" stroke="#5e00f8" stroke-width="14"/>'
+        '<path d="M306 150 L350 196" stroke="#5e00f8" stroke-width="18" stroke-linecap="round"/>'
+        '<text x="260" y="128" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="76" fill="#5e00f8">?</text>'
+        '<circle cx="222" cy="86" r="5" fill="#12372a" fill-opacity="0"/></svg>')
+    liens404 = [("", "Retour à l'accueil", True), ("/services/", "Voir les services", False),
+                ("/site-vitrine/", "Site vitrine sans abonnement", False), ("/contact/", "Nous écrire", False)]
+    boutons404 = " ".join(f'<a class="btn{"" if p else " btn-sec"}" href="{BASE}{u or "/"}">{t}</a>' for u, t, p in liens404)
+    corps404 = (
+        '<section class="e404"><div class="e404-svg">' + svg404 + '</div>'
+        '<h1>Oups, cette page a fait l\'école buissonnière</h1>'
+        '<p class="lead">Elle n\'existe pas, ou plus. Nous l\'avons cherchée partout, y compris sous le canapé. '
+        'Même un bon référencement ne retrouve pas une page qui n\'existe pas.</p>'
+        '<p class="e404-btns">' + boutons404 + '</p>'
+        '<p class="e404-auto" id="e404-auto" hidden>Retour automatique à l\'accueil dans <strong id="e404-n">15</strong> s. '
+        '<button type="button" class="lien-btn" id="e404-stop">Rester ici</button></p>'
+        '<p class="small">Une adresse mal recopiée ? Un ancien lien ? <a href="' + BASE + '/contact/">Dites-le-nous</a>, nous corrigerons.</p></section>'
+        '<script>(function(){var a=document.getElementById("e404-auto"),n=document.getElementById("e404-n"),s=document.getElementById("e404-stop");'
+        'if(!a||!n||!s)return;var t=15;a.hidden=false;var h=setInterval(function(){t--;n.textContent=t;if(t<=0){clearInterval(h);location.replace("' + (BASE or "") + '/");}},1000);'
+        's.addEventListener("click",function(){clearInterval(h);a.hidden=true;});})();</script>')
+    (SORTIE / "404.html").write_text(page("404", "Page introuvable", "Cette page n'existe pas.", corps404,
         "noindex,follow"), encoding="utf-8")
 
     # robots.txt et sitemap.xml
