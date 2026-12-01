@@ -82,3 +82,11 @@ main .encart p { text-align: left; hyphens: none; margin: 0; font-size: 1.05rem;
   .top.ouvert nav { display: flex; }
   .top nav a { margin: 0; padding: 12px 0; font-size: 1.1rem; border-top: 1px solid rgba(255,255,255,.25); }
 }
+
+/* Effet parallaxe de l'accueil (couches décoratives) */
+.hero-plx { position: relative; overflow: hidden; border-radius: 14px; padding: 24px 12px 28px; }
+.hero-plx .plx { position: absolute; inset: 0; pointer-events: none; }
+.hero-plx .plx-l { position: absolute; left: 0; right: 0; top: -12%; height: 124%; will-change: transform; }
+.hero-plx .plx-l svg { width: 100%; height: 100%; display: block; }
+.hero-plx .hero-txt { position: relative; z-index: 1; }
+@media (max-width: 640px) { .hero-plx .plx-l svg { opacity: .8; } }

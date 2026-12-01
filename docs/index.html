@@ -31,11 +31,18 @@
 </header>
 <script>document.querySelector(".burger").addEventListener("click",function(){var o=document.querySelector(".top").classList.toggle("ouvert");this.setAttribute("aria-expanded",o);this.setAttribute("aria-label",o?"Fermer le menu":"Ouvrir le menu");});</script>
 <main class="wrap">
-<section class="hero">
+<section class="hero hero-plx">
+  <div class="plx" aria-hidden="true">
+    <div class="plx-l" data-vitesse="0.10"><svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice"><circle cx="150" cy="120" r="170" fill="#5e00f8" fill-opacity=".07"/><circle cx="1080" cy="380" r="210" fill="#5e00f8" fill-opacity=".06"/></svg></div>
+    <div class="plx-l" data-vitesse="0.22"><svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice"><circle cx="250" cy="330" r="64" fill="none" stroke="#5e00f8" stroke-opacity=".28" stroke-width="10"/><line x1="296" y1="376" x2="350" y2="430" stroke="#5e00f8" stroke-opacity=".28" stroke-width="14" stroke-linecap="round"/><circle cx="960" cy="110" r="14" fill="#5e00f8" fill-opacity=".25"/><circle cx="1010" cy="150" r="8" fill="#5e00f8" fill-opacity=".2"/></svg></div>
+    <div class="plx-l" data-vitesse="0.38"><svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice"><rect x="930" y="330" width="34" height="80" rx="6" fill="#5e00f8" fill-opacity=".22"/><rect x="980" y="290" width="34" height="120" rx="6" fill="#5e00f8" fill-opacity=".3"/><rect x="1030" y="240" width="34" height="170" rx="6" fill="#5e00f8" fill-opacity=".38"/><path d="M70 90 q40 -40 80 0 t80 0" fill="none" stroke="#5e00f8" stroke-opacity=".25" stroke-width="8" stroke-linecap="round"/></svg></div>
+  </div>
+  <div class="hero-txt">
   <h1>Référencement et visibilité en ligne, au Luxembourg</h1>
   <p class="band"><span><strong>Agence basée au Luxembourg</strong></span><span>Pour entreprises, indépendants et porteurs de projets</span></p>
   <p class="lead">Un bon site ne sert à rien si vos clients ne le trouvent pas, ni sur Google, ni dans les réponses des assistants IA. Agence R-P Visibility travaille votre référencement en suivant les consignes publiées par les moteurs de recherche, avec un tarif annoncé avant de commencer.</p>
   <p><a class="btn" href="/contact/">Demander un audit de visibilité</a></p>
+  </div>
 </section>
 
 <h2>Nos services</h2>
@@ -76,5 +83,5 @@
     <p>Édité par Agence R-P Visibility · Luxembourg · © 2026</p>
   </div>
 </footer>
-</body>
+<script>(function(){var l=document.querySelectorAll('.plx-l');if(!l.length||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var t=false;function m(){t=false;var y=window.scrollY||0;for(var i=0;i<l.length;i++){l[i].style.transform='translate3d(0,'+(y*l[i].getAttribute('data-vitesse')).toFixed(1)+'px,0)';}}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(m);}},{passive:true});})();</script></body>
 </html>

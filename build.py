@@ -55,6 +55,8 @@ def telephone():
             f'<noscript>Numéro affiché avec JavaScript : écrivez-nous à {e(CFG["email"])}.</noscript></span>')
 
 
+SCRIPT_PLX = """<script>(function(){var l=document.querySelectorAll('.plx-l');if(!l.length||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var t=false;function m(){t=false;var y=window.scrollY||0;for(var i=0;i<l.length;i++){l[i].style.transform='translate3d(0,'+(y*l[i].getAttribute('data-vitesse')).toFixed(1)+'px,0)';}}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(m);}},{passive:true});})();</script>"""
+
 SCRIPT_TEL = """<script>
 document.querySelectorAll('.tel-btn').forEach(function (b) {
   b.addEventListener('click', function () {
@@ -136,7 +138,7 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False):
     <p>Édité par {e(NOM)} · Luxembourg · © {CFG["annee"]}</p>
   </div>
 </footer>
-{SCRIPT_TEL if 'tel-btn' in corps else ""}</body>
+{SCRIPT_TEL if 'tel-btn' in corps else ""}{SCRIPT_PLX if 'plx-l' in corps else ""}</body>
 </html>
 '''
 
