@@ -24,6 +24,9 @@ ICONES = {
     "marque": '<path d="M6 25h7v14H6z"/><path d="M15 25l22-11v36L15 39z"/><path d="M17 41l4 14h7l-3-13z"/><g fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"><path d="M42 24q6 8 0 16"/><path d="M47 17q11 15 0 30"/><path d="M52 11q16 21 0 42"/></g>',
     "seo": '<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="54" height="40" rx="6"/><path d="M5 20h54M14 30h16M14 38h10"/><circle cx="43" cy="40" r="9" fill="#fff"/><path d="M50 47l9 9" stroke-width="6"/></g><circle cx="12" cy="14" r="2"/><circle cx="19" cy="14" r="2"/>',
     "courrier": '<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="48" height="34" rx="5"/><path d="M4 19l24 16 24-16"/><circle cx="44" cy="44" r="9" fill="#fff"/><path d="M51 51l9 9" stroke-width="5"/></g>',
+    "site": '<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="54" height="48" rx="6"/><path d="M5 20h54M23 20v36M32 31h19M32 40h14"/></g><circle cx="12" cy="14" r="2"/><circle cx="19" cy="14" r="2"/>',
+    "landing": '<g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="4" width="38" height="56" rx="6"/><path d="M21 16h22M21 25h22"/><rect x="21" y="38" width="22" height="12" rx="6" fill="currentColor"/></g>',
+    "code": '<g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 18L8 32l14 14M42 18l14 14-14 14M36 12L28 52"/></g>',
     "visibilite": '<g fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"><circle cx="27" cy="27" r="18"/><path d="M41 41l17 17" stroke-width="7"/></g><path d="M17 35v-5h4v5zM25 35V24h4v11zM33 35V19h4v16z"/>',
 }
 
