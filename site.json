@@ -1,10 +1,11 @@
 {
   "nom": "Agence R-P Visibility",
-  "url": "https://sebrunnature.github.io/agencerpvisibility",
-  "base": "/agencerpvisibility",
-  "indexable": false,
+  "url": "https://agence-r-p-visibility.eu",
+  "base": "",
+  "indexable": true,
   "email": "rpvisibility@proton.me",
   "formspree": "xeagwoyb",
   "annee": 2026,
-  "telephone": "+352 691 135 932"
+  "telephone": "+352 691 135 932",
+  "domaine": "agence-r-p-visibility.eu"
 }
