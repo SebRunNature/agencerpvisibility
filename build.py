@@ -65,6 +65,15 @@ def bio_auteur(phrase):
             f'<p>{BIO_FIXE} {html.escape(phrase)}</p><ul>{lis}</ul></aside>')
 
 
+def reponse_rapide(meta):
+    """Encart question-réponse en tête d'article (champs `question:` et `reponse:`), en texte visible, sans balisage particulier."""
+    q, r = meta.get("question"), meta.get("reponse")
+    if not (q and r):
+        return ""
+    return (f'<aside class="reponse-rapide" aria-label="Réponse rapide"><p class="rr-q">{html.escape(q)}</p>'
+            f'<p class="rr-r">{html.escape(r)}</p></aside>')
+
+
 def lire(chemin):
     entete, corps = chemin.read_text(encoding="utf-8").split("\n---\n", 1)
     meta = dict(l.split(": ", 1) for l in entete.splitlines() if ": " in l)
@@ -240,7 +249,7 @@ def main():
     for slug, meta, corps in articles:
         chemin = f"blog/{slug}"
         ecrire(chemin, page(chemin, meta["titre"], meta["description"],
-                            f'<p class="crumbs"><a href="{BASE}/blog/">Blog</a></p>\n<h1>{e(meta["titre"])}</h1>\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}'))
+                            f'<p class="crumbs"><a href="{BASE}/blog/">Blog</a></p>\n<h1>{e(meta["titre"])}</h1>\n{reponse_rapide(meta)}\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}'))
         indexables.append(chemin)
 
     # 404 (à la racine du site ; GitHub Pages ne la sert que sur un domaine à la racine)

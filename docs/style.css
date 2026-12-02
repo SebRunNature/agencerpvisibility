@@ -122,3 +122,8 @@ table.comp tbody th { background: #f5efff; width: 22%; }
 .auteur-bio a:hover, .auteur-bio a:focus-visible { color: var(--accent); text-decoration: none; text-shadow: 0 2px 6px rgba(94,0,248,.35); }
 .auteur-bio a:hover svg, .auteur-bio a:focus-visible svg { filter: drop-shadow(0 2px 3px rgba(94,0,248,.4)); }
 .auteur-bio svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+.reponse-rapide { margin: 18px 0 26px; padding: 14px 18px; border: 1px solid #d9c2ff; border-left: 4px solid var(--accent); border-radius: 8px; background: #f5efff; }
+main .reponse-rapide p { text-align: left; hyphens: none; margin: 0; }
+main .reponse-rapide .rr-q { font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+main .reponse-rapide .rr-r { color: #1e1b4b; font-size: 1.02rem; }
