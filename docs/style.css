@@ -101,3 +101,10 @@ main .encart p { text-align: left; hyphens: none; margin: 0; font-size: 1.05rem;
 .e404-auto { margin: 10px 0; color: #475569; }
 .lien-btn { background: none; border: 0; padding: 0; font: inherit; color: var(--accent); text-decoration: underline; cursor: pointer; }
 main .e404 p, main .e404 .lead { text-align: center; hyphens: none; }
+
+/* Tableau comparatif */
+table.comp { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: .95rem; }
+table.comp th, table.comp td { border: 1px solid #e4dcf5; padding: 9px 12px; text-align: left; vertical-align: top; }
+table.comp thead th { background: var(--accent); color: #fff; }
+table.comp tbody th { background: #f5efff; width: 22%; }
+@media (max-width: 640px) { table.comp { font-size: .85rem; } table.comp th, table.comp td { padding: 7px 8px; } }
