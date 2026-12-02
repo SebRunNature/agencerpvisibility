@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Créer son site vitrine avec GitHub Pages : le guide pas à pas – Agence R-P Visibility</title>
+<meta name="description" content="Un site vitrine sans abonnement d&#x27;hébergement, c&#x27;est possible avec GitHub Pages. Les étapes, les coûts réels et les limites, expliqués sans jargon.">
+<link rel="canonical" href="https://agence-r-p-visibility.eu/blog/creer-site-vitrine-github-pages/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_LU">
+<meta property="og:site_name" content="Agence R-P Visibility">
+<meta property="og:title" content="Créer son site vitrine avec GitHub Pages : le guide pas à pas – Agence R-P Visibility">
+<meta property="og:description" content="Un site vitrine sans abonnement d&#x27;hébergement, c&#x27;est possible avec GitHub Pages. Les étapes, les coûts réels et les limites, expliqués sans jargon.">
+<meta property="og:url" content="https://agence-r-p-visibility.eu/blog/creer-site-vitrine-github-pages/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/">Agence R-P Visibility</a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <nav id="menu-principal">
+      <a href="/services/">Services</a>
+      <a href="/a-propos/">À propos</a>
+      <a href="/blog/">Blog</a>
+      <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<script>document.querySelector(".burger").addEventListener("click",function(){var o=document.querySelector(".top").classList.toggle("ouvert");this.setAttribute("aria-expanded",o);this.setAttribute("aria-label",o?"Fermer le menu":"Ouvrir le menu");});</script>
+<main class="wrap">
+<p class="crumbs"><a href="/blog/">Blog</a></p>
+<h1>Créer son site vitrine avec GitHub Pages : le guide pas à pas</h1>
+<p>Peut-on avoir un site vitrine professionnel sans payer un abonnement d'hébergement chaque mois ? Oui, avec GitHub Pages : l'hébergement est gratuit et le cadenas HTTPS est inclus. Il reste un nom de domaine à payer, et un peu de technique à apprivoiser. Voici comment cela fonctionne, étape par étape, et ce qu'il faut savoir avant de se lancer.</p>
+<p>Oui, on parle bien de GitHub, la plateforme des développeurs. Non, vous n'aurez pas besoin d'un sweat à capuche. Ce site, celui que vous lisez, est fait exactement comme cela.</p>
+
+<div class="encart"><p>En bref : un nom de domaine (payant), un compte GitHub (gratuit), un site de quelques pages, et GitHub Pages pour le mettre en ligne (gratuit). Rien de magique, mais rien de caché non plus.</p></div>
+
+<h2>GitHub, c'est quoi, exactement ?</h2>
+<p>GitHub est avant tout un endroit où l'on range et où l'on fait évoluer des fichiers, surtout du code. Chaque projet y vit dans un « dépôt » (repository en anglais), un dossier en ligne qui garde l'historique de toutes les modifications.</p>
+<p>GitHub n'est donc pas un constructeur de sites comme Wix. C'est <strong>GitHub Pages</strong>, un service du même éditeur, qui transforme le contenu d'un dépôt en site accessible à tous. Il s'agit de sites dits « statiques » : des pages toutes prêtes, sans base de données ni logiciel qui tourne en arrière-plan. C'est précisément ce qui les rend simples, rapides et peu fragiles.</p>
+
+<h2>Ce que cela coûte vraiment</h2>
+<ul>
+  <li><strong>Le compte GitHub : gratuit.</strong></li>
+  <li><strong>L'hébergement GitHub Pages : gratuit</strong>, dans des limites très larges pour un site vitrine.</li>
+  <li><strong>Le certificat HTTPS : gratuit.</strong> GitHub le demande automatiquement à Let's Encrypt.</li>
+  <li><strong>Le nom de domaine : payant.</strong> C'est le seul coût vraiment obligatoire si vous voulez une adresse à votre nom. Un .eu coûte souvent quelques euros par an, un .lu un peu plus. Le prix varie selon le prestataire et se renouvelle chaque année.</li>
+  <li><strong>Le formulaire de contact : un service externe.</strong> Un site statique ne peut pas envoyer d'e-mails seul. On passe par un service comme Formspree, qui reçoit les messages et vous les transmet. Vérifiez les limites de son offre gratuite.</li>
+</ul>
+<p>« Gratuit » veut donc dire sans abonnement d'hébergement, pas sans aucun frais. Et le temps de création d'un site, lui, a toujours un prix, que vous le passiez vous-même ou que vous le confiiez à quelqu'un.</p>
+
+<h2>Les étapes pour mettre son site en ligne</h2>
+<h3>1. Acheter son nom de domaine</h3>
+<p>C'est l'adresse de votre site, par exemple <em>votre-entreprise.eu</em>. Vous l'achetez chez un bureau d'enregistrement (un « registrar »). Choisissez un nom court, facile à dicter au téléphone, sans tirets en cascade. Notez bien le nom du prestataire : vous y reviendrez pour régler les DNS.</p>
+
+<h3>2. Créer un compte GitHub et un dépôt</h3>
+<p>Une fois le compte créé, ouvrez le menu de création en haut à droite et choisissez « New repository ». Donnez-lui un nom et ajoutez un fichier README. Un point à connaître : sur l'offre gratuite de GitHub, le dépôt d'un site Pages doit être <strong>public</strong>. N'y rangez donc jamais de mot de passe ni de donnée privée : tout ce qui s'y trouve peut être lu.</p>
+
+<h3>3. Ajouter les fichiers du site</h3>
+<p>Votre site est un ensemble de fichiers : une page d'accueil nommée <code>index.html</code>, les autres pages, une feuille de style, des images. GitHub accepte plusieurs organisations. Celle que nous utilisons met le site dans un dossier <code>/docs</code> de la branche principale (<code>main</code>). L'important est que le fichier d'accueil soit au premier niveau du dossier choisi.</p>
+
+<h3>4. Activer GitHub Pages</h3>
+<p>Dans le dépôt, cliquez sur <strong>Settings</strong>, puis sur <strong>Pages</strong> dans le menu de gauche. Choisissez la source de publication : la branche <code>main</code> et le dossier <code>/docs</code>, si c'est votre organisation. GitHub construit et publie le site. La documentation de GitHub indique que cela peut prendre jusqu'à 10 minutes après chaque modification. Un bouton « Visit site » vous mène ensuite à votre site, sur une adresse en <code>github.io</code>.</p>
+
+<h3>5. Connecter son nom de domaine</h3>
+<p>C'est l'étape qui effraie le plus, et elle se fait en deux temps :</p>
+<ol>
+  <li><strong>Côté GitHub :</strong> dans Settings, Pages, saisissez votre domaine dans « Custom domain » et enregistrez. Faites-le <em>avant</em> de toucher aux DNS : GitHub le recommande, pour éviter que quelqu'un d'autre ne s'approprie votre sous-domaine.</li>
+  <li><strong>Côté registrar :</strong> dans la zone DNS de votre domaine, créez quatre enregistrements de type <strong>A</strong> pour le domaine principal (<code>@</code>), qui pointent vers les adresses IP publiées par GitHub (<code>185.199.108.153</code>, <code>185.199.109.153</code>, <code>185.199.110.153</code> et <code>185.199.111.153</code>), plus un enregistrement <strong>CNAME</strong> pour <code>www</code> qui pointe vers <code>votre-compte.github.io</code>, sans le nom du dépôt. Avec les deux en place, GitHub redirige automatiquement l'une des adresses vers l'autre. Vérifiez ces adresses dans la documentation de GitHub avant de les saisir, au cas où elles changeraient.</li>
+</ol>
+<p>Deux pièges classiques. D'abord, supprimez les enregistrements par défaut que votre registrar a pu créer (une page de parking, par exemple) : ils empêchent le domaine de pointer correctement. Ensuite, sur certains registrars, la valeur du CNAME doit se terminer par <strong>un point</strong> (<code>votre-compte.github.io.</code>). Sans ce point, le registrar ajoute lui-même votre domaine à la fin et l'adresse devient fausse. Les modifications DNS peuvent mettre jusqu'à 24 heures à se propager. Souvent, c'est bien plus rapide.</p>
+
+<h3>6. Vérifier le HTTPS</h3>
+<p>Une fois la vérification des DNS passée, GitHub demande tout seul un certificat. Quand la case <strong>Enforce HTTPS</strong> devient cochable dans Settings, Pages, cochez-la. Elle peut rester grisée un moment : c'est normal. Si elle l'est encore après plusieurs heures, vérifiez qu'il ne reste pas d'enregistrement DNS parasite, puis retirez le domaine dans GitHub, saisissez-le à nouveau et enregistrez : cela relance la demande de certificat.</p>
+
+<h2>Les avantages de GitHub Pages</h2>
+<ul>
+  <li><strong>Pas d'abonnement d'hébergement.</strong></li>
+  <li><strong>Pas de mises à jour logicielles.</strong> Pas de système de gestion à tenir à jour, pas d'extensions, pas de version de PHP à surveiller.</li>
+  <li><strong>Un site sécurisé</strong> grâce au HTTPS inclus.</li>
+  <li><strong>Un site rapide</strong>, puisque ce sont des pages simples.</li>
+  <li><strong>Une bonne base pour le référencement.</strong> Rien n'empêche Google d'indexer un site hébergé sur GitHub Pages. Il faut ensuite faire le travail habituel : titres, descriptions, structure, contenu utile.</li>
+</ul>
+
+<h2>Les inconvénients : soyons honnêtes</h2>
+<ul>
+  <li><strong>Une prise en main technique.</strong> Ce n'est pas « trois clics ». Les DNS, en particulier, déroutent beaucoup de monde la première fois.</li>
+  <li><strong>Pas d'interface d'administration</strong> comme celle de WordPress. Pour modifier une page, on modifie un fichier, ou l'on passe par un outil adapté.</li>
+  <li><strong>Pas de base de données</strong> ni de fonctions dynamiques natives. Boutique en ligne, espace membres ou réservations demandent d'autres solutions.</li>
+  <li><strong>Un usage encadré.</strong> D'après la documentation de GitHub, Pages n'est pas autorisé comme hébergement gratuit pour faire tourner une activité commerciale en ligne, par exemple une boutique ou des paiements. Un site vitrine, qui présente votre activité, reste le bon usage.</li>
+  <li><strong>Des limites techniques.</strong> GitHub fixe un plafond de 1 Go pour un site et de 100 Go de bande passante par mois (une limite souple). Un site vitrine en est très loin.</li>
+  <li><strong>Un dépôt public</strong> sur l'offre gratuite, comme dit plus haut.</li>
+</ul>
+
+<h2>À qui cela convient-il ?</h2>
+<p>Aux indépendants, artisans, petites entreprises, associations et portfolios qui veulent présenter leur activité simplement, sans mensualité de plus. Si vous avez besoin d'une boutique en ligne, d'espaces clients ou de réservations en ligne, ce n'est pas la bonne solution, et mieux vaut le savoir avant de commencer.</p>
+
+<h2>Et si l'on préfère ne pas s'en occuper ?</h2>
+<p>C'est tout à fait possible. Nous créons des sites vitrines sur ce modèle et nous nous chargeons du nom de domaine, des pages, de la mise en ligne et du HTTPS. Le tarif est annoncé avant de commencer. Pour le résumé en une page, consultez <a href="/site-vitrine/">notre page sur le site vitrine sans abonnement</a>, ou parlez-nous de votre projet <a href="/contact/">via le formulaire de contact</a>. Vous pouvez aussi voir <a href="/services/">l'ensemble de nos services</a>.</p>
+<p class="small">Aucun prestataire ne peut promettre une position dans les résultats de recherche : un site bien construit est un bon départ, pas une garantie de classement.</p>
+
+<h2>Sources</h2>
+<ul class="small">
+  <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site" rel="noopener">GitHub Docs : créer un site GitHub Pages</a></li>
+  <li><a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site" rel="noopener">GitHub Docs : gérer un nom de domaine personnalisé</a></li>
+  <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https" rel="noopener">GitHub Docs : sécuriser un site GitHub Pages avec HTTPS</a></li>
+  <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" rel="noopener">GitHub Docs : limites de GitHub Pages</a></li>
+</ul>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <p><a href="/contact/">Contact</a> ·
+    <a href="/blog/">Blog</a> ·
+    <a href="/mentions-legales/">Mentions légales</a> ·
+    <a href="/confidentialite/">Confidentialité</a></p>
+    <p>Édité par Agence R-P Visibility · Luxembourg · © 2026</p>
+  </div>
+</footer>
+</body>
+</html>
