@@ -16,6 +16,8 @@ NOM = CFG["nom"]
 NAV = [("services", "Services"), ("a-propos", "À propos"), ("blog", "Blog"), ("contact", "Contact")]
 PIED = [("contact", "Contact"), ("blog", "Blog"), ("mentions-legales", "Mentions légales"), ("confidentialite", "Confidentialité")]
 e = html.escape
+import hashlib
+VERSION_CSS = hashlib.md5((RACINE / "assets" / "style.css").read_bytes()).hexdigest()[:8]  # change à chaque modif du CSS : évite l'ancien CSS en cache
 BLOG_ACTIF = any(not f.name.startswith("_") for f in (RACINE / "content" / "articles").glob("*.html"))  # lien Blog visible seulement s'il y a des articles
 
 # Pictogrammes (SVG maison, remplissage = currentColor)
@@ -168,7 +170,7 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False):
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{canon}">
 <link rel="icon" type="image/svg+xml" href="{BASE}/favicon.svg">
-<link rel="stylesheet" href="{BASE}/style.css">
+<link rel="stylesheet" href="{BASE}/style.css?v={VERSION_CSS}">
 {jsonld}</head>
 <body>
 <header class="top">
