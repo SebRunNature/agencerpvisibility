@@ -2,6 +2,7 @@
 """Génère le site statique dans docs/ à partir de content/, assets/ et site.json.
 Usage : python3 -I build.py   (aucune dépendance)."""
 import base64, html, json, re, shutil
+from urllib.parse import urlparse
 from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent
@@ -58,7 +59,7 @@ def bio_auteur(phrase):
     if not phrase:
         return ""
     lis = "".join(
-        f'<li><a href="{u}" rel="{r}noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true">{_BIO_SVG[i]}</svg>{n}</a></li>'
+        f'<li><a href="{u}" rel="{r}noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{_BIO_SVG[i]}</svg>{n}</a></li>'
         for i, n, u, r in BIO_LIENS)
     return (f'<aside class="auteur-bio" aria-label="À propos de l\'auteur"><h2>À propos de l\'auteur</h2>'
             f'<p>{BIO_FIXE} {html.escape(phrase)}</p><ul>{lis}</ul></aside>')
@@ -174,7 +175,29 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False):
 '''
 
 
+_HOTE = urlparse(CFG["url"]).netloc.lower()
+
+
+def liens_externes(contenu):
+    """Tout lien <a> vers un autre domaine s'ouvre dans un nouvel onglet (target="_blank" + rel noopener) ; les liens internes restent dans l'onglet."""
+    def un_lien(m):
+        balise = m.group(0)
+        h = re.search(r'\shref="(https?://[^"/?#]+)', balise)
+        if not h or urlparse(h.group(1)).netloc.lower().removeprefix("www.") == _HOTE.removeprefix("www."):
+            return balise
+        if "target=" not in balise:
+            balise = balise[:-1] + ' target="_blank">'
+        r = re.search(r'\srel="([^"]*)"', balise)
+        if r is None:
+            balise = balise[:-1] + ' rel="noopener">'
+        elif "noopener" not in r.group(1).split():
+            balise = balise.replace(r.group(0), f' rel="{r.group(1)} noopener"', 1)
+        return balise
+    return re.sub(r"<a\s[^>]*>", un_lien, contenu)
+
+
 def ecrire(chemin_url, contenu):
+    contenu = liens_externes(contenu)
     dossier = SORTIE / chemin_url if chemin_url else SORTIE
     dossier.mkdir(parents=True, exist_ok=True)
     (dossier / "index.html").write_text(contenu, encoding="utf-8")

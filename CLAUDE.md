@@ -30,3 +30,6 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 
 ## Bio d'auteur (articles du blog)
 - Chaque article du blog se termine par l'encart « À propos de l'auteur » (`bio_auteur()` dans build.py) : phrase fixe + une phrase adaptée au sujet, dans le champ d'en-tête `bio:` + liens courts à pictogrammes SVG (Agence RP, Annuaire Pro LU, Run Nature, LinkedIn, X). Même règle que l'annuaire : sobre, aucun fait inventé.
+
+## Liens externes
+- Tout lien vers un autre domaine s'ouvre dans un nouvel onglet (`target="_blank"` + `rel="noopener"`, ajoutés automatiquement par `liens_externes()` dans build.py à l'écriture de chaque page) ; les liens internes (même domaine) restent dans l'onglet. Ne pas écrire `target` à la main.
