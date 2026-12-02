@@ -36,6 +36,34 @@ def icone(nom):
 
 
 
+# ---------------------------------------------------------------- bio d'auteur (encart de fin d'article)
+BIO_FIXE = ("Passionné de trail et de course à pied, mais aussi d'informatique : GitHub, Claude, HTML, CSS et Python "
+            "sont mes amis, et je fabrique parfois de petits sites web.")
+_BIO_SVG = {
+    "agence": '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
+    "annuaire": '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',
+    "run": '<path d="m8 3 4 8 5-5 5 15H2z"/>',
+    "linkedin": '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
+    "x": '<path d="M4 4l16 16M20 4 4 20"/>',
+}
+BIO_LIENS = [("agence", "Agence RP", "https://agence-r-p-visibility.eu/", ""),
+             ("annuaire", "Annuaire Pro LU", "https://annuaireproluxembourg.eu/", ""),
+             ("run", "Run Nature", "https://run-nature.com/", ""),
+             ("linkedin", "LinkedIn", "https://lu.linkedin.com/in/seb-lux-77792818", "me "),
+             ("x", "X", "https://x.com/Seb_Run_Nature", "me ")]
+
+
+def bio_auteur(phrase):
+    """Encart « À propos de l'auteur » : phrase fixe + phrase adaptée à l'article (champ `bio:`) + liens courts à pictogrammes SVG."""
+    if not phrase:
+        return ""
+    lis = "".join(
+        f'<li><a href="{u}" rel="{r}noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true">{_BIO_SVG[i]}</svg>{n}</a></li>'
+        for i, n, u, r in BIO_LIENS)
+    return (f'<aside class="auteur-bio" aria-label="À propos de l\'auteur"><h2>À propos de l\'auteur</h2>'
+            f'<p>{BIO_FIXE} {html.escape(phrase)}</p><ul>{lis}</ul></aside>')
+
+
 def lire(chemin):
     entete, corps = chemin.read_text(encoding="utf-8").split("\n---\n", 1)
     meta = dict(l.split(": ", 1) for l in entete.splitlines() if ": " in l)
@@ -189,7 +217,7 @@ def main():
     for slug, meta, corps in articles:
         chemin = f"blog/{slug}"
         ecrire(chemin, page(chemin, meta["titre"], meta["description"],
-                            f'<p class="crumbs"><a href="{BASE}/blog/">Blog</a></p>\n<h1>{e(meta["titre"])}</h1>\n{remplacer(corps)}'))
+                            f'<p class="crumbs"><a href="{BASE}/blog/">Blog</a></p>\n<h1>{e(meta["titre"])}</h1>\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}'))
         indexables.append(chemin)
 
     # 404 (à la racine du site ; GitHub Pages ne la sert que sur un domaine à la racine)
