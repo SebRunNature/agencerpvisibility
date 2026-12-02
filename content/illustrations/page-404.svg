@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="p4-t p4-d"><title id="p4-t">Une page introuvable et le chemin vers l'accueil</title><desc id="p4-d">Une feuille avec un point d'interrogation et une étiquette 404, reliée par une flèche pointillée à une maison qui représente la page d'accueil.</desc>
+<path d="M150 30h100l40 40v140H150z" fill="#fff" stroke="#5e00f8" stroke-width="4" stroke-linejoin="round"/>
+<path d="M250 30v40h40" fill="#f5efff" stroke="#5e00f8" stroke-width="4" stroke-linejoin="round"/>
+<text x="220" y="158" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="78" fill="#5e00f8">?</text>
+<rect x="64" y="22" width="76" height="34" rx="17" fill="#5e00f8"/><text x="102" y="46" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="20" fill="#fff">404</text>
+<path d="M308 128c30 0 60 0 82 0" fill="none" stroke="#5e00f8" stroke-width="4" stroke-dasharray="10 10" stroke-linecap="round"/><path d="M386 116l16 12-16 12z" fill="#5e00f8"/>
+<rect x="432" y="130" width="96" height="80" fill="#f5efff" stroke="#5e00f8" stroke-width="4" stroke-linejoin="round"/>
+<path d="M418 134l62-52 62 52z" fill="#5e00f8" stroke="#5e00f8" stroke-width="4" stroke-linejoin="round"/>
+<rect x="466" y="164" width="28" height="46" rx="3" fill="#5e00f8"/>
+</svg>
