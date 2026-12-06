@@ -40,8 +40,8 @@ def icone(nom):
 
 
 # ---------------------------------------------------------------- bio d'auteur (encart de fin d'article)
-BIO_FIXE = ("Passionné de trail et de course à pied, mais aussi d'informatique : GitHub, Claude, HTML, CSS et Python "
-            "sont mes amis, et je fabrique parfois de petits sites web.")
+BIO_FIXE = ("Passionné de trail et de course à pied, mais aussi d'informatique : GitHub, Claude, HTML et CSS font "
+            "partie de mon quotidien, et je conçois des sites web simples et rapides pour les indépendants et les entreprises.")
 _BIO_SVG = {
     "agence": '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
     "annuaire": '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>',

@@ -26,7 +26,7 @@ image: cloudflare-c-est-quoi
 <h2>Pourquoi c'est intéressant de l'utiliser ?</h2>
 <ul>
   <li><strong>La formule de base est gratuite.</strong> Cloudflare indique sur sa page dédiée que son offre gratuite comprend notamment le certificat de sécurité, la diffusion rapide et la protection contre les attaques.</li>
-  <li><strong>C'est relativement facile à prendre en main.</strong> L'interface est en français et l'on avance par étapes. Un seul passage demande de l'attention, la connexion du nom de domaine, que je détaille plus bas.</li>
+  <li><strong>C'est relativement facile à prendre en main.</strong> L'interface est en français et l'on avance par étapes. Un seul passage demande de l'attention, la connexion du nom de domaine, détaillée plus bas.</li>
   <li><strong>Pas de serveur à entretenir.</strong> Vous n'avez ni machine à surveiller, ni logiciel à mettre à jour sur un hébergement.</li>
   <li><strong>Un site prêt à accueillir du monde.</strong> Si beaucoup de visiteurs arrivent en même temps, le réseau de copies absorbe mieux la vague qu'un site posé sur un seul petit serveur.</li>
   <li><strong>Tout au même endroit.</strong> Adresse, sécurité, diffusion et hébergement peuvent se gérer depuis le même tableau de bord.</li>
@@ -34,7 +34,7 @@ image: cloudflare-c-est-quoi
 <p>Le message à retenir : on peut faire fonctionner un site professionnel avec des outils gratuits, sans infrastructure coûteuse. Cela ne veut pas dire sans travail : il faut créer le site, le relier à son adresse et le mettre en ligne. C'est un peu de technique à apprivoiser, ou un service que l'on peut confier à quelqu'un.</p>
 
 <h2>Un exemple concret : moinscher.lu</h2>
-<p>moinscher.lu est un comparateur de promotions de supermarchés au Luxembourg. Il lit les prospectus de plusieurs enseignes et montre, pour un même produit, où il est le moins cher pendant la période où les offres se chevauchent. C'est un site que je construis et que j'édite moi-même.</p>
+<p>moinscher.lu est un comparateur de promotions de supermarchés au Luxembourg. Il lit les prospectus de plusieurs enseignes et montre, pour un même produit, où il est le moins cher pendant la période où les offres se chevauchent. Le site est construit à partir de pages toutes prêtes, publiées avec Cloudflare.</p>
 <figure class="capture">
   <img src="{{base}}/images/moinscher-accueil.jpg" alt="Page d'accueil de moinscher.lu : « Les mêmes produits, moins chers cette semaine au Luxembourg », avec une barre de recherche de produit" width="1054" height="523" loading="lazy">
   <figcaption>La page d'accueil de moinscher.lu : on cherche un produit, le site dit où il est le moins cher cette semaine.</figcaption>
@@ -50,7 +50,7 @@ image: cloudflare-c-est-quoi
 <p>Voici le côté pratique, vu de l'intérieur. Ce site est publié avec Cloudflare : dans l'espace « Workers et Pages », il apparaît comme un projet auquel sont rattachés <strong>trois noms de domaine</strong>, avec la mention de la dernière mise en ligne, ici quelques heures plus tôt, et la mention « Automatic deployment on upload », c'est-à-dire une mise en ligne automatique dès que les fichiers sont envoyés.</p>
 <figure class="capture">
   <img src="{{base}}/images/cloudflare-moinscher.jpg" alt="Tableau de bord Cloudflare du projet de moinscher.lu : trois domaines rattachés, dernière mise en ligne automatique quelques heures plus tôt" width="1338" height="611" loading="lazy">
-  <figcaption>Le tableau de bord Cloudflare de moinscher.lu : trois domaines, une mise en ligne automatique. (Les informations de compte ont été masquées.)</figcaption>
+  <figcaption>Le tableau de bord Cloudflare de moinscher.lu : trois domaines, une mise en ligne automatique.</figcaption>
 </figure>
 <p>Pourquoi ce choix est cohérent pour un site de ce type :</p>
 <ul>
