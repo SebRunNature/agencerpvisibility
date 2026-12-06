@@ -13,7 +13,7 @@
 <meta property="og:description" content="Un site vitrine sans abonnement d&#x27;hébergement, c&#x27;est possible avec GitHub Pages. Les étapes, les coûts réels et les limites, expliqués sans jargon.">
 <meta property="og:url" content="https://agence-r-p-visibility.eu/blog/creer-site-vitrine-github-pages/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/style.css?v=a588a124">
+<link rel="stylesheet" href="/style.css?v=2597a35d">
 </head>
 <body>
 <header class="top">
@@ -50,7 +50,7 @@
 <g fill="#fff" stroke="#5e00f8" stroke-width="5"><circle cx="56" cy="62" r="10"/><circle cx="56" cy="178" r="10"/><circle cx="96" cy="112" r="10"/></g>
 <g fill="none" stroke="#5e00f8" stroke-width="4"><circle cx="578" cy="120" r="36"/><ellipse cx="578" cy="120" rx="15" ry="36"/><path d="M542 120h72"/></g>
 </svg></figure>
-<aside class="en-bref" aria-label="En bref"><p class="eb-label">En bref</p><p class="eb-r">Un nom de domaine (payant), un compte GitHub (gratuit), un site de quelques pages, et GitHub Pages pour le mettre en ligne (gratuit). Rien de magique, mais rien de caché non plus.</p></aside>
+<aside class="en-bref" aria-label="En bref"><p class="eb-label">En bref</p><p class="eb-r">Un compte GitHub (gratuit), un site de quelques pages, et GitHub Pages pour le mettre en ligne (gratuit), à une adresse en github.io offerte. Un nom de domaine à votre nom est facultatif au départ, mais payant. Rien de magique, mais rien de caché non plus.</p></aside>
 <p>Peut-on avoir un site vitrine professionnel sans payer un abonnement d'hébergement chaque mois ? Oui, avec GitHub Pages : l'hébergement est gratuit et le cadenas HTTPS est inclus. Il reste un nom de domaine à payer, et un peu de technique à apprivoiser. Voici comment cela fonctionne, étape par étape, et ce qu'il faut savoir avant de se lancer.</p>
 <p>Oui, on parle bien de GitHub, la plateforme des développeurs. Non, vous n'aurez pas besoin d'un sweat à capuche. Ce site, celui que vous lisez, est fait exactement comme cela.</p>
 
@@ -58,19 +58,24 @@
 <p>GitHub est avant tout un endroit où l'on range et où l'on fait évoluer des fichiers, surtout du code. Chaque projet y vit dans un « dépôt » (repository en anglais), un dossier en ligne qui garde l'historique de toutes les modifications.</p>
 <p>GitHub n'est donc pas un constructeur de sites comme Wix. C'est <strong>GitHub Pages</strong>, un service du même éditeur, qui transforme le contenu d'un dépôt en site accessible à tous. Il s'agit de sites dits « statiques » : des pages toutes prêtes, sans base de données ni logiciel qui tourne en arrière-plan. C'est précisément ce qui les rend simples, rapides et peu fragiles.</p>
 
+<h2>Jekyll : de simples fichiers texte à un vrai site</h2>
+<p>GitHub Pages intègre un outil appelé <strong>Jekyll</strong>. Son rôle : prendre des fichiers de texte simples, écrits en <strong>Markdown</strong> (des fichiers qui se terminent par <code>.md</code>), et les transformer en un vrai site web, avec ses pages, sa mise en forme et ses menus, sans que vous ayez à tout développer vous-même.</p>
+<p>Le Markdown est un format de texte très simple : on écrit <code># Mon titre</code> pour un titre, <code>**mot**</code> pour mettre en gras, et Jekyll en fait de belles pages. Selon la documentation de GitHub, Jekyll est pris en charge directement par GitHub Pages. Ce site-ci n'utilise pas Jekyll : nous le fabriquons avec un petit outil maison, qui livre des pages toutes prêtes. Pour GitHub, cela revient au même.</p>
+
 <h2>Ce que cela coûte vraiment</h2>
 <ul>
   <li><strong>Le compte GitHub : gratuit.</strong></li>
   <li><strong>L'hébergement GitHub Pages : gratuit</strong>, dans des limites très larges pour un site vitrine.</li>
   <li><strong>Le certificat HTTPS : gratuit.</strong> GitHub le demande automatiquement à Let's Encrypt.</li>
-  <li><strong>Le nom de domaine : payant.</strong> C'est le seul coût vraiment obligatoire si vous voulez une adresse à votre nom. Un .eu coûte souvent quelques euros par an, un .lu un peu plus. Le prix varie selon le prestataire et se renouvelle chaque année.</li>
+  <li><strong>L'adresse en github.io : gratuite.</strong> GitHub fournit gratuitement une adresse de type <em>votre-compte.github.io</em> pour héberger votre site. Il n'est donc pas nécessaire d'acheter un nom de domaine pour commencer : pour un premier projet, cela peut tout à fait faire l'affaire.</li>
+  <li><strong>Le nom de domaine : facultatif, mais payant.</strong> Si vous voulez une adresse à votre nom, c'est le seul coût vraiment obligatoire. Un .eu coûte souvent quelques euros par an, un .lu un peu plus. Le prix varie selon le prestataire et se renouvelle chaque année.</li>
   <li><strong>Le formulaire de contact : un service externe.</strong> Un site statique ne peut pas envoyer d'e-mails seul. On passe par un service comme Formspree, qui reçoit les messages et vous les transmet. Vérifiez les limites de son offre gratuite.</li>
 </ul>
 <p>« Gratuit » veut donc dire sans abonnement d'hébergement, pas sans aucun frais. Et le temps de création d'un site, lui, a toujours un prix, que vous le passiez vous-même ou que vous le confiiez à quelqu'un.</p>
 
 <h2>Les étapes pour mettre son site en ligne</h2>
-<h3>1. Acheter son nom de domaine</h3>
-<p>C'est l'adresse de votre site, par exemple <em>votre-entreprise.eu</em>. Vous l'achetez chez un bureau d'enregistrement (un « registrar »). Choisissez un nom court, facile à dicter au téléphone, sans tirets en cascade. Notez bien le nom du prestataire : vous y reviendrez pour régler les DNS.</p>
+<h3>1. Choisir son adresse (le nom de domaine est facultatif)</h3>
+<p>Pour commencer, vous pouvez vous contenter de l'adresse gratuite en <em>github.io</em> et passer directement à l'étape 2. Pour une adresse à votre nom, par exemple <em>votre-entreprise.eu</em>, vous achetez un nom de domaine chez un bureau d'enregistrement (un « registrar »). Choisissez un nom court, facile à dicter au téléphone, sans tirets en cascade. Notez bien le nom du prestataire : vous y reviendrez pour régler les DNS.</p>
 
 <h3>2. Créer un compte GitHub et un dépôt</h3>
 <p>Une fois le compte créé, ouvrez le menu de création en haut à droite et choisissez « New repository ». Donnez-lui un nom et ajoutez un fichier README. Un point à connaître : sur l'offre gratuite de GitHub, le dépôt d'un site Pages doit être <strong>public</strong>. N'y rangez donc jamais de mot de passe ni de donnée privée : tout ce qui s'y trouve peut être lu.</p>
@@ -81,7 +86,8 @@
 <h3>4. Activer GitHub Pages</h3>
 <p>Dans le dépôt, cliquez sur <strong>Settings</strong>, puis sur <strong>Pages</strong> dans le menu de gauche. Choisissez la source de publication : la branche <code>main</code> et le dossier <code>/docs</code>, si c'est votre organisation. GitHub construit et publie le site. La documentation de GitHub indique que cela peut prendre jusqu'à 10 minutes après chaque modification. Un bouton « Visit site » vous mène ensuite à votre site, sur une adresse en <code>github.io</code>.</p>
 
-<h3>5. Connecter son nom de domaine</h3>
+<h3>5. Connecter son nom de domaine (seulement si vous en avez acheté un)</h3>
+<p>Si vous gardez l'adresse en <em>github.io</em>, sautez les étapes 5 et 6 : elles ne concernent que le nom de domaine à votre nom.</p>
 <p>C'est l'étape qui effraie le plus, et elle se fait en deux temps :</p>
 <ol>
   <li><strong>Côté GitHub :</strong> dans Settings, Pages, saisissez votre domaine dans « Custom domain » et enregistrez. Faites-le <em>avant</em> de toucher aux DNS : GitHub le recommande, pour éviter que quelqu'un d'autre ne s'approprie votre sous-domaine.</li>
@@ -91,6 +97,17 @@
 
 <h3>6. Vérifier le HTTPS</h3>
 <p>Une fois la vérification des DNS passée, GitHub demande tout seul un certificat. Quand la case <strong>Enforce HTTPS</strong> devient cochable dans Settings, Pages, cochez-la. Elle peut rester grisée un moment : c'est normal. Si elle l'est encore après plusieurs heures, vérifiez qu'il ne reste pas d'enregistrement DNS parasite, puis retirez le domaine dans GitHub, saisissez-le à nouveau et enregistrez : cela relance la demande de certificat.</p>
+
+<h2>Un exemple réel : l'Annuaire Pro Luxembourg</h2>
+<p>L'Annuaire Pro Luxembourg, un annuaire d'entreprises, est publié exactement de cette façon : ses fichiers sont rangés sur GitHub, et GitHub Pages les met en ligne. Il s'agit de pages toutes prêtes, générées à partir de données, sans base de données ni logiciel d'administration.</p>
+<figure class="capture">
+  <img src="/images/annuaire-accueil.jpg" alt="Page d'accueil de l'Annuaire Pro Luxembourg : « L'annuaire des professionnels au Luxembourg » et une barre de recherche" width="1141" height="534" loading="lazy">
+  <figcaption>La page d'accueil de l'Annuaire Pro Luxembourg : une recherche par métier ou par ville.</figcaption>
+</figure>
+<figure class="capture">
+  <img src="/images/annuaire-blog.jpg" alt="Liste des derniers articles du blog de l'Annuaire Pro Luxembourg, avec une colonne d'annonces à droite" width="1133" height="533" loading="lazy">
+  <figcaption>Le blog de l'annuaire : de simples pages, publiées de la même façon.</figcaption>
+</figure>
 
 <h2>Les avantages de GitHub Pages</h2>
 <ul>
@@ -112,7 +129,27 @@
 </ul>
 
 <h2>À qui cela convient-il ?</h2>
-<p>Aux indépendants, artisans, petites entreprises, associations et portfolios qui veulent présenter leur activité simplement, sans mensualité de plus. Si vous avez besoin d'une boutique en ligne, d'espaces clients ou de réservations en ligne, ce n'est pas la bonne solution, et mieux vaut le savoir avant de commencer.</p>
+<p>Aux indépendants, artisans, petites entreprises, associations et portfolios qui veulent présenter leur activité simplement, sans mensualité de plus. Si vous avez besoin d'une boutique en ligne, d'espaces clients ou de réservations en ligne, ce n'est pas la bonne solution, et mieux vaut le savoir avant de commencer. Pour un site d'entreprise destiné à vendre ou à accueillir beaucoup de visiteurs, regardez plutôt du côté de Cloudflare, ou combinez les deux.</p>
+
+<h2>GitHub Pages ou Cloudflare : lequel choisir ?</h2>
+<p>Pour résumer simplement :</p>
+<ul>
+  <li><strong>GitHub Pages</strong> : choisissez cette solution si vous voulez aller au plus simple pour un projet personnel, un portfolio ou une documentation liée à du code déjà hébergé sur GitHub.</li>
+  <li><strong>Cloudflare</strong> : choisissez cette solution si vous créez un site professionnel ou commercial, ou si votre site est susceptible d'attirer beaucoup de trafic.</li>
+</ul>
+<p>Les deux solutions ne sont pas incompatibles. On peut très bien <strong>ranger ses fichiers sur GitHub et utiliser Cloudflare pour diffuser le site</strong>. GitHub joue le rôle du classeur, où l'on garde les fichiers et l'historique de leurs modifications. Cloudflare joue le rôle du livreur : il garde des copies du site près des visiteurs, et republie le site tout seul quand les fichiers changent sur GitHub.</p>
+<figure class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="sg-t sg-d"><title id="sg-t">Les fichiers rangés d'un côté, le site distribué de l'autre</title><desc id="sg-d">Un dossier de fichiers étiqueté « Vos fichiers » envoie ses mises à jour vers un nuage étiqueté « Cloudflare », qui distribue le site à trois visiteurs.</desc>
+<g fill="none" stroke="#5e00f8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M178 100h70"/><path d="M236 88l14 12-14 12"/><path d="M392 100h60"/><path d="M440 88l14 12-14 12"/></g>
+<path d="M44 52h46l12 14h66a10 10 0 0 1 10 10v82a10 10 0 0 1-10 10H44a10 10 0 0 1-10-10V62a10 10 0 0 1 10-10z" fill="#fff" stroke="#5e00f8" stroke-width="4" stroke-linejoin="round"/>
+<rect x="56" y="92" width="76" height="9" rx="4.5" fill="#5e00f8"/><rect x="56" y="110" width="58" height="7" rx="3.5" fill="#c5a3ff"/><rect x="56" y="124" width="68" height="7" rx="3.5" fill="#c5a3ff"/>
+<path d="M290 130c-22 0-34-14-34-29 0-16 13-28 30-28 4-20 22-34 43-34 25 0 44 17 46 40 18 2 31 13 31 29 0 12-9 22-22 22z" fill="#fff" stroke="#5e00f8" stroke-width="4" stroke-linejoin="round"/>
+<path d="M324 88l-18 9v14c0 10 7 17 18 22 11-5 18-12 18-22V97z" fill="#f5efff" stroke="#5e00f8" stroke-width="3.5" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#5e00f8" stroke-width="4"><circle cx="510" cy="72" r="16"/><circle cx="562" cy="72" r="16"/><circle cx="536" cy="128" r="16"/></g>
+<g fill="none" stroke="#5e00f8" stroke-width="4" stroke-linecap="round"><path d="M486 110a24 24 0 0 1 48 0"/><path d="M538 110a24 24 0 0 1 48 0"/><path d="M512 166a24 24 0 0 1 48 0"/></g>
+<g font-family="inherit" font-size="16" font-weight="700" fill="#1e1b4b" text-anchor="middle"><text x="88" y="196">Vos fichiers</text><text x="324" y="196">Cloudflare</text><text x="536" y="196">Vos visiteurs</text></g>
+<g font-family="inherit" font-size="13" fill="#5b5675" text-anchor="middle"><text x="88" y="216">rangés et mis à jour ici</text><text x="324" y="216">distribue le site</text><text x="536" y="216">partout, rapidement</text></g>
+</svg></figure>
+<p>Exemple inventé : une boulangerie fictive modifie chaque lundi la page « pain de la semaine » dans ses fichiers sur GitHub. Cloudflare s'en aperçoit, republie le site, et les visiteurs reçoivent la nouvelle page rapidement. Pour comprendre ce que fait Cloudflare, avec un exemple réel, lisez <a href="/blog/cloudflare-c-est-quoi-site-web-luxembourg/">Cloudflare, c'est quoi ?</a></p>
 
 <h2>Et si l'on préfère ne pas s'en occuper ?</h2>
 <p>C'est tout à fait possible. Nous créons des sites vitrines sur ce modèle et nous nous chargeons du nom de domaine, des pages, de la mise en ligne et du HTTPS. Le tarif est annoncé avant de commencer. Pour le résumé en une page, consultez <a href="/site-vitrine/">notre page sur le site vitrine sans abonnement</a>, ou parlez-nous de votre projet <a href="/contact/">via le formulaire de contact</a>. Vous pouvez aussi voir <a href="/services/">l'ensemble de nos services</a>.</p>
@@ -124,6 +161,8 @@
   <li><a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site" rel="noopener" target="_blank">GitHub Docs : gérer un nom de domaine personnalisé</a></li>
   <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https" rel="noopener" target="_blank">GitHub Docs : sécuriser un site GitHub Pages avec HTTPS</a></li>
   <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits" rel="noopener" target="_blank">GitHub Docs : limites de GitHub Pages</a></li>
+  <li><a href="https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/about-github-pages-and-jekyll" rel="noopener" target="_blank">GitHub Docs : GitHub Pages et Jekyll</a></li>
+  <li><a href="https://developers.cloudflare.com/pages/configuration/git-integration/" rel="noopener" target="_blank">Cloudflare Docs : intégration Git de Pages</a></li>
 </ul>
 <aside class="auteur-bio" aria-label="À propos de l'auteur"><h2>À propos de l'auteur</h2><p>Passionné de trail et de course à pied, mais aussi d'informatique : GitHub, Claude, HTML, CSS et Python sont mes amis, et je fabrique parfois de petits sites web. À l&#x27;Agence R-P Visibility, je fabrique des sites vitrines sur GitHub Pages : cet article raconte ce que j&#x27;en ai appris.</p><ul><li><a href="https://agence-r-p-visibility.eu/" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>Agence RP</a></li><li><a href="https://annuaireproluxembourg.eu/" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Annuaire Pro LU</a></li><li><a href="https://run-nature.com/" rel="noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2z"/></svg>Run Nature</a></li><li><a href="https://lu.linkedin.com/in/seb-lux-77792818" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>LinkedIn</a></li><li><a href="https://x.com/Seb_Run_Nature" rel="me noopener" target="_blank"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4l16 16M20 4 4 20"/></svg>X</a></li></ul></aside>
 </main>

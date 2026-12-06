@@ -43,3 +43,8 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 
 ## Liens externes
 - Tout lien vers un autre domaine s'ouvre dans un nouvel onglet (`target="_blank"` + `rel="noopener"`, ajoutés automatiquement par `liens_externes()` dans build.py à l'écriture de chaque page) ; les liens internes (même domaine) restent dans l'onglet. Ne pas écrire `target` à la main.
+
+## Images et schémas dans les articles (6 déc. 2026)
+- Captures d'écran : fichiers JPG dans content/images/ (copiés vers /images/ par build.py), insérées dans l'article avec `<figure class="capture"><img src="{{base}}/images/nom.jpg" alt="…" width height loading="lazy"><figcaption>…</figcaption></figure>`. Masquer toute information de compte (e-mail, identifiant) avant d'ajouter une capture.
+- Schéma en ligne dans le corps d'un article : `{{svg:nom}}` = content/illustrations/nom.svg (mêmes couleurs que l'illustration d'en-tête ; texte court autorisé pour un schéma, pas de logo de marque).
+- Articles liés : « Cloudflare, c'est quoi ? » (captures moinscher.lu) et GitHub Pages (captures Annuaire Pro Luxembourg), qui se renvoient l'un à l'autre ; le pied de page de l'annuaire pointe vers l'article Cloudflare.

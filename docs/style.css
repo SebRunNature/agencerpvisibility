@@ -125,6 +125,9 @@ table.comp tbody th { background: #f5efff; width: 22%; }
 
 .illu { margin: 8px 0 6px; }
 .illu svg { display: block; width: 100%; max-width: 560px; height: auto; margin: 0 auto; }
+.capture { margin: 22px 0; }
+.capture img { display: block; width: 100%; height: auto; border: 1px solid #d9c2ff; border-radius: 10px; }
+.capture figcaption { margin-top: 8px; color: var(--gris); font-size: .9rem; text-align: center; }
 .en-bref { margin: 18px 0 26px; padding: 14px 18px; border: 1px solid #d9c2ff; border-left: 4px solid var(--accent); border-radius: 8px; background: #f5efff; }
 main .en-bref p { text-align: left; hyphens: none; margin: 0; }
 main .en-bref .eb-label { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; font-weight: 700; color: var(--accent); margin-bottom: 6px; }

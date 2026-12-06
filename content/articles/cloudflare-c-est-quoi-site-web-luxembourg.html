@@ -1,0 +1,112 @@
+titre: Cloudflare, c'est quoi ? Le guide simple, avec un exemple
+description: Cloudflare, c'est quoi ? Un service gratuit pour accélérer, protéger et même héberger un site web, expliqué sans jargon avec l'exemple de moinscher.lu.
+bio: J'utilise Cloudflare pour mes propres sites, dont moinscher.lu : cet article explique ce que j'en ai retenu, sans jargon.
+question: Cloudflare, c'est quoi, et est-ce utile pour mon site ?
+bref: Cloudflare est un service qui livre votre site à vos visiteurs rapidement et en sécurité, et qui peut aussi l'héberger. Sa formule de base est gratuite. Il suffit d'acheter un nom de domaine pour commencer.
+image: cloudflare-c-est-quoi
+---
+<p>Cloudflare est un service qui se place entre votre site et vos visiteurs pour le livrer plus vite et le protéger. Il peut aussi l'héberger, et sa formule de base est gratuite. Oui, son logo est un nuage. Non, vous n'aurez pas besoin de parapluie.</p>
+<p>Cet article s'adresse à ceux qui ne connaissent rien à l'informatique : pas de jargon inutile, des comparaisons de la vie courante, et un exemple bien réel, le site <strong>moinscher.lu</strong>.</p>
+
+<h2>Cloudflare, c'est quoi, en une image ?</h2>
+<p>Imaginez une boulangerie. Votre site web, c'est le pain. Si une seule boulangerie sert tous les clients du pays, il y a la queue le samedi matin, et les clients les plus éloignés attendent longtemps.</p>
+<p>Cloudflare, c'est un réseau de dépôts répartis dans de nombreux pays. Chacun garde une copie du pain frais. Votre visiteur est servi par le dépôt le plus proche de chez lui, donc plus vite. Et à l'entrée de chaque dépôt, un vigile refuse les clients qui viennent pour casser les vitrines.</p>
+<p>Dans le vocabulaire des informaticiens, on parle d'un « réseau de diffusion de contenu » (ou <em>CDN</em>) pour les copies réparties, et de protection contre les attaques pour le vigile. Retenez simplement : <strong>un site plus rapide et mieux protégé, sans que vous ayez à y toucher.</strong></p>
+
+<h2>À quoi ça sert, concrètement ?</h2>
+<ul>
+  <li><strong>Accélérer votre site.</strong> Les copies sont conservées près de vos visiteurs, au lieu de tout faire venir d'un seul endroit.</li>
+  <li><strong>Le protéger.</strong> Cloudflare filtre une partie des visites malveillantes, par exemple les attaques qui consistent à envoyer une quantité énorme de visites d'un coup pour faire tomber un site. Sa page de présentation de l'offre gratuite cite d'ailleurs la protection contre ces attaques.</li>
+  <li><strong>Afficher le petit cadenas.</strong> Le certificat de sécurité (le « HTTPS » qui fait apparaître le cadenas dans le navigateur) est inclus dans l'offre gratuite.</li>
+  <li><strong>Gérer l'adresse de votre site.</strong> Cloudflare peut tenir l'« annuaire téléphonique d'internet » (le <em>DNS</em>) qui indique où se trouve votre site quand quelqu'un tape votre adresse.</li>
+  <li><strong>Héberger votre site.</strong> Avec son espace « Workers et Pages », Cloudflare peut aussi stocker les fichiers du site et le diffuser, ce qui évite de louer un hébergement ailleurs.</li>
+</ul>
+<p>L'hébergement, c'est simplement l'endroit où vivent les fichiers de votre site, un peu comme un local commercial. Le nom de domaine, lui, est l'adresse postale de ce local.</p>
+
+<h2>Pourquoi c'est intéressant de l'utiliser ?</h2>
+<ul>
+  <li><strong>La formule de base est gratuite.</strong> Cloudflare indique sur sa page dédiée que son offre gratuite comprend notamment le certificat de sécurité, la diffusion rapide et la protection contre les attaques.</li>
+  <li><strong>C'est relativement facile à prendre en main.</strong> L'interface est en français et l'on avance par étapes. Un seul passage demande de l'attention, la connexion du nom de domaine, que je détaille plus bas.</li>
+  <li><strong>Pas de serveur à entretenir.</strong> Vous n'avez ni machine à surveiller, ni logiciel à mettre à jour sur un hébergement.</li>
+  <li><strong>Un site prêt à accueillir du monde.</strong> Si beaucoup de visiteurs arrivent en même temps, le réseau de copies absorbe mieux la vague qu'un site posé sur un seul petit serveur.</li>
+  <li><strong>Tout au même endroit.</strong> Adresse, sécurité, diffusion et hébergement peuvent se gérer depuis le même tableau de bord.</li>
+</ul>
+<p>Le message à retenir : on peut faire fonctionner un site professionnel avec des outils gratuits, sans infrastructure coûteuse. Cela ne veut pas dire sans travail : il faut créer le site, le relier à son adresse et le mettre en ligne. C'est un peu de technique à apprivoiser, ou un service que l'on peut confier à quelqu'un.</p>
+
+<h2>Un exemple concret : moinscher.lu</h2>
+<p>moinscher.lu est un comparateur de promotions de supermarchés au Luxembourg. Il lit les prospectus de plusieurs enseignes et montre, pour un même produit, où il est le moins cher pendant la période où les offres se chevauchent. C'est un site que je construis et que j'édite moi-même.</p>
+<figure class="capture">
+  <img src="{{base}}/images/moinscher-accueil.jpg" alt="Page d'accueil de moinscher.lu : « Les mêmes produits, moins chers cette semaine au Luxembourg », avec une barre de recherche de produit" width="1054" height="523" loading="lazy">
+  <figcaption>La page d'accueil de moinscher.lu : on cherche un produit, le site dit où il est le moins cher cette semaine.</figcaption>
+</figure>
+<figure class="capture">
+  <img src="{{base}}/images/moinscher-promos.jpg" alt="Page « Les promos de la semaine » de moinscher.lu : des cartes de produits avec le prix au litre dans plusieurs enseignes" width="1070" height="530" loading="lazy">
+  <figcaption>Les promos de la semaine : chaque carte compare le même produit dans plusieurs enseignes.</figcaption>
+</figure>
+<figure class="capture">
+  <img src="{{base}}/images/moinscher-blog.jpg" alt="Liste d'articles du blog de moinscher.lu : guides pour installer le site sur son téléphone, comparer les cartes de fidélité et les prix" width="1048" height="532" loading="lazy">
+  <figcaption>Le blog de moinscher.lu : des guides pour mieux utiliser le site et mieux comparer.</figcaption>
+</figure>
+<p>Voici le côté pratique, vu de l'intérieur. Ce site est publié avec Cloudflare : dans l'espace « Workers et Pages », il apparaît comme un projet auquel sont rattachés <strong>trois noms de domaine</strong>, avec la mention de la dernière mise en ligne, ici quelques heures plus tôt, et la mention « Automatic deployment on upload », c'est-à-dire une mise en ligne automatique dès que les fichiers sont envoyés.</p>
+<figure class="capture">
+  <img src="{{base}}/images/cloudflare-moinscher.jpg" alt="Tableau de bord Cloudflare du projet de moinscher.lu : trois domaines rattachés, dernière mise en ligne automatique quelques heures plus tôt" width="1338" height="611" loading="lazy">
+  <figcaption>Le tableau de bord Cloudflare de moinscher.lu : trois domaines, une mise en ligne automatique. (Les informations de compte ont été masquées.)</figcaption>
+</figure>
+<p>Pourquoi ce choix est cohérent pour un site de ce type :</p>
+<ul>
+  <li>Un comparateur de promotions est le genre de site qui peut voir arriver beaucoup de monde d'un coup : quand les prospectus changent, chacun veut voir les offres. Un réseau de copies est fait pour cela.</li>
+  <li>Les pages changent au rythme des prospectus, pas à chaque seconde. Ce sont des pages « toutes prêtes », qui se diffusent très bien depuis des copies.</li>
+  <li>Aucun serveur à surveiller le week-end : quand les nouvelles pages sont prêtes, on les envoie, et elles sont en ligne.</li>
+  <li>L'ensemble fonctionne avec des outils dont la formule de base est gratuite. Le seul achat indispensable reste le nom de domaine.</li>
+</ul>
+
+<h2>Ce qu'il faut pour se lancer</h2>
+<ol>
+  <li><strong>Acheter un nom de domaine.</strong> C'est l'adresse de votre site, par exemple <em>votre-entreprise.lu</em>. Elle s'achète chez un prestataire (un « registrar »), pour une somme annuelle. Cloudflare en vend aussi, mais la liste des extensions disponibles évolue : vérifiez qu'elle contient celle que vous voulez.</li>
+  <li><strong>Créer un compte Cloudflare gratuit</strong> et y ajouter votre domaine.</li>
+  <li><strong>Dire à votre prestataire de passer le relais à Cloudflare.</strong> Cloudflare vous donne deux adresses à recopier chez le prestataire où vous avez acheté le domaine (on parle de « serveurs de noms »). C'est le passage délicat : une faute de frappe et rien ne marche. Cloudflare prévient que la bascule peut prendre jusqu'à 24 heures, mais elle est souvent plus rapide.</li>
+  <li><strong>Mettre le site en ligne.</strong> Soit en envoyant les fichiers du site, soit en reliant Cloudflare à l'endroit où ils sont rangés, par exemple GitHub (voir plus bas).</li>
+</ol>
+<p>C'est donc « relativement facile », pas « magique ». La première fois, il vaut mieux être accompagné, ensuite on prend le pli.</p>
+
+<h2>Nom de domaine : .lu ou .eu ?</h2>
+<p>Un seul achat est obligatoire : le nom de domaine. Reste à choisir l'extension, la fin de l'adresse.</p>
+<ul>
+  <li><strong>Le .lu</strong> est l'extension du Luxembourg. Pour une activité qui vise surtout des clients luxembourgeois, c'est un signal clair, pour les visiteurs comme pour les moteurs de recherche. Google écrit d'ailleurs que les extensions de pays donnent un signal fort que le site est destiné à un pays précis. Il coûte en général un peu plus cher.</li>
+  <li><strong>Le .eu</strong> est l'extension européenne. Il est généralement moins cher. Google le range parmi les extensions « génériques », qu'il traite comme un .com : il ne dit donc rien sur le pays visé. Il convient bien à un petit budget ou à une activité qui s'adresse à plusieurs pays.</li>
+</ul>
+<p>Le bon choix dépend de votre activité : à qui vous vous adressez, quel budget vous avez, et si le nom que vous voulez est libre dans l'une ou l'autre extension. C'est un sujet dont on discute volontiers avec chaque client. Les prix varient d'un prestataire à l'autre et se renouvellent chaque année.</p>
+
+<h2>Cloudflare ou GitHub Pages : lequel choisir ?</h2>
+<p>Nous avons expliqué GitHub Pages dans <a href="{{base}}/blog/creer-site-vitrine-github-pages/">un autre article</a>. Les deux servent à publier un site gratuitement, mais ils ne visent pas les mêmes usages.</p>
+<ul>
+  <li><strong>GitHub Pages</strong> : le plus simple pour un projet personnel, un portfolio ou une documentation liée à du code déjà rangé sur GitHub. Une adresse gratuite en <em>github.io</em> est fournie, il n'est donc pas obligatoire d'acheter un nom de domaine pour commencer.</li>
+  <li><strong>Cloudflare</strong> : à privilégier pour un site professionnel ou commercial, ou si votre site peut attirer beaucoup de trafic. Il accélère et protège le site. Contrairement à GitHub Pages, dont les conditions écartent l'hébergement gratuit d'une activité commerciale en ligne, c'est le choix naturel quand le site sert une entreprise. Lisez tout de même les conditions de chaque service.</li>
+</ul>
+<p>Les deux ne s'opposent pas. On peut très bien <strong>ranger ses fichiers sur GitHub et utiliser Cloudflare pour diffuser le site</strong>. Cloudflare sait se brancher sur un dépôt GitHub : à chaque modification enregistrée, il republie le site tout seul.</p>
+{{svg:schema-github-cloudflare}}
+<p><strong>Un exemple inventé, pour fixer les idées.</strong> Une boulangerie fictive d'Esch-sur-Alzette garde les fichiers de son site sur GitHub, comme on range ses documents dans un classeur qui garde l'historique de chaque changement. Chaque lundi, elle modifie la page « pain de la semaine » et enregistre. Cloudflare s'en aperçoit, republie le site, et les visiteurs reçoivent la nouvelle page depuis la copie la plus proche de chez eux. GitHub joue le rôle du classeur, Cloudflare celui du livreur. Personne n'a eu à toucher à un serveur.</p>
+
+<h2>Les limites, pour rester honnête</h2>
+<ul>
+  <li><strong>Cloudflare ne fait pas monter un site dans Google à lui seul.</strong> Un site rapide est un meilleur départ, pas une garantie de classement. Les titres, les textes et les liens restent à travailler.</li>
+  <li><strong>L'offre gratuite a des limites.</strong> Pour l'hébergement « Pages », la documentation indique, au moment où nous écrivons, 20 000 fichiers par site et environ 25 Mo par fichier. Un site vitrine ou un blog en est très loin.</li>
+  <li><strong>Un site de ce type est « statique ».</strong> Il affiche des pages toutes prêtes. Un formulaire de contact passe par un service externe, et une boutique ou un espace clients demandent d'autres outils.</li>
+  <li><strong>Le nom de domaine reste payant</strong>, et se renouvelle chaque année.</li>
+  <li><strong>Vous dépendez des conditions d'un service externe.</strong> Lisez-les, comme pour tout service que l'on utilise pour son activité.</li>
+</ul>
+
+<h2>Et si l'on préfère ne pas s'en occuper ?</h2>
+<p>C'est tout à fait possible. Nous créons des sites vitrines et nous nous chargeons du nom de domaine, de la mise en ligne et de la sécurité. Le tarif est annoncé avant de commencer. Pour le résumé en une page, consultez <a href="{{base}}/site-vitrine/">notre page sur le site vitrine sans abonnement</a>, ou parlez-nous de votre projet <a href="{{base}}/contact/">via le formulaire de contact</a>.</p>
+<p class="small">Aucun prestataire ne peut promettre une position dans les résultats de recherche : un site bien construit est un bon départ, pas une garantie de classement.</p>
+
+<h2>Sources</h2>
+<ul class="small">
+  <li><a href="https://www.cloudflare.com/plans/free/" rel="noopener">Cloudflare : l'offre gratuite</a></li>
+  <li><a href="https://developers.cloudflare.com/pages/platform/limits/" rel="noopener">Cloudflare Docs : limites de Pages</a></li>
+  <li><a href="https://developers.cloudflare.com/pages/configuration/git-integration/" rel="noopener">Cloudflare Docs : intégration Git de Pages</a></li>
+  <li><a href="https://developers.cloudflare.com/dns/zone-setups/full-setup/setup/" rel="noopener">Cloudflare Docs : ajouter un domaine et changer les serveurs de noms</a></li>
+  <li><a href="https://www.cloudflare.com/tld-policies" rel="noopener">Cloudflare : extensions de domaine prises en charge</a></li>
+  <li><a href="https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites" rel="noopener">Google Search Central : sites multirégionaux et extensions de pays</a></li>
+  <li><a href="https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages" rel="noopener">GitHub Docs : à propos de GitHub Pages</a></li>
+</ul>

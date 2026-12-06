@@ -93,8 +93,15 @@ def lire(chemin):
     return meta, corps.strip()
 
 
+def schema(nom):
+    """Schéma SVG en ligne dans le corps d'un article : {{svg:nom}} = content/illustrations/nom.svg."""
+    svg = (RACINE / "content" / "illustrations" / f"{nom}.svg").read_text(encoding="utf-8").strip()
+    return f'<figure class="illu">{svg}</figure>'
+
+
 def remplacer(texte):
     texte = re.sub(r"\{\{icone:(\w+)\}\}", lambda m: icone(m.group(1)), texte)
+    texte = re.sub(r"\{\{svg:([\w-]+)\}\}", lambda m: schema(m.group(1)), texte)
     return (texte.replace("{{base}}", BASE).replace("{{email}}", CFG["email"])
             .replace("{{formulaire}}", formulaire()).replace("{{telephone}}", telephone()))
 
@@ -231,6 +238,8 @@ def main():
     SORTIE.mkdir()
     for f in ("style.css", "favicon.svg"):
         shutil.copy(RACINE / "assets" / f, SORTIE / f)
+    if (RACINE / "content" / "images").is_dir():  # captures d'écran et images des articles -> /images/
+        shutil.copytree(RACINE / "content" / "images", SORTIE / "images")
     (SORTIE / ".nojekyll").write_text("", encoding="utf-8")
 
     indexables = []
