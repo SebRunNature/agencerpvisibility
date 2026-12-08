@@ -263,6 +263,7 @@ def main():
             continue
         meta, corps = lire(fichier)
         articles.append((fichier.stem, meta, corps))
+    articles.sort(key=lambda a: a[1]["date"], reverse=True)  # les plus récents en haut
     if articles:
         liste = '<div class="blog-liste">' + "\n".join(
             f'<article class="carte-art">{vignette(m)}<h2><a href="{BASE}/blog/{s}/">{e(m["titre"])}</a></h2><p>{e(m["description"])}</p></article>'
