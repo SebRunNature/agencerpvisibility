@@ -36,7 +36,7 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 - Texte détaillé : l'explication complète vient après l'encart, avec les sources réelles en fin d'article (liens `rel="noopener"`).
 
 ## Bio d'auteur (articles du blog)
-- Chaque article du blog se termine par l'encart « À propos de l'auteur » (`bio_auteur()` dans build.py) : phrase fixe + une phrase adaptée au sujet, dans le champ d'en-tête `bio:` + liens courts à pictogrammes SVG (Agence RP, Annuaire Pro LU, Run Nature, LinkedIn, X). Même règle que l'annuaire : sobre, aucun fait inventé.
+- Chaque article du blog se termine par l'encart « À propos de l'auteur » (`bio_auteur()` dans build.py) : phrase fixe + une phrase adaptée au sujet, dans le champ d'en-tête `bio:` + liens courts à pictogrammes SVG (Agence RP, LinkedIn, X ; Annuaire Pro LU et Run Nature retirés le 8 déc. 2026). Même règle que l'annuaire : sobre, aucun fait inventé.
 
 ## Cache du CSS
 - build.py ajoute `?v=<empreinte>` à l'adresse de style.css (`VERSION_CSS`) : toute modification du CSS est visible tout de suite, sans vider le cache du navigateur.
