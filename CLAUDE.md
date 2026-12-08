@@ -57,3 +57,7 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 ## En-tête et téléphone (8 déc. 2026)
 - En-tête blanc : logo (content/images/logo-agence-rp-visibility.png, cliquable, alt « Agence R-P Visibility, référencement SEO au Luxembourg »), menu, bouton « Parlons de votre site », numéro fixe avec combiné SVG ; icône d'appel seule sur mobile.
 - Numéro : fixe 26 33 11 04 (site.json), affiché en clair et cliquable partout. Il remplace le GSM : ne plus publier le GSM ni utiliser de bouton « Voir le numéro ».
+
+## Phrases d'avertissement et hébergement (8 déc. 2026)
+- Pas de petite phrase d'avertissement isolée sous une section (« aucun prestataire ne peut garantir… ») : cela fait texte d'IA. Une limite utile s'intègre dans le paragraphe, en une phrase simple, ou on la retire. Toujours aucune promesse de classement.
+- Hébergement : l'agence travaille avec GitHub Pages (Annuaire Pro Luxembourg) et Cloudflare (moinscher.lu) ; présenter le choix selon le projet, pas GitHub seul.
