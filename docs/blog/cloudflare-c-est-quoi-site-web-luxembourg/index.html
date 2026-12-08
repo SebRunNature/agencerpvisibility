@@ -13,19 +13,21 @@
 <meta property="og:description" content="Cloudflare, c&#x27;est quoi ? Un service gratuit pour accélérer, protéger et même héberger un site web, expliqué sans jargon avec l&#x27;exemple de moinscher.lu.">
 <meta property="og:url" content="https://agence-r-p-visibility.eu/blog/cloudflare-c-est-quoi-site-web-luxembourg/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/style.css?v=54183989">
+<link rel="stylesheet" href="/style.css?v=3ea76b97">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/">Agence R-P Visibility</a>
-    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <a class="brand" href="/"><img src="/images/logo-agence-rp-visibility.png" alt="Agence R-P Visibility, référencement SEO au Luxembourg" width="239" height="60"></a>
     <nav id="menu-principal">
       <a href="/services/">Services</a>
       <a href="/a-propos/">À propos</a>
       <a href="/blog/">Blog</a>
       <a href="/contact/">Contact</a>
+      <a class="nav-cta" href="/contact/">Parlons de votre site</a>
     </nav>
+    <a class="nav-tel" href="tel:+35226331104" aria-label="Appeler l'agence au 26 33 11 04"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2z"/></svg><span>26 33 11 04</span></a>
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
   </div>
 </header>
 <script>document.querySelector(".burger").addEventListener("click",function(){var o=document.querySelector(".top").classList.toggle("ouvert");this.setAttribute("aria-expanded",o);this.setAttribute("aria-label",o?"Fermer le menu":"Ouvrir le menu");});</script>
@@ -33,17 +35,17 @@
 <p class="crumbs"><a href="/blog/">Blog</a></p>
 <h1>Cloudflare, c&#x27;est quoi ? Le guide simple, avec un exemple</h1>
 <figure class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="cf-t cf-d"><title id="cf-t">Un nuage qui distribue un site à plusieurs visiteurs</title><desc id="cf-d">Une page de site à gauche, un nuage avec un bouclier et un cadenas au centre, et trois appareils à droite (ordinateur, téléphone, tablette) reliés au nuage.</desc>
-<g fill="none" stroke="#d9c2ff" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"><path d="M150 120H245"/><path d="M395 105L470 62"/><path d="M395 120H502"/><path d="M395 135L470 198"/></g>
-<rect x="52" y="72" width="98" height="96" rx="12" fill="#fff" stroke="#5e00f8" stroke-width="4"/>
-<path d="M52 98h98" stroke="#5e00f8" stroke-width="3"/><circle cx="68" cy="85" r="4" fill="#5e00f8"/><circle cx="82" cy="85" r="4" fill="#5e00f8" opacity=".6"/>
-<rect x="66" y="112" width="70" height="9" rx="4.5" fill="#5e00f8"/><rect x="66" y="130" width="52" height="7" rx="3.5" fill="#c5a3ff"/><rect x="66" y="144" width="62" height="7" rx="3.5" fill="#c5a3ff"/>
-<path d="M250 160c-26 0-40-16-40-34 0-19 15-33 35-33 5-24 26-41 52-41 30 0 53 21 55 49 22 2 38 16 38 35 0 14-11 24-26 24z" fill="#fff" stroke="#5e00f8" stroke-width="5" stroke-linejoin="round"/>
-<path d="M320 82l32 12v22c0 18-13 31-32 38-19-7-32-20-32-38V94z" fill="#f5efff" stroke="#5e00f8" stroke-width="4" stroke-linejoin="round"/>
-<rect x="308" y="112" width="24" height="18" rx="4" fill="#5e00f8"/><path d="M313 112v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#5e00f8" stroke-width="4"/>
-<g fill="#fff" stroke="#5e00f8" stroke-width="4"><rect x="480" y="26" width="104" height="62" rx="8"/><rect x="512" y="104" width="38" height="66" rx="9"/><rect x="480" y="182" width="104" height="44" rx="8"/></g>
-<rect x="494" y="40" width="48" height="8" rx="4" fill="#5e00f8"/><rect x="494" y="56" width="70" height="6" rx="3" fill="#c5a3ff"/><rect x="494" y="68" width="52" height="6" rx="3" fill="#c5a3ff"/>
-<circle cx="531" cy="159" r="3" fill="#5e00f8"/><rect x="522" y="115" width="18" height="6" rx="3" fill="#c5a3ff"/>
-<rect x="494" y="196" width="56" height="7" rx="3.5" fill="#5e00f8"/><rect x="494" y="209" width="40" height="6" rx="3" fill="#c5a3ff"/>
+<g fill="none" stroke="#dcc9e6" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"><path d="M150 120H245"/><path d="M395 105L470 62"/><path d="M395 120H502"/><path d="M395 135L470 198"/></g>
+<rect x="52" y="72" width="98" height="96" rx="12" fill="#fff" stroke="#6b3f87" stroke-width="4"/>
+<path d="M52 98h98" stroke="#6b3f87" stroke-width="3"/><circle cx="68" cy="85" r="4" fill="#6b3f87"/><circle cx="82" cy="85" r="4" fill="#6b3f87" opacity=".6"/>
+<rect x="66" y="112" width="70" height="9" rx="4.5" fill="#6b3f87"/><rect x="66" y="130" width="52" height="7" rx="3.5" fill="#c3a3d3"/><rect x="66" y="144" width="62" height="7" rx="3.5" fill="#c3a3d3"/>
+<path d="M250 160c-26 0-40-16-40-34 0-19 15-33 35-33 5-24 26-41 52-41 30 0 53 21 55 49 22 2 38 16 38 35 0 14-11 24-26 24z" fill="#fff" stroke="#6b3f87" stroke-width="5" stroke-linejoin="round"/>
+<path d="M320 82l32 12v22c0 18-13 31-32 38-19-7-32-20-32-38V94z" fill="#f6f0f9" stroke="#6b3f87" stroke-width="4" stroke-linejoin="round"/>
+<rect x="308" y="112" width="24" height="18" rx="4" fill="#6b3f87"/><path d="M313 112v-6a7 7 0 0 1 14 0v6" fill="none" stroke="#6b3f87" stroke-width="4"/>
+<g fill="#fff" stroke="#6b3f87" stroke-width="4"><rect x="480" y="26" width="104" height="62" rx="8"/><rect x="512" y="104" width="38" height="66" rx="9"/><rect x="480" y="182" width="104" height="44" rx="8"/></g>
+<rect x="494" y="40" width="48" height="8" rx="4" fill="#6b3f87"/><rect x="494" y="56" width="70" height="6" rx="3" fill="#c3a3d3"/><rect x="494" y="68" width="52" height="6" rx="3" fill="#c3a3d3"/>
+<circle cx="531" cy="159" r="3" fill="#6b3f87"/><rect x="522" y="115" width="18" height="6" rx="3" fill="#c3a3d3"/>
+<rect x="494" y="196" width="56" height="7" rx="3.5" fill="#6b3f87"/><rect x="494" y="209" width="40" height="6" rx="3" fill="#c3a3d3"/>
 </svg></figure>
 <aside class="en-bref" aria-label="En bref"><p class="eb-label">En bref</p><p class="eb-q">Cloudflare, c&#x27;est quoi, et est-ce utile pour mon site ?</p><p class="eb-r">Cloudflare est un service qui livre votre site à vos visiteurs rapidement et en sécurité, et qui peut aussi l&#x27;héberger. Sa formule de base est gratuite. Il suffit d&#x27;acheter un nom de domaine pour commencer.</p></aside>
 <p>Cloudflare est un service qui se place entre votre site et vos visiteurs pour le livrer plus vite et le protéger. Il peut aussi l'héberger, et sa formule de base est gratuite. Oui, son logo est un nuage. Non, vous n'aurez pas besoin de parapluie.</p>
@@ -126,14 +128,14 @@
 </ul>
 <p>Les deux ne s'opposent pas. On peut très bien <strong>ranger ses fichiers sur GitHub et utiliser Cloudflare pour diffuser le site</strong>. Cloudflare sait se brancher sur un dépôt GitHub : à chaque modification enregistrée, il republie le site tout seul.</p>
 <figure class="illu"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="sg-t sg-d"><title id="sg-t">Les fichiers rangés d'un côté, le site distribué de l'autre</title><desc id="sg-d">Un dossier de fichiers étiqueté « Vos fichiers » envoie ses mises à jour vers un nuage étiqueté « Cloudflare », qui distribue le site à trois visiteurs.</desc>
-<g fill="none" stroke="#5e00f8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M178 100h70"/><path d="M236 88l14 12-14 12"/><path d="M392 100h60"/><path d="M440 88l14 12-14 12"/></g>
-<path d="M44 52h46l12 14h66a10 10 0 0 1 10 10v82a10 10 0 0 1-10 10H44a10 10 0 0 1-10-10V62a10 10 0 0 1 10-10z" fill="#fff" stroke="#5e00f8" stroke-width="4" stroke-linejoin="round"/>
-<rect x="56" y="92" width="76" height="9" rx="4.5" fill="#5e00f8"/><rect x="56" y="110" width="58" height="7" rx="3.5" fill="#c5a3ff"/><rect x="56" y="124" width="68" height="7" rx="3.5" fill="#c5a3ff"/>
-<path d="M290 130c-22 0-34-14-34-29 0-16 13-28 30-28 4-20 22-34 43-34 25 0 44 17 46 40 18 2 31 13 31 29 0 12-9 22-22 22z" fill="#fff" stroke="#5e00f8" stroke-width="4" stroke-linejoin="round"/>
-<path d="M324 88l-18 9v14c0 10 7 17 18 22 11-5 18-12 18-22V97z" fill="#f5efff" stroke="#5e00f8" stroke-width="3.5" stroke-linejoin="round"/>
-<g fill="#fff" stroke="#5e00f8" stroke-width="4"><circle cx="510" cy="72" r="16"/><circle cx="562" cy="72" r="16"/><circle cx="536" cy="128" r="16"/></g>
-<g fill="none" stroke="#5e00f8" stroke-width="4" stroke-linecap="round"><path d="M486 110a24 24 0 0 1 48 0"/><path d="M538 110a24 24 0 0 1 48 0"/><path d="M512 166a24 24 0 0 1 48 0"/></g>
-<g font-family="inherit" font-size="16" font-weight="700" fill="#1e1b4b" text-anchor="middle"><text x="88" y="196">Vos fichiers</text><text x="324" y="196">Cloudflare</text><text x="536" y="196">Vos visiteurs</text></g>
+<g fill="none" stroke="#6b3f87" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M178 100h70"/><path d="M236 88l14 12-14 12"/><path d="M392 100h60"/><path d="M440 88l14 12-14 12"/></g>
+<path d="M44 52h46l12 14h66a10 10 0 0 1 10 10v82a10 10 0 0 1-10 10H44a10 10 0 0 1-10-10V62a10 10 0 0 1 10-10z" fill="#fff" stroke="#6b3f87" stroke-width="4" stroke-linejoin="round"/>
+<rect x="56" y="92" width="76" height="9" rx="4.5" fill="#6b3f87"/><rect x="56" y="110" width="58" height="7" rx="3.5" fill="#c3a3d3"/><rect x="56" y="124" width="68" height="7" rx="3.5" fill="#c3a3d3"/>
+<path d="M290 130c-22 0-34-14-34-29 0-16 13-28 30-28 4-20 22-34 43-34 25 0 44 17 46 40 18 2 31 13 31 29 0 12-9 22-22 22z" fill="#fff" stroke="#6b3f87" stroke-width="4" stroke-linejoin="round"/>
+<path d="M324 88l-18 9v14c0 10 7 17 18 22 11-5 18-12 18-22V97z" fill="#f6f0f9" stroke="#6b3f87" stroke-width="3.5" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#6b3f87" stroke-width="4"><circle cx="510" cy="72" r="16"/><circle cx="562" cy="72" r="16"/><circle cx="536" cy="128" r="16"/></g>
+<g fill="none" stroke="#6b3f87" stroke-width="4" stroke-linecap="round"><path d="M486 110a24 24 0 0 1 48 0"/><path d="M538 110a24 24 0 0 1 48 0"/><path d="M512 166a24 24 0 0 1 48 0"/></g>
+<g font-family="inherit" font-size="16" font-weight="700" fill="#2e1a3d" text-anchor="middle"><text x="88" y="196">Vos fichiers</text><text x="324" y="196">Cloudflare</text><text x="536" y="196">Vos visiteurs</text></g>
 <g font-family="inherit" font-size="13" fill="#5b5675" text-anchor="middle"><text x="88" y="216">rangés et mis à jour ici</text><text x="324" y="216">distribue le site</text><text x="536" y="216">partout, rapidement</text></g>
 </svg></figure>
 <p><strong>Un exemple inventé, pour fixer les idées.</strong> Une boulangerie fictive d'Esch-sur-Alzette garde les fichiers de son site sur GitHub, comme on range ses documents dans un classeur qui garde l'historique de chaque changement. Chaque lundi, elle modifie la page « pain de la semaine » et enregistre. Cloudflare s'en aperçoit, republie le site, et les visiteurs reçoivent la nouvelle page depuis la copie la plus proche de chez eux. GitHub joue le rôle du classeur, Cloudflare celui du livreur. Personne n'a eu à toucher à un serveur.</p>
@@ -169,6 +171,7 @@
     <a href="/blog/">Blog</a> ·
     <a href="/mentions-legales/">Mentions légales</a> ·
     <a href="/confidentialite/">Confidentialité</a></p>
+    <p><a class="pied-tel" href="tel:+35226331104" aria-label="Appeler l'agence au 26 33 11 04"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2z"/></svg><span>26 33 11 04</span></a></p>
     <p>Édité par Agence R-P Visibility · Luxembourg · © 2026</p>
   </div>
 </footer>

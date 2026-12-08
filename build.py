@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Génère le site statique dans docs/ à partir de content/, assets/ et site.json.
 Usage : python3 -I build.py   (aucune dépendance)."""
-import base64, html, json, re, shutil
+import html, json, re, shutil
 from urllib.parse import urlparse
 from pathlib import Path
 
@@ -107,32 +107,21 @@ def remplacer(texte):
             .replace("{{formulaire}}", formulaire()).replace("{{telephone}}", telephone()))
 
 
-def telephone():
-    """Bouton « Voir le numéro » : le numéro n'est pas écrit dans la page, il est assemblé au clic (anti-collecte automatique)."""
+ICO_TEL = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+           '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.8 2z"/></svg>')
+
+
+def telephone(classe="tel"):
+    """Numéro fixe affiché en clair et cliquable (tel:)."""
     num = CFG.get("telephone", "")
     if not num:
         return ""
-    code = base64.b64encode(num[::-1].encode()).decode()
-    return (f'<span class="tel"><button type="button" class="tel-btn" data-t="{code}">Voir le numéro</button>'
-            f'<noscript>Numéro affiché avec JavaScript : écrivez-nous à {e(CFG["email"])}.</noscript></span>')
+    court = num.removeprefix("+352").strip()
+    return (f'<a class="{classe}" href="tel:{num.replace(" ", "")}" aria-label="Appeler l\'agence au {court}">'
+            f'{ICO_TEL}<span>{court}</span></a>')
 
 
 SCRIPT_PLX = """<script>(function(){var l=document.querySelectorAll('.plx-l');if(!l.length||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var t=false;function m(){t=false;var y=window.scrollY||0;for(var i=0;i<l.length;i++){l[i].style.transform='translate3d(0,'+(y*l[i].getAttribute('data-vitesse')).toFixed(1)+'px,0)';}}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(m);}},{passive:true});})();</script>"""
-
-SCRIPT_TEL = """<script>
-document.querySelectorAll('.tel-btn').forEach(function (b) {
-  b.addEventListener('click', function () {
-    var n = atob(b.dataset.t).split('').reverse().join('');
-    var a = document.createElement('a');
-    a.href = 'tel:' + n.replace(/\\s/g, '');
-    a.textContent = n;
-    b.replaceWith(a);
-    a.focus();
-  });
-});
-</script>
-"""
-
 
 def formulaire():
     if not CFG.get("formspree"):
@@ -161,7 +150,8 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False):
     jsonld = ""
     if accueil:
         donnees = {"@context": "https://schema.org", "@type": "Organization", "name": NOM, "url": f"{URL}/",
-                   "description": description, "areaServed": "Luxembourg"}
+                   "description": description, "areaServed": "Luxembourg", "telephone": CFG.get("telephone", ""),
+                   "logo": f"{URL}/images/logo-agence-rp-visibility.png"}
         jsonld = f'<script type="application/ld+json">{json.dumps(donnees, ensure_ascii=False)}</script>\n'
     return f'''<!DOCTYPE html>
 <html lang="fr">
@@ -183,11 +173,13 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False):
 <body>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="{BASE}/">{e(NOM)}</a>
-    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
+    <a class="brand" href="{BASE}/"><img src="{BASE}/images/logo-agence-rp-visibility.png" alt="Agence R-P Visibility, référencement SEO au Luxembourg" width="239" height="60"></a>
     <nav id="menu-principal">
       {nav.rstrip()}
+      <a class="nav-cta" href="{BASE}/contact/">Parlons de votre site</a>
     </nav>
+    {telephone("nav-tel")}
+    <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
   </div>
 </header>
 <script>document.querySelector(".burger").addEventListener("click",function(){{var o=document.querySelector(".top").classList.toggle("ouvert");this.setAttribute("aria-expanded",o);this.setAttribute("aria-label",o?"Fermer le menu":"Ouvrir le menu");}});</script>
@@ -197,10 +189,11 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False):
 <footer class="foot">
   <div class="wrap">
     <p>{pied}</p>
+    <p>{telephone("pied-tel")}</p>
     <p>Édité par {e(NOM)} · Luxembourg · © {CFG["annee"]}</p>
   </div>
 </footer>
-{SCRIPT_TEL if 'tel-btn' in corps else ""}{SCRIPT_PLX if 'plx-l' in corps else ""}</body>
+{SCRIPT_PLX if 'plx-l' in corps else ""}</body>
 </html>
 '''
 
@@ -279,11 +272,11 @@ def main():
     svg404 = (
         '<svg viewBox="0 0 520 220" role="img" aria-labelledby="e4-t e4-d"><title id="e4-t">Erreur 404</title>'
         '<desc id="e4-d">Les chiffres 4, 0 et 4. Le 0 est une loupe qui cherche en vain, avec un point d\'interrogation à l\'intérieur.</desc>'
-        '<g font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="170" fill="#5e00f8">'
+        '<g font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="170" fill="#6b3f87">'
         '<text x="30" y="170">4</text><text x="370" y="170">4</text></g>'
-        '<circle cx="260" cy="104" r="62" fill="#f5efff" stroke="#5e00f8" stroke-width="14"/>'
-        '<path d="M306 150 L350 196" stroke="#5e00f8" stroke-width="18" stroke-linecap="round"/>'
-        '<text x="260" y="128" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="76" fill="#5e00f8">?</text>'
+        '<circle cx="260" cy="104" r="62" fill="#f6f0f9" stroke="#6b3f87" stroke-width="14"/>'
+        '<path d="M306 150 L350 196" stroke="#6b3f87" stroke-width="18" stroke-linecap="round"/>'
+        '<text x="260" y="128" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="76" fill="#6b3f87">?</text>'
         '<circle cx="222" cy="86" r="5" fill="#12372a" fill-opacity="0"/></svg>')
     liens404 = [("", "Retour à l'accueil", True), ("/services/", "Voir les services", False),
                 ("/site-vitrine/", "Site vitrine sans abonnement", False), ("/contact/", "Nous écrire", False)]

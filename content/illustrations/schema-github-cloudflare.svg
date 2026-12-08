@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="sg-t sg-d"><title id="sg-t">Les fichiers rangés d'un côté, le site distribué de l'autre</title><desc id="sg-d">Un dossier de fichiers étiqueté « Vos fichiers » envoie ses mises à jour vers un nuage étiqueté « Cloudflare », qui distribue le site à trois visiteurs.</desc>
-<g fill="none" stroke="#5e00f8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M178 100h70"/><path d="M236 88l14 12-14 12"/><path d="M392 100h60"/><path d="M440 88l14 12-14 12"/></g>
-<path d="M44 52h46l12 14h66a10 10 0 0 1 10 10v82a10 10 0 0 1-10 10H44a10 10 0 0 1-10-10V62a10 10 0 0 1 10-10z" fill="#fff" stroke="#5e00f8" stroke-width="4" stroke-linejoin="round"/>
-<rect x="56" y="92" width="76" height="9" rx="4.5" fill="#5e00f8"/><rect x="56" y="110" width="58" height="7" rx="3.5" fill="#c5a3ff"/><rect x="56" y="124" width="68" height="7" rx="3.5" fill="#c5a3ff"/>
-<path d="M290 130c-22 0-34-14-34-29 0-16 13-28 30-28 4-20 22-34 43-34 25 0 44 17 46 40 18 2 31 13 31 29 0 12-9 22-22 22z" fill="#fff" stroke="#5e00f8" stroke-width="4" stroke-linejoin="round"/>
-<path d="M324 88l-18 9v14c0 10 7 17 18 22 11-5 18-12 18-22V97z" fill="#f5efff" stroke="#5e00f8" stroke-width="3.5" stroke-linejoin="round"/>
-<g fill="#fff" stroke="#5e00f8" stroke-width="4"><circle cx="510" cy="72" r="16"/><circle cx="562" cy="72" r="16"/><circle cx="536" cy="128" r="16"/></g>
-<g fill="none" stroke="#5e00f8" stroke-width="4" stroke-linecap="round"><path d="M486 110a24 24 0 0 1 48 0"/><path d="M538 110a24 24 0 0 1 48 0"/><path d="M512 166a24 24 0 0 1 48 0"/></g>
-<g font-family="inherit" font-size="16" font-weight="700" fill="#1e1b4b" text-anchor="middle"><text x="88" y="196">Vos fichiers</text><text x="324" y="196">Cloudflare</text><text x="536" y="196">Vos visiteurs</text></g>
+<g fill="none" stroke="#6b3f87" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M178 100h70"/><path d="M236 88l14 12-14 12"/><path d="M392 100h60"/><path d="M440 88l14 12-14 12"/></g>
+<path d="M44 52h46l12 14h66a10 10 0 0 1 10 10v82a10 10 0 0 1-10 10H44a10 10 0 0 1-10-10V62a10 10 0 0 1 10-10z" fill="#fff" stroke="#6b3f87" stroke-width="4" stroke-linejoin="round"/>
+<rect x="56" y="92" width="76" height="9" rx="4.5" fill="#6b3f87"/><rect x="56" y="110" width="58" height="7" rx="3.5" fill="#c3a3d3"/><rect x="56" y="124" width="68" height="7" rx="3.5" fill="#c3a3d3"/>
+<path d="M290 130c-22 0-34-14-34-29 0-16 13-28 30-28 4-20 22-34 43-34 25 0 44 17 46 40 18 2 31 13 31 29 0 12-9 22-22 22z" fill="#fff" stroke="#6b3f87" stroke-width="4" stroke-linejoin="round"/>
+<path d="M324 88l-18 9v14c0 10 7 17 18 22 11-5 18-12 18-22V97z" fill="#f6f0f9" stroke="#6b3f87" stroke-width="3.5" stroke-linejoin="round"/>
+<g fill="#fff" stroke="#6b3f87" stroke-width="4"><circle cx="510" cy="72" r="16"/><circle cx="562" cy="72" r="16"/><circle cx="536" cy="128" r="16"/></g>
+<g fill="none" stroke="#6b3f87" stroke-width="4" stroke-linecap="round"><path d="M486 110a24 24 0 0 1 48 0"/><path d="M538 110a24 24 0 0 1 48 0"/><path d="M512 166a24 24 0 0 1 48 0"/></g>
+<g font-family="inherit" font-size="16" font-weight="700" fill="#2e1a3d" text-anchor="middle"><text x="88" y="196">Vos fichiers</text><text x="324" y="196">Cloudflare</text><text x="536" y="196">Vos visiteurs</text></g>
 <g font-family="inherit" font-size="13" fill="#5b5675" text-anchor="middle"><text x="88" y="216">rangés et mis à jour ici</text><text x="324" y="216">distribue le site</text><text x="536" y="216">partout, rapidement</text></g>
 </svg>
