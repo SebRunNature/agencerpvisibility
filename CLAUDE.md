@@ -25,7 +25,7 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 - Acheter le domaine, puis ajouter la ligne « nom de domaine enregistré chez … » dans les mentions légales.
 - Activer GitHub Pages : Settings → Pages → branche main, dossier /docs.
 - Contenu GitHub (décidé le 1er déc. 2026) : 1) page explicative simple « site vitrine sans abonnement » (page pilier) ; 2) article de blog détaillé (tutoriel étape par étape, captures d'écran réelles) ; 3) maillage interne dans les deux sens (page ↔ article ↔ services ↔ contact) ; 4) dans le pied de page de l'annuaire, relier « Création de site vitrine » à la page de l'agence ; 5) quand tout est en place, vérifier l'indexation (Search Console).
-- Articles de blog à écrire (liste décidée) : Search Console avec/sans accès ; erreurs 404 ; titres et descriptions. Déjà publiés (2 déc. 2026) : recherche IA / GEO ; GitHub Pages (tutoriel) ; « Page 404 : la soigner, et pourquoi ne pas la rediriger » (accroche : une vraie 404 n'est jamais indexée, d'où un article indexable à part).
+- Articles de blog à écrire (liste décidée) : Search Console avec/sans accès ; titres et descriptions. Publié le 8 déc. 2026 : « Search Console ou Google Analytics » (/blog/search-console-ou-google-analytics-luxembourg/). Déjà publiés (2 déc. 2026) : recherche IA / GEO ; GitHub Pages (tutoriel) ; « Page 404 : la soigner, et pourquoi ne pas la rediriger » (accroche : une vraie 404 n'est jamais indexée, d'où un article indexable à part).
 - Article futur (idée du 2 déc. 2026) : « Acquisition de backlinks » traitée en profondeur : comment un site jeune gagne des liens légitimes (contenus utiles, mentions naturelles, partenariats, annuaires sérieux). L'acquisition de liens n'est pas interdite par Google ; ce qui l'est, ce sont les schémas de liens destinés à manipuler le classement (achat sans rel="sponsored", échanges massifs…). Ne jamais promettre de classement ni vendre des « backlinks » comme argument marketing.
 
 ## Structure d'un article de blog (décidée le 2 déc. 2026)
@@ -61,3 +61,6 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 ## Phrases d'avertissement et hébergement (8 déc. 2026)
 - Pas de petite phrase d'avertissement isolée sous une section (« aucun prestataire ne peut garantir… ») : cela fait texte d'IA. Une limite utile s'intègre dans le paragraphe, en une phrase simple, ou on la retire. Toujours aucune promesse de classement.
 - Hébergement : l'agence travaille avec GitHub Pages (Annuaire Pro Luxembourg) et Cloudflare (moinscher.lu) ; présenter le choix selon le projet, pas GitHub seul.
+
+## Page Blog (8 déc. 2026)
+- Chaque article y apparaît en carte avec son illustration en vignette (`vignette()` dans build.py), titre et description ; deux colonnes, une sur mobile. D'où : tout article a un champ `image:`.

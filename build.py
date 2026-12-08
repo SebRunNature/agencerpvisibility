@@ -88,6 +88,17 @@ def illustration(meta):
     return f'<figure class="illu">{svg}</figure>'
 
 
+def vignette(meta):
+    """Illustration de l'article en petit, pour la page Blog (décorative : le titre dit déjà le sujet)."""
+    nom = meta.get("image")
+    if not nom:
+        return ""
+    svg = (RACINE / "content" / "illustrations" / f"{nom}.svg").read_text(encoding="utf-8").strip()
+    svg = re.sub(r"<(title|desc)\b[^>]*>.*?</\1>", "", svg, flags=re.S)
+    svg = re.sub(r'\s(role|aria-labelledby)="[^"]*"', "", svg)
+    return '<div class="vign">' + svg.replace("<svg ", '<svg aria-hidden="true" ', 1) + "</div>"
+
+
 def lire(chemin):
     entete, corps = chemin.read_text(encoding="utf-8").split("\n---\n", 1)
     meta = dict(l.split(": ", 1) for l in entete.splitlines() if ": " in l)
@@ -253,9 +264,9 @@ def main():
         meta, corps = lire(fichier)
         articles.append((fichier.stem, meta, corps))
     if articles:
-        liste = "\n".join(
-            f'<div class="card"><h3><a href="{BASE}/blog/{s}/">{e(m["titre"])}</a></h3><p>{e(m["description"])}</p></div>'
-            for s, m, _ in articles)
+        liste = '<div class="blog-liste">' + "\n".join(
+            f'<article class="carte-art">{vignette(m)}<h2><a href="{BASE}/blog/{s}/">{e(m["titre"])}</a></h2><p>{e(m["description"])}</p></article>'
+            for s, m, _ in articles) + "</div>"
     else:
         liste = '<p class="card">Aucun article pour le moment.</p>'
     ecrire("blog", page("blog", "Blog", "Articles de l'Agence R-P Visibility sur le référencement et la visibilité en ligne.",
