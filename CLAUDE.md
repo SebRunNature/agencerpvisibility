@@ -50,7 +50,7 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 - Articles liés : « Cloudflare, c'est quoi ? » (captures moinscher.lu) et GitHub Pages (captures Annuaire Pro Luxembourg), qui se renvoient l'un à l'autre ; le pied de page de l'annuaire pointe vers l'article Cloudflare.
 
 ## Accueil et référencement local (8 déc. 2026)
-- Accueil : titre « Être trouvé sur Google, sans jargon » avec dessin ordinateur + café ; 3 cartes (SEO, Référencement local, Contenus et présence en ligne) ; une phrase sur le GEO (pas de sigle AEO, pas de « référencement commercial / produit ») ; « Ce que nous avons construit » (Annuaire Pro Luxembourg, moinscher.lu) ; 3 étapes ; foire aux questions en `<details>` ; bandeau de contact. Rester simple d'entretien : pas de vidéo, carrousel ni bibliothèque.
+- Accueil : titre « Être trouvé sur Google, sans jargon » avec dessin ordinateur + café ; 3 cartes (SEO, Référencement local, Contenus et présence en ligne) ; une phrase sur le GEO (pas de sigle AEO, pas de « référencement commercial / produit ») ; « Ce que nous avons construit » (Annuaire Pro Luxembourg, moinscher.lu, puis bouton « En voir plus » = `<details>` natif : texte sur les applications hébergées sur GitHub Pages et 3 cartes, Suivi trail, Minuteur d'intervalle, Montre de Vie, ajoutés le 9 déc. 2026 ; aperçus `apercu-*.jpg` 928×461 dans content/images/) ; 3 étapes ; foire aux questions en `<details>` ; bandeau de contact. Rester simple d'entretien : pas de vidéo, carrousel ni bibliothèque.
 - L'agence crée ou améliore les fiches Google (Google Business Profile) ; ne jamais garantir une place sur la carte.
 - Le texte fixe de la bio d'auteur (`BIO_FIXE`) ne parle plus de trail ni de course à pied.
 
