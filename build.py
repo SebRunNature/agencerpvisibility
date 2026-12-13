@@ -139,6 +139,8 @@ def formulaire():
 <label>Nom<input type="text" name="nom" required autocomplete="name"></label>
 <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
 <label>Entreprise (facultatif)<input type="text" name="entreprise" autocomplete="organization"></label>
+<label>Adresse de votre site (facultatif)<input type="text" name="site" inputmode="url" autocomplete="url" placeholder="monsite.lu"></label>
+<label>Téléphone (facultatif)<input type="tel" name="telephone" autocomplete="tel"></label>
 <label>Message<textarea name="message" required></textarea></label>
 <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="hidden" name="_subject" value="Nouveau message via le site Agence R-P Visibility">

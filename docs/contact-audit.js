@@ -4,10 +4,15 @@
   var f = document.querySelector('form.form');
   if (!f) return;
   var m = f.querySelector('textarea[name="message"]');
-  if (m && !m.value) m.value = 'Je souhaite un audit SEO gratuit.\nAdresse de mon site : ';
+  if (m && !m.value) m.value = 'Je souhaite un audit SEO gratuit.';
   var s = f.querySelector('input[name="_subject"]');
   if (s) s.value = 'Demande d’audit SEO gratuit via le site Agence R-P Visibility';
   var b = document.getElementById('audit-gratuit');
   if (b) b.classList.add('mis-en-avant');
-  if (m) { m.focus(); m.setSelectionRange(m.value.length, m.value.length); }
+  var u = f.querySelector('input[name="site"]');
+  if (u) {
+    u.required = true;
+    if (u.previousSibling && u.previousSibling.nodeType === 3) u.previousSibling.nodeValue = 'Adresse de votre site';
+    u.focus();
+  }
 })();

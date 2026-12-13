@@ -33,14 +33,16 @@
 <script>document.querySelector(".burger").addEventListener("click",function(){var o=document.querySelector(".top").classList.toggle("ouvert");this.setAttribute("aria-expanded",o);this.setAttribute("aria-label",o?"Fermer le menu":"Ouvrir le menu");});</script>
 <main class="wrap">
 <h1>Contact</h1>
-<div class="encart encart-ico" id="audit-gratuit"><span class="ico" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="54" height="40" rx="6"/><path d="M5 20h54M14 30h16M14 38h10"/><circle cx="43" cy="40" r="9" fill="#fff"/><path d="M50 47l9 9" stroke-width="6"/></g><circle cx="12" cy="14" r="2"/><circle cx="19" cy="14" r="2"/></svg></span><p><strong>Audit SEO gratuit.</strong> Indiquez l'adresse de votre site dans le message : nous regardons ses positions sur Google, ses points techniques, ses concurrents et sa visibilité dans les IA, puis nous vous répondons par e-mail. Sans engagement.</p></div>
-<div class="encart encart-ico"><span class="ico" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="48" height="34" rx="5"/><path d="M4 19l24 16 24-16"/><circle cx="44" cy="44" r="9" fill="#fff"/><path d="M51 51l9 9" stroke-width="5"/></g></svg></span><p>Décrivez votre activité et ce que vous souhaitez obtenir, nous répondons par e-mail. Quatre champs seulement, dont un facultatif : une agence de référencement qui vous ferait remplir douze champs serait déjà un mauvais signe.</p></div>
+<div class="encart encart-ico" id="audit-gratuit"><span class="ico" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="54" height="40" rx="6"/><path d="M5 20h54M14 30h16M14 38h10"/><circle cx="43" cy="40" r="9" fill="#fff"/><path d="M50 47l9 9" stroke-width="6"/></g><circle cx="12" cy="14" r="2"/><circle cx="19" cy="14" r="2"/></svg></span><p><strong>Audit SEO gratuit.</strong> Indiquez l'adresse de votre site dans le formulaire : nous regardons ses positions sur Google, ses points techniques, ses concurrents et sa visibilité dans les IA, puis nous vous répondons par e-mail. Sans engagement.</p></div>
+<div class="encart encart-ico"><span class="ico" aria-hidden="true"><svg viewBox="0 0 64 64" fill="currentColor"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="48" height="34" rx="5"/><path d="M4 19l24 16 24-16"/><circle cx="44" cy="44" r="9" fill="#fff"/><path d="M51 51l9 9" stroke-width="5"/></g></svg></span><p>Décrivez votre activité et ce que vous souhaitez obtenir, nous répondons par e-mail. Six champs seulement, dont trois facultatifs : une agence de référencement qui vous ferait remplir douze champs serait déjà un mauvais signe.</p></div>
 <div class="duo">
 <div>
 <form action="https://formspree.io/f/xeagwoyb" method="POST" class="form">
 <label>Nom<input type="text" name="nom" required autocomplete="name"></label>
 <label>E-mail<input type="email" name="email" required autocomplete="email"></label>
 <label>Entreprise (facultatif)<input type="text" name="entreprise" autocomplete="organization"></label>
+<label>Adresse de votre site (facultatif)<input type="text" name="site" inputmode="url" autocomplete="url" placeholder="monsite.lu"></label>
+<label>Téléphone (facultatif)<input type="tel" name="telephone" autocomplete="tel"></label>
 <label>Message<textarea name="message" required></textarea></label>
 <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
 <input type="hidden" name="_subject" value="Nouveau message via le site Agence R-P Visibility">
@@ -78,6 +80,6 @@
     <p>Édité par Agence R-P Visibility · Luxembourg · © 2026</p>
   </div>
 </footer>
-<script src="/contact-audit.js?v=3405cc9d" defer></script>
+<script src="/contact-audit.js?v=59f4f354" defer></script>
 </body>
 </html>
