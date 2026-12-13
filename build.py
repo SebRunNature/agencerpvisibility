@@ -17,6 +17,7 @@ NAV = [("services", "Services"), ("a-propos", "À propos"), ("blog", "Blog"), ("
 PIED = [("contact", "Contact"), ("blog", "Blog"), ("mentions-legales", "Mentions légales"), ("confidentialite", "Confidentialité")]
 e = html.escape
 import hashlib
+VERSION_JS = hashlib.md5(b"".join((RACINE / "assets" / f).read_bytes() for f in ("popup-audit.js", "contact-audit.js"))).hexdigest()[:8]
 VERSION_CSS = hashlib.md5((RACINE / "assets" / "style.css").read_bytes()).hexdigest()[:8]  # change à chaque modif du CSS : évite l'ancien CSS en cache
 BLOG_ACTIF = any(not f.name.startswith("_") for f in (RACINE / "content" / "articles").glob("*.html"))  # lien Blog visible seulement s'il y a des articles
 
@@ -145,6 +146,9 @@ def formulaire():
 </form>'''
 
 
+POPUP_EXCLUS = ("contact", "mentions-legales", "confidentialite", "404")
+
+
 def page(chemin_url, titre, description, corps, robots=None, accueil=False):
     """chemin_url : '' pour l'accueil, sinon 'services' ou 'blog/mon-article'."""
     canon = f"{URL}/{chemin_url}/" if chemin_url else f"{URL}/"
@@ -160,6 +164,10 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False):
                    "description": description, "areaServed": "Luxembourg", "telephone": CFG.get("telephone", ""),
                    "logo": f"{URL}/images/logo-agence-rp-visibility.png"}
         jsonld = f'<script type="application/ld+json">{json.dumps(donnees, ensure_ascii=False)}</script>\n'
+    # Pop-up « Audit SEO gratuit » : partout sauf Contact (où l'on y est déjà), mentions légales et confidentialité.
+    popup = "" if chemin_url in POPUP_EXCLUS else f'<script src="{BASE}/popup-audit.js?v={VERSION_JS}" data-lien="{BASE}/contact/?audit=gratuit" defer></script>\n'
+    if chemin_url == "contact":
+        popup = f'<script src="{BASE}/contact-audit.js?v={VERSION_JS}" defer></script>\n'
     return f'''<!DOCTYPE html>
 <html lang="fr">
 <head>
@@ -200,7 +208,7 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False):
     <p>Édité par {e(NOM)} · Luxembourg · © {CFG["annee"]}</p>
   </div>
 </footer>
-{SCRIPT_PLX if 'plx-l' in corps else ""}</body>
+{SCRIPT_PLX if 'plx-l' in corps else ""}{popup}</body>
 </html>
 '''
 
@@ -237,7 +245,7 @@ def main():
     if SORTIE.exists():
         shutil.rmtree(SORTIE)
     SORTIE.mkdir()
-    for f in ("style.css", "favicon.svg"):
+    for f in ("style.css", "favicon.svg", "popup-audit.js", "contact-audit.js"):
         shutil.copy(RACINE / "assets" / f, SORTIE / f)
     if (RACINE / "content" / "images").is_dir():  # captures d'écran et images des articles -> /images/
         shutil.copytree(RACINE / "content" / "images", SORTIE / "images")

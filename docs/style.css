@@ -226,3 +226,4 @@ h2.svc { scroll-margin-top: 80px; }
 .a-projets.a-projets-3 { grid-template-columns: repeat(3, 1fr); text-align: left; }
 .a-projets-3 span { font-size: .93rem; }
 @media (max-width: 900px) { .a-projets.a-projets-3 { grid-template-columns: 1fr; } }
+#audit-gratuit.mis-en-avant { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(107,63,135,.18); }

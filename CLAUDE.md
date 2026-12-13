@@ -38,6 +38,10 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 ## Bio d'auteur (articles du blog)
 - Chaque article du blog se termine par l'encart « À propos de l'auteur » (`bio_auteur()` dans build.py) : phrase fixe + une phrase adaptée au sujet, dans le champ d'en-tête `bio:` + liens courts à pictogrammes SVG (Agence RP, LinkedIn, X ; Annuaire Pro LU et Run Nature retirés le 8 déc. 2026). Même règle que l'annuaire : sobre, aucun fait inventé.
 
+## Pop-up « Audit SEO gratuit » (13 déc. 2026)
+- `assets/popup-audit.js` (chargé par `page()` dans build.py) : carte en bas à droite (bandeau compact sur mobile), accroche choisie par le user : « Un audit SEO. Gratuit. Vraiment. » + « Positions, technique, concurrents, IA. Pas de jargon, pas de piège, pas d'engagement. » ; bouton « Je veux mon audit gratuit » → /contact/?audit=gratuit. Apparaît après 8 s ou 30 % de défilement ; fermeture mémorisée 30 jours en `localStorage` (clé `rp_popup_audit_ferme`), aucun cookie, aucun service externe. Absente de /contact/, /mentions-legales/, /confidentialite/ et 404 (`POPUP_EXCLUS` dans build.py). Aucun délai de rapport annoncé (« sous 48 h » écarté : pas de promesse non tenue). Couleurs du logo (#6b3f87), pas l'ancien violet.
+- `assets/contact-audit.js` (page Contact seulement) : avec `?audit=gratuit`, préremplit le message (« Je souhaite un audit SEO gratuit. Adresse de mon site : ») et l'objet Formspree, met l'encart « Audit SEO gratuit » en avant. L'encart est toujours visible en haut de la page Contact.
+
 ## Cache du CSS
 - build.py ajoute `?v=<empreinte>` à l'adresse de style.css (`VERSION_CSS`) : toute modification du CSS est visible tout de suite, sans vider le cache du navigateur.
 
