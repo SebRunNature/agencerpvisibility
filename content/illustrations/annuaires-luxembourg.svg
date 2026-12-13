@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="an-t an-d"><title id="an-t">Comparer des annuaires d'entreprises</title><desc id="an-d">Trois fiches d'annuaire côte à côte ; celle du milieu est mise en avant avec une coche et une loupe.</desc>
+<rect width="640" height="240" rx="16" fill="#f6f0f9"/>
+<g fill="#fff" stroke="#6b3f87" stroke-width="4"><rect x="60" y="62" width="148" height="132" rx="12"/><rect x="432" y="62" width="148" height="132" rx="12"/><rect x="240" y="40" width="160" height="164" rx="12"/></g>
+<g fill="#dcc9e6"><circle cx="90" cy="92" r="13"/><rect x="112" y="87" width="76" height="9" rx="4.5"/><rect x="78" y="122" width="112" height="7" rx="3.5"/><rect x="78" y="140" width="94" height="7" rx="3.5"/><rect x="78" y="158" width="104" height="7" rx="3.5"/><circle cx="462" cy="92" r="13"/><rect x="484" y="87" width="76" height="9" rx="4.5"/><rect x="450" y="122" width="112" height="7" rx="3.5"/><rect x="450" y="140" width="94" height="7" rx="3.5"/><rect x="450" y="158" width="104" height="7" rx="3.5"/></g>
+<circle cx="272" cy="74" r="16" fill="#6b3f87"/><rect x="298" y="68" width="80" height="11" rx="5.5" fill="#6b3f87"/>
+<g fill="#dcc9e6"><rect x="260" y="108" width="120" height="8" rx="4"/><rect x="260" y="128" width="104" height="8" rx="4"/><rect x="260" y="148" width="86" height="8" rx="4"/></g>
+<circle cx="382" cy="178" r="30" fill="#fff" stroke="#6b3f87" stroke-width="6"/><path d="M369 178l9 10 18-20" fill="none" stroke="#6b3f87" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M404 200l22 22" stroke="#6b3f87" stroke-width="9" stroke-linecap="round"/>
+</svg>
