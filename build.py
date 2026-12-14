@@ -155,7 +155,20 @@ ICO_FACEBOOK = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"
 POPUP_EXCLUS = ("contact", "mentions-legales", "confidentialite", "404")
 
 
-def page(chemin_url, titre, description, corps, robots=None, accueil=False):
+def balises_partage(image, alt):
+    """Image de partage sur les réseaux (content/images/partage/<image>.png, voir tools/partage.py)."""
+    if not image or not (RACINE / "content" / "images" / "partage" / f"{image}.png").is_file():
+        image, alt = "defaut", f"{NOM}, référencement SEO au Luxembourg"
+    adresse = f"{URL}/images/partage/{image}.png"
+    return (f'<meta property="og:image" content="{adresse}">\n'
+            '<meta property="og:image:width" content="1200">\n'
+            '<meta property="og:image:height" content="630">\n'
+            f'<meta property="og:image:alt" content="{e(alt)}">\n'
+            '<meta name="twitter:card" content="summary_large_image">\n'
+            f'<meta name="twitter:image" content="{adresse}">')
+
+
+def page(chemin_url, titre, description, corps, robots=None, accueil=False, image=None):
     """chemin_url : '' pour l'accueil, sinon 'services' ou 'blog/mon-article'."""
     canon = f"{URL}/{chemin_url}/" if chemin_url else f"{URL}/"
     titre_complet = f"{NOM} – {titre}" if accueil else f"{titre} – {NOM}"
@@ -189,6 +202,7 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False):
 <meta property="og:title" content="{e(titre_complet)}">
 <meta property="og:description" content="{e(description)}">
 <meta property="og:url" content="{canon}">
+{balises_partage(image, titre_complet)}
 <link rel="icon" type="image/svg+xml" href="{BASE}/favicon.svg">
 <link rel="stylesheet" href="{BASE}/style.css?v={VERSION_CSS}">
 {jsonld}</head>
@@ -289,7 +303,8 @@ def main():
     for slug, meta, corps in articles:
         chemin = f"blog/{slug}"
         ecrire(chemin, page(chemin, meta["titre"], meta["description"],
-                            f'<p class="crumbs"><a href="{BASE}/blog/">Blog</a></p>\n<h1>{e(meta["titre"])}</h1>\n{illustration(meta)}\n{en_bref(meta)}\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}'))
+                            f'<p class="crumbs"><a href="{BASE}/blog/">Blog</a></p>\n<h1>{e(meta["titre"])}</h1>\n{illustration(meta)}\n{en_bref(meta)}\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}',
+                            image=meta.get("image")))
         indexables.append(chemin)
 
     # 404 (à la racine du site ; GitHub Pages ne la sert que sur un domaine à la racine)

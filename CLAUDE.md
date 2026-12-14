@@ -47,6 +47,10 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 ## Facebook (14 déc. 2026)
 - Page : https://www.facebook.com/AgenceRPVisibility/ (`FACEBOOK_URL` dans build.py) : lien avec l'icône officielle dans le pied de page de toutes les pages, et `sameAs` dans les données structurées de l'accueil.
 
+## Image de partage sur les réseaux (14 déc. 2026)
+- Chaque page a og:image et twitter:card (`balises_partage()` dans build.py). Articles : content/images/partage/<image>.png ; autres pages : defaut.png.
+- Après l'ajout d'une illustration d'article : `python3 tools/partage.py`, puis build.
+
 ## Cache du CSS
 - build.py ajoute `?v=<empreinte>` à l'adresse de style.css (`VERSION_CSS`) : toute modification du CSS est visible tout de suite, sans vider le cache du navigateur.
 
