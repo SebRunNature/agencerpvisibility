@@ -44,6 +44,9 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 
 - Formulaire de contact (13 déc. 2026) : six champs, trois facultatifs : entreprise, adresse du site (`site`), téléphone (`telephone`) ; la politique de confidentialité les mentionne.
 
+## Facebook (14 déc. 2026)
+- Page : https://www.facebook.com/AgenceRPVisibility/ (`FACEBOOK_URL` dans build.py) : lien avec l'icône officielle dans le pied de page de toutes les pages, et `sameAs` dans les données structurées de l'accueil.
+
 ## Cache du CSS
 - build.py ajoute `?v=<empreinte>` à l'adresse de style.css (`VERSION_CSS`) : toute modification du CSS est visible tout de suite, sans vider le cache du navigateur.
 

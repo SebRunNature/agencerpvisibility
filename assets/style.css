@@ -49,6 +49,8 @@ main .hero p, main .band span, main .cta p { text-align: center; }
 .foot a { color: #fff; }
 .foot a:hover, .foot a:focus-visible { text-decoration: underline; text-underline-offset: 3px; }
 .foot p { margin: 4px 0; text-align: center; }
+.pied-fb { display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; }
+.pied-fb svg { width: 22px; height: 22px; flex: none; }
 @media (max-width: 640px) { .hero h1 { font-size: 1.8rem; } main p, main li { text-align: left; hyphens: none; } }
 .encart { margin: 20px 0 8px; padding: 16px 20px; border: 1px solid #dcc9e6; border-radius: 10px; background: #f6f0f9; }
 main .encart p { text-align: left; hyphens: none; margin: 0; font-size: 1.05rem; color: #2e1a3d; }

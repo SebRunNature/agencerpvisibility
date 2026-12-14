@@ -148,6 +148,10 @@ def formulaire():
 </form>'''
 
 
+FACEBOOK_URL = "https://www.facebook.com/AgenceRPVisibility/"
+# Icône officielle Facebook (paquet simple-icons), affichée dans le pied de page
+ICO_FACEBOOK = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>')
+
 POPUP_EXCLUS = ("contact", "mentions-legales", "confidentialite", "404")
 
 
@@ -164,7 +168,8 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False):
     if accueil:
         donnees = {"@context": "https://schema.org", "@type": "Organization", "name": NOM, "url": f"{URL}/",
                    "description": description, "areaServed": "Luxembourg", "telephone": CFG.get("telephone", ""),
-                   "logo": f"{URL}/images/logo-agence-rp-visibility.png"}
+                   "logo": f"{URL}/images/logo-agence-rp-visibility.png",
+                   "sameAs": [FACEBOOK_URL]}
         jsonld = f'<script type="application/ld+json">{json.dumps(donnees, ensure_ascii=False)}</script>\n'
     # Pop-up « Audit SEO gratuit » : partout sauf Contact (où l'on y est déjà), mentions légales et confidentialité.
     popup = "" if chemin_url in POPUP_EXCLUS else f'<script src="{BASE}/popup-audit.js?v={VERSION_JS}" data-lien="{BASE}/contact/?audit=gratuit" defer></script>\n'
@@ -207,6 +212,7 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False):
   <div class="wrap">
     <p>{pied}</p>
     <p>{telephone("pied-tel")}</p>
+    <p><a class="pied-fb" href="{FACEBOOK_URL}" rel="me noopener">{ICO_FACEBOOK}Suivez-nous sur Facebook</a></p>
     <p>Édité par {e(NOM)} · Luxembourg · © {CFG["annee"]}</p>
   </div>
 </footer>
