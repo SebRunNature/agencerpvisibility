@@ -54,6 +54,7 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 ## Design de l'accueil et défilement (14 déc. 2026, validé)
 - Encarts avec ombre et mouvement au survol ; « Comment ça se passe » en trois pastilles reliées ; bandeau de fin clair et compact (plus de grand bloc mauve).
 - Effets au défilement en CSS pur (`animation-timeline`), sous `@supports` et `prefers-reduced-motion` ; pour les apparitions utiliser `translate`, pas `transform`.
+- Boutons (14 déc. 2026, validé) : coins 10 px, dégradé mauve, ombre légère, léger soulèvement au survol, sur tout le site. Page de test : champ et résultats dans des cadres ombrés, icônes SVG sobres.
 - Dernier encart (14 déc. 2026, validé) : photo de tasse détourée (content/images/tasse-cafe.webp, fournie par le user) débordant sur le coin gauche ; l'encart arrive de la droite puis la tasse de la gauche. Pas de tasse dessinée façon emoji.
 
 ## Test technique « visibilité IA » (14 déc. 2026)

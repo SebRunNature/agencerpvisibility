@@ -19,7 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://agence-r-p-visibility.eu/images/partage/defaut.png">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="stylesheet" href="/style.css?v=5e32fa50">
+<link rel="stylesheet" href="/style.css?v=d4173612">
 </head>
 <body>
 <header class="top">
@@ -42,7 +42,12 @@
 <p>Entrez l'adresse de votre site. Nous regardons si les moteurs de recherche et les assistants IA peuvent y accéder et le lire. Il n'y a rien à installer et aucun e-mail à donner.</p>
 <form class="form test-ia" id="test-ia" data-service="https://test-visibilite.agence-rp-visibility.workers.dev/" data-contact="/contact/?audit=gratuit">
   <label for="test-url">Adresse de votre site</label>
-  <div><input id="test-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="www.votre-site.lu" required><button type="submit">Tester mon site</button></div>
+  <div class="test-barre">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+    <input id="test-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="www.votre-site.lu" required>
+    <button type="submit">Tester mon site</button>
+  </div>
+  <p class="test-note">Gratuit, sans e-mail ni installation.</p>
 </form>
 <noscript><p>Ce test a besoin de JavaScript. Vous pouvez aussi <a href="/contact/?audit=gratuit">demander un audit gratuit</a>.</p></noscript>
 <div id="test-resultat" aria-live="polite"></div>
@@ -51,7 +56,7 @@
 <p>Il lit la page indiquée, le fichier robots.txt et le plan du site. Il vérifie que les principaux robots de recherche ne sont pas bloqués, que la page peut être indexée et que son texte est lisible sans JavaScript.</p>
 <h2>Ce qu'il ne dit pas</h2>
 <p>Un bon résultat signifie que rien de ce qui est vérifié ne barre la route. Il ne prouve pas que ChatGPT ou Google citeront votre site, et il ne voit pas tous les blocages, par exemple ceux d'un pare-feu. Pour cela, il faut regarder de plus près : c'est le rôle de l'audit gratuit.</p>
-<script src="/test-ia.js?v=1b88a64c" defer></script>
+<script src="/test-ia.js?v=5be7d9d6" defer></script>
 </main>
 <footer class="foot">
   <div class="wrap">
@@ -64,6 +69,6 @@
     <p>Édité par Agence R-P Visibility · Luxembourg · © 2026</p>
   </div>
 </footer>
-<script src="/popup-audit.js?v=1b88a64c" data-lien="/contact/?audit=gratuit" defer></script>
+<script src="/popup-audit.js?v=5be7d9d6" data-lien="/contact/?audit=gratuit" defer></script>
 </body>
 </html>

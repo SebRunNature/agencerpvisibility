@@ -5,7 +5,12 @@ description: Testez gratuitement si votre site est techniquement accessible à G
 <p>Entrez l'adresse de votre site. Nous regardons si les moteurs de recherche et les assistants IA peuvent y accéder et le lire. Il n'y a rien à installer et aucun e-mail à donner.</p>
 <form class="form test-ia" id="test-ia" data-service="{{test_ia}}" data-contact="{{base}}/contact/?audit=gratuit">
   <label for="test-url">Adresse de votre site</label>
-  <div><input id="test-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="www.votre-site.lu" required><button type="submit">Tester mon site</button></div>
+  <div class="test-barre">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+    <input id="test-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="www.votre-site.lu" required>
+    <button type="submit">Tester mon site</button>
+  </div>
+  <p class="test-note">Gratuit, sans e-mail ni installation.</p>
 </form>
 <noscript><p>Ce test a besoin de JavaScript. Vous pouvez aussi <a href="{{base}}/contact/?audit=gratuit">demander un audit gratuit</a>.</p></noscript>
 <div id="test-resultat" aria-live="polite"></div>
