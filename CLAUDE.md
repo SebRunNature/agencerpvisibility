@@ -51,6 +51,10 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 - Chaque page a og:image et twitter:card (`balises_partage()` dans build.py). Articles : content/images/partage/<image>.png ; autres pages : defaut.png.
 - Après l'ajout d'une illustration d'article : `python3 tools/partage.py`, puis build.
 
+## Design de l'accueil et défilement (14 déc. 2026, validé)
+- Encarts avec ombre et mouvement au survol ; « Comment ça se passe » en trois pastilles reliées ; bandeau de fin clair et compact (plus de grand bloc mauve).
+- Effets au défilement en CSS pur (`animation-timeline`), sous `@supports` et `prefers-reduced-motion` ; pour les apparitions utiliser `translate`, pas `transform`.
+
 ## Cache du CSS
 - build.py ajoute `?v=<empreinte>` à l'adresse de style.css (`VERSION_CSS`) : toute modification du CSS est visible tout de suite, sans vider le cache du navigateur.
 

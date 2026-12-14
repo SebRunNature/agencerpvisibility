@@ -229,3 +229,58 @@ h2.svc { scroll-margin-top: 80px; }
 .a-projets-3 span { font-size: .93rem; }
 @media (max-width: 900px) { .a-projets.a-projets-3 { grid-template-columns: 1fr; } }
 #audit-gratuit.mis-en-avant { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(107,63,135,.18); }
+
+/* Accueil : encarts plus vivants (ombre et mouvement au survol) */
+.a-cartes li, .a-etapes li, .a-projets a { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+.a-cartes li { position: relative; background: #fff; border: 1px solid #ece3f1; box-shadow: 0 10px 28px rgba(46,26,61,.08); }
+.a-cartes a::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+.a-cartes .ico { background: #f6f0f9; transition: background .22s, color .22s, transform .22s; }
+.a-cartes li:hover, .a-cartes li:focus-within { transform: translateY(-6px); border-color: #cfb6dc; box-shadow: 0 18px 38px rgba(107,63,135,.2); }
+.a-cartes li:hover .ico { background: var(--accent); color: #fff; transform: rotate(-6deg) scale(1.06); }
+.a-projets a:hover { transform: translateY(-6px); box-shadow: 0 18px 38px rgba(107,63,135,.22); }
+.a-projets a { overflow: hidden; }
+.a-projets img { transition: transform .35s ease; }
+.a-projets a:hover img { transform: scale(1.04); }
+.a-projets span { position: relative; background: #fff; }
+
+/* Comment ça se passe : parcours en trois pastilles reliées */
+.a-etapes { position: relative; gap: 24px; margin-top: 28px; }
+.a-etapes li { position: relative; padding: 0 16px 20px; border: 0; }
+main .a-etapes li { text-align: center; }
+.a-etapes li::before { position: absolute; top: -4px; left: calc(50% + 18px); width: 28px; height: 28px; margin: 0; font-size: .85rem; border: 3px solid #fff; z-index: 1; }
+.a-etapes li:not(:last-child)::after { content: ""; position: absolute; top: 38px; left: calc(50% + 50px); width: calc(100% - 76px); border-top: 3px dotted #cfb6dc; }
+.a-pas { display: grid; place-items: center; width: 80px; height: 80px; margin: 0 auto 14px; border-radius: 50%; background: #f6f0f9; color: var(--accent); transition: transform .22s, background .22s, color .22s; }
+.a-pas svg { width: 36px; height: 36px; }
+.a-etapes li:hover .a-pas { transform: translateY(-5px); background: var(--accent); color: #fff; }
+
+/* Bandeau de fin : encart clair et compact */
+.a-fin { display: flex; align-items: center; gap: 20px; max-width: 760px; margin: 56px auto 0; padding: 22px 26px; border: 1px solid #ece3f1; background: #fbf8fd; color: #2e1a3d; box-shadow: 0 10px 28px rgba(46,26,61,.08); text-align: left; }
+main .a-fin p { flex: 1; margin: 0; text-align: left; font-size: 1.02rem; }
+.a-fin .btn { flex: none; background: var(--accent); color: #fff; }
+.a-tasse { flex: none; width: 56px; height: 56px; }
+
+@media (max-width: 760px) {
+  .a-etapes li:not(:last-child)::after { display: none; }
+  .a-fin { flex-direction: column; text-align: center; }
+  main .a-fin p { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .a-cartes li, .a-etapes li, .a-projets a, .a-projets img, .a-cartes .ico, .a-pas { transition: none; }
+  .a-cartes li:hover, .a-projets a:hover, .a-projets a:hover img, .a-cartes li:hover .ico, .a-etapes li:hover .a-pas { transform: none; }
+}
+
+/* Effets liés au défilement (CSS pur). Sans prise en charge ou avec animations réduites : page normale. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    body::before { content: ""; position: fixed; left: 0; top: 0; z-index: 50; width: 100%; height: 3px; background: var(--accent); transform-origin: 0 50%; pointer-events: none;
+      animation: defile-barre 1ms linear both; animation-timeline: scroll(root); }
+    .a-cartes li, .a-projets a, .a-etapes li, .a-fin { animation: defile-monte 1ms linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+    .a-etapes li:not(:last-child)::after { animation: defile-trace 1ms linear both; animation-timeline: view(); animation-range: entry 100% cover 45%; }
+    .a-hero svg { animation: defile-decale 1ms linear both; animation-timeline: scroll(root); animation-range: 0 500px; }
+  }
+}
+@keyframes defile-barre { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* `translate` et non `transform`, pour ne pas écraser le mouvement au survol */
+@keyframes defile-monte { from { opacity: 0; translate: 0 40px; } to { opacity: 1; translate: 0 0; } }
+@keyframes defile-trace { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes defile-decale { from { translate: 0 0; } to { translate: 0 36px; } }
