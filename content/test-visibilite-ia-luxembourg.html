@@ -1,0 +1,17 @@
+titre: Test de visibilité IA pour votre site au Luxembourg
+description: Testez gratuitement si votre site est techniquement accessible à Google, Bing et aux robots de recherche de ChatGPT, Perplexity et Claude.
+---
+<h1>Les IA peuvent-elles lire votre site ? Le test pour le Luxembourg</h1>
+<p>Entrez l'adresse de votre site. Nous regardons si les moteurs de recherche et les assistants IA peuvent y accéder et le lire. Il n'y a rien à installer et aucun e-mail à donner.</p>
+<form class="form test-ia" id="test-ia" data-service="{{test_ia}}" data-contact="{{base}}/contact/?audit=gratuit">
+  <label for="test-url">Adresse de votre site</label>
+  <div><input id="test-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="www.votre-site.lu" required><button type="submit">Tester mon site</button></div>
+</form>
+<noscript><p>Ce test a besoin de JavaScript. Vous pouvez aussi <a href="{{base}}/contact/?audit=gratuit">demander un audit gratuit</a>.</p></noscript>
+<div id="test-resultat" aria-live="polite"></div>
+
+<h2>Ce que le test regarde</h2>
+<p>Il lit la page indiquée, le fichier robots.txt et le plan du site. Il vérifie que les principaux robots de recherche ne sont pas bloqués, que la page peut être indexée et que son texte est lisible sans JavaScript.</p>
+<h2>Ce qu'il ne dit pas</h2>
+<p>Un bon résultat signifie que rien de ce qui est vérifié ne barre la route. Il ne prouve pas que ChatGPT ou Google citeront votre site, et il ne voit pas tous les blocages, par exemple ceux d'un pare-feu. Pour cela, il faut regarder de plus près : c'est le rôle de l'audit gratuit.</p>
+<script src="{{base}}/test-ia.js?v={{version_js}}" defer></script>

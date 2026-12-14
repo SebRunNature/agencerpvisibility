@@ -17,7 +17,7 @@ NAV = [("services", "Services"), ("a-propos", "À propos"), ("blog", "Blog"), ("
 PIED = [("contact", "Contact"), ("blog", "Blog"), ("mentions-legales", "Mentions légales"), ("confidentialite", "Confidentialité")]
 e = html.escape
 import hashlib
-VERSION_JS = hashlib.md5(b"".join((RACINE / "assets" / f).read_bytes() for f in ("popup-audit.js", "contact-audit.js"))).hexdigest()[:8]
+VERSION_JS = hashlib.md5(b"".join((RACINE / "assets" / f).read_bytes() for f in ("popup-audit.js", "contact-audit.js", "test-ia.js"))).hexdigest()[:8]
 VERSION_CSS = hashlib.md5((RACINE / "assets" / "style.css").read_bytes()).hexdigest()[:8]  # change à chaque modif du CSS : évite l'ancien CSS en cache
 BLOG_ACTIF = any(not f.name.startswith("_") for f in (RACINE / "content" / "articles").glob("*.html"))  # lien Blog visible seulement s'il y a des articles
 
@@ -267,7 +267,7 @@ def main():
     if SORTIE.exists():
         shutil.rmtree(SORTIE)
     SORTIE.mkdir()
-    for f in ("style.css", "favicon.svg", "popup-audit.js", "contact-audit.js"):
+    for f in ("style.css", "favicon.svg", "popup-audit.js", "contact-audit.js", "test-ia.js"):
         shutil.copy(RACINE / "assets" / f, SORTIE / f)
     if (RACINE / "content" / "images").is_dir():  # captures d'écran et images des articles -> /images/
         shutil.copytree(RACINE / "content" / "images", SORTIE / "images")
@@ -278,6 +278,13 @@ def main():
         meta, corps = lire(fichier)
         slug = "" if fichier.stem == "index" else fichier.stem
         robots = meta.get("robots")
+        # La page de test et son encart n'existent que si l'adresse du Worker est renseignée (site.json, "test_ia").
+        service = CFG.get("test_ia", "")
+        if slug == "test-visibilite-ia-luxembourg" and not service:
+            continue
+        encart = (f'<p class="a-geo"><strong>Votre site est-il lisible par les IA ?</strong> <a href="{BASE}/test-visibilite-ia-luxembourg/">Faites le test gratuit</a>.</p>'
+                  if service else "")
+        corps = corps.replace("{{encart_test_ia}}", encart).replace("{{test_ia}}", service).replace("{{version_js}}", VERSION_JS)
         ecrire(slug, page(slug, meta["titre"], meta["description"], remplacer(corps), robots, accueil=(slug == "")))
         if not robots:
             indexables.append(slug)

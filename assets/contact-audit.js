@@ -11,6 +11,8 @@
   if (b) b.classList.add('mis-en-avant');
   var u = f.querySelector('input[name="site"]');
   if (u) {
+    var q = new URLSearchParams(location.search).get('site');
+    if (q && !u.value) u.value = q.slice(0, 300);
     u.required = true;
     if (u.previousSibling && u.previousSibling.nodeType === 3) u.previousSibling.nodeValue = 'Adresse de votre site';
     u.focus();

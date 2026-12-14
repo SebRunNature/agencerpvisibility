@@ -55,6 +55,11 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 - Encarts avec ombre et mouvement au survol ; « Comment ça se passe » en trois pastilles reliées ; bandeau de fin clair et compact (plus de grand bloc mauve).
 - Effets au défilement en CSS pur (`animation-timeline`), sous `@supports` et `prefers-reduced-motion` ; pour les apparitions utiliser `translate`, pas `transform`.
 
+## Test technique « visibilité IA » (14 déc. 2026)
+- Étapes retenues : test technique + audit gratuit. Le test en direct auprès des IA est mis de côté. Aucune promesse de citation, pas de note chiffrée.
+- `worker/test-ia.js` : Worker Cloudflare (à coller dans le tableau de bord Cloudflare ; redéployer après toute modification). `assets/test-ia.js` + content/test-visibilite-ia-luxembourg.html.
+- site.json `test_ia` = adresse du Worker. Vide : ni page ni encart sur l'accueil.
+
 ## Cache du CSS
 - build.py ajoute `?v=<empreinte>` à l'adresse de style.css (`VERSION_CSS`) : toute modification du CSS est visible tout de suite, sans vider le cache du navigateur.
 
