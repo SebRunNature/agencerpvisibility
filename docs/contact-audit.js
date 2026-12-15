@@ -5,6 +5,14 @@
   if (!f) return;
   var m = f.querySelector('textarea[name="message"]');
   if (m && !m.value) m.value = 'Je souhaite un audit SEO gratuit.';
+  /* Demande d'audit : seuls l'e-mail et l'adresse du site restent à remplir. */
+  ['nom', 'entreprise', 'telephone', 'message'].forEach(function (n) {
+    var c = f.querySelector('[name="' + n + '"]');
+    if (!c) return;
+    c.required = false;
+    var l = c.closest('label');
+    if (l) l.hidden = true;
+  });
   var s = f.querySelector('input[name="_subject"]');
   if (s) s.value = 'Demande d’audit SEO gratuit via le site Agence R-P Visibility';
   var b = document.getElementById('audit-gratuit');

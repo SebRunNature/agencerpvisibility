@@ -14,7 +14,7 @@
   function audit(site) {
     var b = el('div', 'test-audit');
     b.appendChild(el('p', '', 'Vous voulez savoir quoi corriger, et dans quel ordre ?'));
-    var a = el('a', 'test-cta', 'Recevoir mon audit gratuit');
+    var a = el('a', 'test-cta', 'Recevoir l\u2019audit détaillé');
     a.href = f.dataset.contact + '&site=' + encodeURIComponent(site);
     b.appendChild(a);
     return b;
