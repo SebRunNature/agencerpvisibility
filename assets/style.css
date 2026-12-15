@@ -343,3 +343,15 @@ main .test-audit p { margin: 0; text-align: left; hyphens: none; color: #fff; }
 .btn.btn-sec { background: #fff; color: var(--accent); border: 1px solid #d9cbe2; box-shadow: 0 6px 14px -8px rgba(46,26,61,.45); }
 .btn.btn-sec:hover { background: #fbf8fd; }
 .test-audit .test-cta { background: #fff; color: #2e1a3d; }
+
+/* Accueil : deux cartes GEO et test (15 déc. 2026) */
+.a-duo { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; max-width: 900px; margin: 28px auto 20px; }
+.a-carte { display: flex; flex-direction: column; align-items: flex-start; padding: 24px 26px; border: 1px solid #ece3f1; border-radius: 18px; background: #fff; box-shadow: 0 12px 30px -16px rgba(46,26,61,.3); transition: translate .25s, box-shadow .25s; }
+.a-carte:hover { translate: 0 -4px; box-shadow: 0 22px 38px -16px rgba(46,26,61,.35); }
+.a-carte-ico { display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 14px; border-radius: 12px; background: #f3eaf8; color: var(--accent); }
+.a-carte-ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.a-carte h3 { margin: 0 0 6px; font-size: 1.1rem; color: #2e1a3d; }
+main .a-carte p { margin: 0 0 14px; text-align: left; hyphens: none; color: #55476a; font-size: .98rem; }
+.a-carte .a-lien { margin-top: auto; font-weight: 600; text-decoration: none; }
+.a-carte .a-lien:hover { text-decoration: underline; }
+@media (max-width: 760px) { .a-duo { grid-template-columns: 1fr; } }

@@ -282,7 +282,7 @@ def main():
         service = CFG.get("test_ia", "")
         if slug == "test-visibilite-ia-luxembourg" and not service:
             continue
-        encart = (f'<p class="a-geo"><strong>Votre site est-il lisible par les IA ?</strong> <a href="{BASE}/test-visibilite-ia-luxembourg/">Faites le test gratuit</a>.</p>'
+        encart = (f'<div class="a-carte"><span class="a-carte-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></span><h3>Votre site est-il lisible par les IA ?</h3><p>Un test technique gratuit, sans e-mail ni installation.</p><a class="a-lien" href="{BASE}/test-visibilite-ia-luxembourg/">Faire le test gratuit →</a></div>'
                   if service else "")
         corps = corps.replace("{{encart_test_ia}}", encart).replace("{{test_ia}}", service).replace("{{version_js}}", VERSION_JS)
         ecrire(slug, page(slug, meta["titre"], meta["description"], remplacer(corps), robots, accueil=(slug == "")))
