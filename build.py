@@ -17,7 +17,7 @@ NAV = [("services", "Services"), ("a-propos", "À propos"), ("blog", "Blog"), ("
 PIED = [("contact", "Contact"), ("blog", "Blog"), ("mentions-legales", "Mentions légales"), ("confidentialite", "Confidentialité")]
 e = html.escape
 import hashlib
-VERSION_JS = hashlib.md5(b"".join((RACINE / "assets" / f).read_bytes() for f in ("popup-audit.js", "contact-audit.js", "test-ia.js"))).hexdigest()[:8]
+VERSION_JS = hashlib.md5(b"".join((RACINE / "assets" / f).read_bytes() for f in ("popup-ebook.js", "contact-audit.js", "test-ia.js"))).hexdigest()[:8]
 VERSION_CSS = hashlib.md5((RACINE / "assets" / "style.css").read_bytes()).hexdigest()[:8]  # change à chaque modif du CSS : évite l'ancien CSS en cache
 BLOG_ACTIF = any(not f.name.startswith("_") for f in (RACINE / "content" / "articles").glob("*.html"))  # lien Blog visible seulement s'il y a des articles
 
@@ -152,6 +152,18 @@ FACEBOOK_URL = "https://www.facebook.com/AgenceRPVisibility/"
 # Icône officielle Facebook (paquet simple-icons), affichée dans le pied de page
 ICO_FACEBOOK = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>')
 
+EBOOK_URL = "https://payhip.com/b/M3Vr2"  # e-book gratuit (Payhip à 0 €, qui recueille l'e-mail)
+
+
+def encart_audit():
+    """Encart « Audit SEO gratuit » en relief : bas de l'accueil (au-dessus du pied de page) et fin de chaque article."""
+    return (f'<aside class="encart-audit" aria-label="Audit SEO gratuit"><div class="ea-carte">'
+            '<span class="ea-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg></span>'
+            '<div class="ea-texte"><p class="ea-titre">Un audit SEO. Gratuit. Vraiment.</p>'
+            '<p>Positions, technique, concurrents, IA. Pas de jargon, pas de piège, pas d’engagement.</p></div>'
+            f'<a class="btn ea-btn" href="{BASE}/contact/?audit=gratuit">Je veux mon audit gratuit</a></div></aside>')
+
+
 POPUP_EXCLUS = ("contact", "mentions-legales", "confidentialite", "404")
 
 
@@ -184,8 +196,8 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False, imag
                    "logo": f"{URL}/images/logo-agence-rp-visibility.png",
                    "sameAs": [FACEBOOK_URL]}
         jsonld = f'<script type="application/ld+json">{json.dumps(donnees, ensure_ascii=False)}</script>\n'
-    # Pop-up « Audit SEO gratuit » : partout sauf Contact (où l'on y est déjà), mentions légales et confidentialité.
-    popup = "" if chemin_url in POPUP_EXCLUS else f'<script src="{BASE}/popup-audit.js?v={VERSION_JS}" data-lien="{BASE}/contact/?audit=gratuit" defer></script>\n'
+    # Pop-up « E-book gratuit » : partout sauf Contact, mentions légales et confidentialité.
+    popup = "" if chemin_url in POPUP_EXCLUS else f'<script src="{BASE}/popup-ebook.js?v={VERSION_JS}" data-lien="{EBOOK_URL}" data-image="{BASE}/images/ebook-seo-geo.webp" defer></script>\n'
     if chemin_url == "contact":
         popup = f'<script src="{BASE}/contact-audit.js?v={VERSION_JS}" defer></script>\n'
     return f'''<!DOCTYPE html>
@@ -267,7 +279,7 @@ def main():
     if SORTIE.exists():
         shutil.rmtree(SORTIE)
     SORTIE.mkdir()
-    for f in ("style.css", "favicon.svg", "popup-audit.js", "contact-audit.js", "test-ia.js"):
+    for f in ("style.css", "favicon.svg", "popup-ebook.js", "contact-audit.js", "test-ia.js"):
         shutil.copy(RACINE / "assets" / f, SORTIE / f)
     if (RACINE / "content" / "images").is_dir():  # captures d'écran et images des articles -> /images/
         shutil.copytree(RACINE / "content" / "images", SORTIE / "images")
@@ -285,6 +297,8 @@ def main():
         encart = (f'<div class="a-carte a-carte-ia"><img class="a-ia" src="{BASE}/images/tete-ia.webp" alt="" width="260" height="285" loading="lazy"><h3>Votre site est-il lisible par les IA ?</h3><p>Un test technique gratuit, sans e-mail ni installation.</p><a class="a-lien a-lien-btn" href="{BASE}/test-visibilite-ia-luxembourg/">Faire le test gratuit →</a></div>'
                   if service else "")
         corps = corps.replace("{{encart_test_ia}}", encart).replace("{{test_ia}}", service).replace("{{version_js}}", VERSION_JS)
+        if slug == "":
+            corps += "\n" + encart_audit()
         ecrire(slug, page(slug, meta["titre"], meta["description"], remplacer(corps), robots, accueil=(slug == "")))
         if not robots:
             indexables.append(slug)
@@ -310,7 +324,7 @@ def main():
     for slug, meta, corps in articles:
         chemin = f"blog/{slug}"
         ecrire(chemin, page(chemin, meta["titre"], meta["description"],
-                            f'<p class="crumbs"><a href="{BASE}/blog/">Blog</a></p>\n<h1>{e(meta["titre"])}</h1>\n{illustration(meta)}\n{en_bref(meta)}\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}',
+                            f'<p class="crumbs"><a href="{BASE}/blog/">Blog</a></p>\n<h1>{e(meta["titre"])}</h1>\n{illustration(meta)}\n{en_bref(meta)}\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}\n{encart_audit()}',
                             image=meta.get("image")))
         indexables.append(chemin)
 

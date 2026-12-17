@@ -377,3 +377,26 @@ main .a-carte-ia p { color: #dccfe8; }
 .a-ia { right: -22px; top: auto; bottom: -34px; rotate: 20deg; width: 104px; height: auto; filter: drop-shadow(0 0 16px rgba(110,200,255,.45)); }
 .a-carte .a-lien-btn { display: inline-block; margin-top: auto; padding: 13px 24px; border-radius: 10px; background: #fff; color: #2e1a3d; font-weight: 600; box-shadow: 0 6px 16px rgba(0,0,0,.3); transition: translate .2s, box-shadow .2s; text-decoration: none; }
 .a-carte .a-lien-btn:hover { translate: 0 -2px; box-shadow: 0 12px 22px -6px rgba(0,0,0,.45); text-decoration: none; }
+
+/* Encart « Audit SEO gratuit » (17 déc. 2026) : carte en relief, bas de l'accueil et fin des articles */
+.encart-audit { max-width: 760px; margin: 72px auto 8px; view-timeline: --audit block; }
+.ea-carte { position: relative; display: flex; align-items: center; gap: 22px; padding: 28px 30px; border-radius: 20px; background: linear-gradient(140deg, #fff 0%, #f8f2fc 100%); border: 1px solid #ece3f1; box-shadow: 0 1px 0 #fff inset, 0 24px 50px -22px rgba(46,26,61,.38), 0 6px 14px -6px rgba(46,26,61,.12); overflow: hidden; transition: transform .3s ease, box-shadow .3s ease; }
+.ea-carte::before { content: ""; position: absolute; inset: 0 auto 0 0; width: 5px; background: linear-gradient(180deg, #8e5ba8, #6b3f87); }
+.ea-carte:hover { transform: translateY(-4px); box-shadow: 0 1px 0 #fff inset, 0 32px 60px -22px rgba(46,26,61,.45), 0 8px 18px -6px rgba(46,26,61,.14); }
+.ea-ico { flex: none; width: 54px; height: 54px; border-radius: 14px; background: linear-gradient(180deg, #7a4a94, #5c3376); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 20px -8px rgba(46,26,61,.55); }
+.ea-ico svg { width: 26px; height: 26px; }
+.ea-texte { flex: 1; }
+main .ea-texte p { margin: 0; text-align: left; hyphens: none; color: #4a3a57; font-size: .98rem; }
+main .ea-texte .ea-titre { font-size: 1.3rem; font-weight: 700; color: #2e1a3d; margin-bottom: 4px; }
+.ea-btn { flex: none; }
+@media (max-width: 760px) {
+  .ea-carte { flex-direction: column; text-align: center; padding: 26px 20px; }
+  main .ea-texte p { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .ea-carte { transition: none; } .ea-carte:hover { transform: none; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .ea-carte { animation: defile-relief 1ms linear both; animation-timeline: --audit; animation-range: entry 0% entry 100%; }
+  }
+}
+@keyframes defile-relief { from { opacity: 0; translate: 0 60px; scale: .92; rotate: x 14deg; } to { opacity: 1; translate: 0 0; scale: 1; rotate: x 0deg; } }
