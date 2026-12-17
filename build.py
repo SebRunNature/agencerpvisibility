@@ -156,7 +156,7 @@ EBOOK_URL = "https://payhip.com/b/M3Vr2"  # e-book gratuit (Payhip à 0 €, qui
 
 
 def encart_audit():
-    """Encart « Audit SEO gratuit » en relief : bas de l'accueil (au-dessus du pied de page) et fin de chaque article."""
+    """Encart « Audit SEO gratuit » en relief, à la fin de chaque article (retiré de l'accueil le 17 déc. 2026)."""
     return (f'<aside class="encart-audit" aria-label="Audit SEO gratuit"><div class="ea-carte">'
             '<span class="ea-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg></span>'
             '<div class="ea-texte"><p class="ea-titre">Un audit SEO. Gratuit. Vraiment.</p>'
@@ -297,8 +297,6 @@ def main():
         encart = (f'<div class="a-carte a-carte-ia"><img class="a-ia" src="{BASE}/images/tete-ia.webp" alt="" width="260" height="285" loading="lazy"><h3>Votre site est-il lisible par les IA ?</h3><p>Un test technique gratuit, sans e-mail ni installation.</p><a class="a-lien a-lien-btn" href="{BASE}/test-visibilite-ia-luxembourg/">Faire le test gratuit →</a></div>'
                   if service else "")
         corps = corps.replace("{{encart_test_ia}}", encart).replace("{{test_ia}}", service).replace("{{version_js}}", VERSION_JS)
-        if slug == "":
-            corps += "\n" + encart_audit()
         ecrire(slug, page(slug, meta["titre"], meta["description"], remplacer(corps), robots, accueil=(slug == "")))
         if not robots:
             indexables.append(slug)
