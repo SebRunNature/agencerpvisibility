@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="xb-t xb-d"><title id="xb-t">Une liste d'adresses envoyées une par une</title><desc id="xb-d">À gauche, une liste de quatre adresses dont la première est cochée ; une flèche mène à une fenêtre de navigateur où un curseur clique sur un bouton.</desc>
+<rect width="640" height="240" rx="16" fill="#f6f0f9"/>
+<rect x="50" y="30" width="210" height="180" rx="14" fill="#fff" stroke="#dcc9e6" stroke-width="4"/>
+<circle cx="80" cy="62" r="11" fill="#6b3f87"/><path d="M75 62l4 4 7-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="66" y="82" width="178" height="38" rx="9" fill="#f6f0f9" stroke="#6b3f87" stroke-width="3"/>
+<g fill="#fff" stroke="#6b3f87" stroke-width="3"><circle cx="86" cy="101" r="8"/><circle cx="80" cy="140" r="10"/><circle cx="80" cy="178" r="10"/></g>
+<g fill="#c3a3d3"><rect x="104" y="57" width="120" height="9" rx="4"/><rect x="104" y="135" width="104" height="9" rx="4"/><rect x="104" y="173" width="128" height="9" rx="4"/></g><rect x="106" y="96" width="122" height="10" rx="5" fill="#6b3f87"/>
+<path d="M276 101h42m-14-13 14 13-14 13" fill="none" stroke="#6b3f87" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="336" y="30" width="254" height="180" rx="14" fill="#fff" stroke="#6b3f87" stroke-width="4"/><path d="M338 62h250" stroke="#dcc9e6" stroke-width="4"/>
+<g fill="#dcc9e6"><circle cx="358" cy="47" r="5"/><circle cx="374" cy="47" r="5"/><circle cx="390" cy="47" r="5"/></g>
+<rect x="360" y="84" width="206" height="34" rx="9" fill="#f6f0f9" stroke="#dcc9e6" stroke-width="3"/><rect x="376" y="96" width="122" height="10" rx="5" fill="#6b3f87"/>
+<rect x="408" y="138" width="110" height="38" rx="10" fill="#6b3f87"/><rect x="434" y="152" width="58" height="9" rx="4" fill="#fff"/>
+<path d="M500 160l34 13-14 6-6 15z" fill="#2e1a3d" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+</svg>

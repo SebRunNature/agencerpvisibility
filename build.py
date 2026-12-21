@@ -283,6 +283,8 @@ def main():
         shutil.copy(RACINE / "assets" / f, SORTIE / f)
     if (RACINE / "content" / "images").is_dir():  # captures d'écran et images des articles -> /images/
         shutil.copytree(RACINE / "content" / "images", SORTIE / "images")
+    if (RACINE / "content" / "telechargements").is_dir():  # fichiers proposés dans les articles -> /telechargements/
+        shutil.copytree(RACINE / "content" / "telechargements", SORTIE / "telechargements")
     (SORTIE / ".nojekyll").write_text("", encoding="utf-8")
 
     indexables = []

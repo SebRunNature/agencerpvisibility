@@ -92,3 +92,6 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 ## Page Blog (8 déc. 2026)
 - Chaque article y apparaît en carte avec son illustration en vignette (`vignette()` dans build.py), titre et description ; deux colonnes, une sur mobile. D'où : tout article a un champ `image:`.
 - Classement (8 déc. 2026) : les plus récents en haut, d'après le champ d'en-tête `date: AAAA-MM-JJ` (obligatoire ; heure facultative pour départager deux articles du même jour). La date n'est pas affichée.
+
+## Fichiers à télécharger (22 déc. 2026)
+- `content/telechargements/` est copié vers /telechargements/ par build.py. L'extension `url-helper-brave.zip` y est proposée par l'article « Soumettre son site à Brave Search » : remplacer le zip à chaque nouvelle version et vérifier que les captures de l'article correspondent encore.
