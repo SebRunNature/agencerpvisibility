@@ -87,6 +87,7 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 
 ## Accueil et référencement local (8 déc. 2026)
 - Accueil : titre « Être trouvé sur Google, sans jargon » avec dessin ordinateur + café ; 3 cartes (SEO, Référencement local, Contenus et présence en ligne) ; une phrase sur le GEO (pas de sigle AEO, pas de « référencement commercial / produit ») ; « Ce que nous avons construit » (Annuaire Pro Luxembourg, moinscher.lu, puis bouton « En voir plus » = `<details>` natif : texte sur les applications hébergées sur GitHub Pages et 3 cartes, Suivi trail, Minuteur d'intervalle, Montre de Vie, ajoutés le 9 déc. 2026 ; aperçus `apercu-*.jpg` 928×461 dans content/images/) ; 3 étapes ; foire aux questions en `<details>` ; bandeau de contact. Rester simple d'entretien : pas de vidéo, carrousel ni bibliothèque.
+- Haut de l'accueil (22 déc. 2026, demande de sébastien) : un seul bouton, « Tester mon site gratuitement » → /test-visibilite-ia-luxembourg/. Ne pas y remettre « Parlons de votre site », déjà dans le menu.
 - L'agence crée ou améliore les fiches Google (Google Business Profile) ; ne jamais garantir une place sur la carte.
 - Le texte fixe de la bio d'auteur (`BIO_FIXE`) ne parle plus de trail ni de course à pied.
 
