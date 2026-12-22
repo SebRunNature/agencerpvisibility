@@ -46,7 +46,7 @@ def icone(nom):
 # ---------------------------------------------------------------- bio d'auteur (encart de fin d'article)
 BIO_NOM = "Sébastien"
 BIO_FIXE = ("Le référencement, le SEO, le GEO, c'est au quotidien. "
-            "Vous souhaitez être plus visible ? N'hésitez pas à nous contacter.")
+            "Vous souhaitez être plus visible ? N'hésitez pas à me contacter.")
 _BIO_SVG = {
     "agence": '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>',
     "linkedin": '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/>',
