@@ -29,11 +29,19 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 - Article futur (idée du 2 déc. 2026) : « Acquisition de backlinks » traitée en profondeur : comment un site jeune gagne des liens légitimes (contenus utiles, mentions naturelles, partenariats, annuaires sérieux). L'acquisition de liens n'est pas interdite par Google ; ce qui l'est, ce sont les schémas de liens destinés à manipuler le classement (achat sans rel="sponsored", échanges massifs…). Ne jamais promettre de classement ni vendre des « backlinks » comme argument marketing.
 
 ## Structure d'un article de blog (décidée le 2 déc. 2026)
-- Ordre : titre (H1) → illustration SVG → encart « En bref » → article détaillé → sources → encart « À propos de l'auteur » (bio).
+- Ordre : titre (H1) → illustration SVG → encart « En bref » → article détaillé → sources → encart « À propos de l'auteur » (bio) → « À lire aussi » → encart audit.
 - En-tête du fichier content/articles/<slug>.html : `titre:`, `description:`, `bio:`, `bref:` (réponse courte), `question:` (facultative), `image:` (nom du fichier SVG sans extension). Le modèle `_modele.html` reprend ces champs.
 - Encart « En bref » : réponse simple, rapide et complète en 3-4 lignes, sous forme question-réponse (la question en gras) ou, si l'article s'y prête, comme un résumé direct (cas de l'article GitHub, sans question). Il ne reprend que ce que dit l'article, sans fait ni chiffre nouveau. Il est écrit pour le lecteur pressé : ce n'est pas une « méthode IA » (Google ne demande aucune optimisation spécifique), donc texte visible uniquement, pas de JSON-LD FAQ ni de balisage particulier. Rendu par `en_bref()` dans build.py.
 - Illustration : un SVG simple et stylisé, un par article, dans content/illustrations/<nom>.svg (viewBox 640×240, mauve #6b3f87, fond #f6f0f9, traits #dcc9e6, formes géométriques, pas de texte sauf éventuellement une pastille comme « 404 »). Il porte `role="img"`, un `<title>` et un `<desc>` utiles, et il est inséré en ligne par `illustration()` dans build.py. Pas d'emoji, pas de personnage, pas de logo de marque.
 - Texte détaillé : l'explication complète vient après l'encart, avec les sources réelles en fin d'article (liens `rel="noopener"`).
+
+## Maillage interne (22 déc. 2026, validé)
+- Bloc « À lire aussi » (`a_lire_aussi()` dans build.py) entre la bio et l'encart audit : champ d'en-tête `voir:` = trois adresses d'articles séparées par des virgules, choisies à la main. À chaque nouvel article : remplir `voir:` et l'ajouter au `voir:` d'au moins un article proche.
+- Tout nouvel article reçoit au moins un lien dans le texte d'une autre page (pas seulement la liste du blog).
+- Ancres : dire où mène le lien (pas de « En savoir plus », « un autre article »). « site vitrine sans abonnement » → /site-vitrine/ ; « guide GitHub Pages » → l'article. Ne pas mélanger les deux.
+- Repères dans /services/ : #referencement, #referencement-local, #contenus.
+- Liens soulignés dans les textes (style.css) ; un lien avec une classe (bouton…) ne l'est pas.
+- Pied de page : ligne `PIED_SERVICES` puis ligne `PIED`. Fil d'Ariane des articles : Accueil › Blog › titre.
 
 ## Bio d'auteur (articles du blog)
 - Chaque article du blog se termine par l'encart « À propos de l'auteur » (`bio_auteur()` dans build.py) : phrase fixe + une phrase adaptée au sujet, dans le champ d'en-tête `bio:` + liens courts à pictogrammes SVG (Agence RP, LinkedIn, X ; Annuaire Pro LU et Run Nature retirés le 8 déc. 2026). Même règle que l'annuaire : sobre, aucun fait inventé.

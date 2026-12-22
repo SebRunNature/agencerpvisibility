@@ -5,6 +5,7 @@ bio: À l'Agence R-P Visibility, je m'occupe du référencement, et je soigne m�
 question: Une page 404 personnalisée sert-elle à quelque chose ?
 bref: Oui : elle évite de perdre un visiteur arrivé sur une adresse qui n'existe pas, en lui proposant une suite. Elle doit toujours renvoyer le code 404, sans redirection vers l'accueil, sinon Google la classe en soft 404. Elle ne fait pas monter le site dans les résultats, et une vraie page 404 ne s'indexe pas.
 image: page-404
+voir: mise-a-jour-anti-spam-google-luxembourg, creer-site-vitrine-github-pages, cloudflare-c-est-quoi-site-web-luxembourg
 ---
 <p>J'ai une page 404 dont je suis assez fier. Elle est drôle, elle propose des boutons, elle ramène le visiteur à l'accueil. Ma première idée a donc été de la mettre en index pour que Google la montre au monde entier.</p>
 <p>Impossible. Une page qui renvoie un code 404 sort de l'index, par définition : Google ne conserve pas une page qui lui dit « je n'existe pas ». Ma meilleure page d'erreur restera donc invisible dans les résultats de recherche, et c'est normal. C'est aussi un bon point de départ pour comprendre à quoi elle sert vraiment.</p>
@@ -37,8 +38,8 @@ image: page-404
 <p>Un détail à surveiller : sur le site de l'agence, la page ramène seule à l'accueil après quinze secondes, avec un bouton « Rester ici » pour annuler. Ce retour se fait dans le navigateur, une fois la page affichée, et le serveur continue d'annoncer un 404 à Google. Une redirection côté serveur aurait posé le problème décrit plus haut.</p>
 
 <h2>Et chez vous ?</h2>
-<p>Testez votre propre site : tapez une adresse absurde après votre nom de domaine. Si vous obtenez une page grise et muette, il y a de quoi faire. Si le message dit « introuvable » mais que le site répond 200, vous avez un soft 404. Dans les deux cas, la Search Console montre les erreurs 404 que Google rencontre réellement sur votre site, ce qui permet de repérer les liens cassés à corriger.</p>
-<p>Le site de l'agence est lui-même un site statique publié sur GitHub Pages : la <a href="{{base}}/blog/creer-site-vitrine-github-pages/">création d'un site vitrine avec GitHub Pages</a> est détaillée dans un autre article du blog.</p>
+<p>Testez votre propre site : tapez une adresse absurde après votre nom de domaine. Si vous obtenez une page grise et muette, il y a de quoi faire. Si le message dit « introuvable » mais que le site répond 200, vous avez un soft 404. Dans les deux cas, <a href="{{base}}/blog/search-console-ou-google-analytics-luxembourg/">la Search Console</a> montre les erreurs 404 que Google rencontre réellement sur votre site, ce qui permet de repérer les liens cassés à corriger.</p>
+<p>Le site de l'agence est lui-même un site statique publié sur GitHub Pages : les étapes sont détaillées dans <a href="{{base}}/blog/creer-site-vitrine-github-pages/">notre guide GitHub Pages</a>.</p>
 
 <h2>Sources</h2>
 <ul>

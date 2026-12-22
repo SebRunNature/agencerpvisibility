@@ -14,6 +14,8 @@ INDEXABLE = bool(CFG["indexable"])
 NOM = CFG["nom"]
 
 NAV = [("services", "Services"), ("a-propos", "À propos"), ("blog", "Blog"), ("contact", "Contact")]
+PIED_SERVICES = [("services", "Services"), ("site-vitrine", "Site vitrine"), ("landing-page", "Landing page"),
+                 ("test-visibilite-ia-luxembourg", "Test de visibilité IA")]
 PIED = [("contact", "Contact"), ("blog", "Blog"), ("mentions-legales", "Mentions légales"), ("confidentialite", "Confidentialité")]
 e = html.escape
 import hashlib
@@ -94,6 +96,26 @@ def vignette(meta):
     svg = re.sub(r"<(title|desc)\b[^>]*>.*?</\1>", "", svg, flags=re.S)
     svg = re.sub(r'\s(role|aria-labelledby)="[^"]*"', "", svg)
     return '<div class="vign">' + svg.replace("<svg ", '<svg aria-hidden="true" ', 1) + "</div>"
+
+
+def fil_ariane(titre):
+    """Fil d'Ariane des articles : Accueil › Blog › titre."""
+    return (f'<nav class="crumbs" aria-label="Fil d\'Ariane"><a href="{BASE}/">Accueil</a> <span aria-hidden="true">›</span> '
+            f'<a href="{BASE}/blog/">Blog</a> <span aria-hidden="true">›</span> <span aria-current="page">{e(titre)}</span></nav>')
+
+
+def a_lire_aussi(slug, meta, articles):
+    """Bloc « À lire aussi » : articles choisis à la main dans le champ `voir:` (adresses séparées par des virgules)."""
+    slugs = [s.strip() for s in meta.get("voir", "").split(",") if s.strip()]
+    if not slugs:
+        return ""
+    metas = {s: m for s, m, _ in articles}
+    for s in slugs:
+        if s not in metas or s == slug:
+            raise SystemExit(f"{slug} : article inconnu ou identique dans « voir: » : {s}")
+    cartes = "".join(f'<article class="carte-art">{vignette(metas[s])}<h3><a href="{BASE}/blog/{s}/">{e(metas[s]["titre"]).replace(" ?", "&nbsp;?").replace(" :", "&nbsp;:")}</a></h3></article>'
+                     for s in slugs)
+    return f'<section class="lire-aussi" aria-labelledby="lire-aussi"><h2 id="lire-aussi">À lire aussi</h2><div class="blog-liste">{cartes}</div></section>'
 
 
 def lire(chemin):
@@ -189,6 +211,8 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False, imag
     balise_robots = f'<meta name="robots" content="{robots}">\n' if robots else ""
     nav = "".join(f'<a href="{BASE}/{s}/">{n}</a>\n      ' for s, n in NAV if s != "blog" or BLOG_ACTIF)
     pied = " ·\n    ".join(f'<a href="{BASE}/{s}/">{n}</a>' for s, n in PIED if s != "blog" or BLOG_ACTIF)
+    pied_services = " ·\n    ".join(f'<a href="{BASE}/{s}/">{n}</a>' for s, n in PIED_SERVICES
+                                    if s != "test-visibilite-ia-luxembourg" or CFG.get("test_ia"))
     jsonld = ""
     if accueil:
         donnees = {"@context": "https://schema.org", "@type": "Organization", "name": NOM, "url": f"{URL}/",
@@ -236,6 +260,7 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False, imag
 </main>
 <footer class="foot">
   <div class="wrap">
+    <p>{pied_services}</p>
     <p>{pied}</p>
     <p>{telephone("pied-tel")}</p>
     <p><a class="pied-fb" href="{FACEBOOK_URL}" rel="me noopener">{ICO_FACEBOOK}Suivez-nous sur Facebook</a></p>
@@ -324,7 +349,7 @@ def main():
     for slug, meta, corps in articles:
         chemin = f"blog/{slug}"
         ecrire(chemin, page(chemin, meta["titre"], meta["description"],
-                            f'<p class="crumbs"><a href="{BASE}/blog/">Blog</a></p>\n<h1>{e(meta["titre"])}</h1>\n{illustration(meta)}\n{en_bref(meta)}\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}\n{encart_audit()}',
+                            f'{fil_ariane(meta["titre"])}\n<h1>{e(meta["titre"])}</h1>\n{illustration(meta)}\n{en_bref(meta)}\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}\n{a_lire_aussi(slug, meta, articles)}\n{encart_audit()}',
                             image=meta.get("image")))
         indexables.append(chemin)
 

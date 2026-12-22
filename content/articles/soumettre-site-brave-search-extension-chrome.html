@@ -5,13 +5,14 @@ bio: J'ai voulu cette extension pour mes propres sites, parce que j'en avais ass
 question: Comment envoyer plusieurs pages à Brave Search sans tout recoller à la main ?
 bref: Brave Search a une page de soumission, mais elle prend une seule URL à la fois. Notre extension Chrome gratuite garde votre liste et prépare chaque adresse. Il vous reste un clic sur « Submit » par page. Elle n'est pas officielle, et un envoi ne garantit pas que la page sera affichée.
 image: extension-brave
+voir: ibou-moteur-recherche-francais-luxembourg, recherche-ia-geo-ce-que-google-demande, search-console-ou-google-analytics-luxembourg
 ---
 <p>Brave Search a une <a href="https://search.brave.com/submit-url" rel="noopener">page pour lui soumettre une URL</a>. Une seule. Donc je colle, j'envoie, je fais Ctrl + R, je colle la suivante, et on recommence. Pour deux pages, ça va. Mais <a href="https://annuaireproluxembourg.eu/" rel="noopener">Annuaire Pro Luxembourg</a>, l'annuaire que l'agence édite, en compte plus de 1 400. Là, j'ai cherché un autre moyen.</p>
 <p>J'ai donc demandé une petite extension Chrome à <a href="{{base}}/claude-assistant-seo-luxembourg/">Claude, l'IA qui travaille avec l'agence</a>. Elle fait bien ce que je voulais, alors je la partage.</p>
 <p><a class="btn" href="{{base}}/telechargements/url-helper-brave.zip" download>Télécharger l'extension (zip, gratuit)</a></p>
 
 <h2>Pourquoi s'occuper de Brave ?</h2>
-<p>Parce que Brave Search s'appuie sur <a href="https://brave.com/search/" rel="noopener">son propre index</a>. Être bien visible sur Google ne dit donc pas si vos pages sont connues chez lui. En mars 2025, TechCrunch relevait aussi plusieurs indices montrant que <a href="https://techcrunch.com/2025/03/21/anthropic-appears-to-be-using-brave-to-power-web-searches-for-its-claude-chatbot/" rel="noopener">Claude semblait passer par Brave</a> pour ses recherches sur le Web. Si la visibilité dans les réponses des IA vous intéresse, j'en parle dans <a href="{{base}}/blog/recherche-ia-geo-ce-que-google-demande/">l'article sur le GEO</a>.</p>
+<p>Parce que Brave Search s'appuie sur <a href="https://brave.com/search/" rel="noopener">son propre index</a>. Être bien visible sur Google ne dit donc pas si vos pages sont connues chez lui. C'est pareil avec <a href="{{base}}/blog/ibou-moteur-recherche-francais-luxembourg/">ibou, le moteur de recherche français</a>, que j'ai aussi essayé. En mars 2025, TechCrunch relevait aussi plusieurs indices montrant que <a href="https://techcrunch.com/2025/03/21/anthropic-appears-to-be-using-brave-to-power-web-searches-for-its-claude-chatbot/" rel="noopener">Claude semblait passer par Brave</a> pour ses recherches sur le Web. Si la visibilité dans les réponses des IA vous intéresse, j'en parle dans <a href="{{base}}/blog/recherche-ia-geo-ce-que-google-demande/">l'article sur le GEO</a>.</p>
 <p>Brave a son robot, qui découvre aussi des pages tout seul. Pas besoin de lui envoyer tout votre site : je commence par les pages qui comptent, et par les nouvelles.</p>
 
 <h2>Installer l'extension dans Chrome</h2>
@@ -46,7 +47,7 @@ image: extension-brave
   <li>la page ne doit pas porter de directive <code>noindex</code> ;</li>
   <li>elle doit être accessible au robot de Google, car Brave n'explore pas ce que Googlebot ne peut pas explorer.</li>
 </ul>
-<p>Pour ce deuxième point, la Search Console vous répond gratuitement. J'explique à quoi elle sert dans <a href="{{base}}/blog/search-console-ou-google-analytics-luxembourg/">Search Console ou Google Analytics</a>.</p>
+<p>Pour ce deuxième point, la Search Console vous répond gratuitement. J'explique à quoi elle sert dans <a href="{{base}}/blog/search-console-ou-google-analytics-luxembourg/">Search Console ou Google Analytics</a>. Vous pouvez aussi <a href="{{base}}/test-visibilite-ia-luxembourg/">tester l'accès des robots à votre site</a> : l'outil regarde si votre <code>robots.txt</code> laisse passer Googlebot.</p>
 
 <h2>Ce que l'extension voit, et ce qu'elle ne voit pas</h2>
 <p>Installer un zip trouvé sur un blog, ça mérite une petite question, et vous avez raison de vous la poser. L'extension agit sur la page de soumission de Brave, et sur votre site seulement si vous lui demandez de lire le sitemap. Votre liste reste dans votre navigateur, et seule l'URL que vous envoyez part chez Brave. C'est un outil indépendant, sans lien avec Brave Software.</p>
