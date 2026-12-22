@@ -44,6 +44,7 @@ def icone(nom):
 
 
 # ---------------------------------------------------------------- bio d'auteur (encart de fin d'article)
+BIO_NOM = "Sébastien"
 BIO_FIXE = ("Le référencement, le SEO, le GEO, c'est au quotidien. "
             "Vous souhaitez être plus visible ? N'hésitez pas à nous contacter.")
 _BIO_SVG = {
@@ -64,7 +65,7 @@ def bio_auteur(phrase):
         f'<li><a href="{u}" rel="{r}noopener"><svg viewBox="0 0 24 24" aria-hidden="true">{_BIO_SVG[i]}</svg>{n}</a></li>'
         for i, n, u, r in BIO_LIENS)
     return (f'<aside class="auteur-bio" aria-label="À propos de l\'auteur"><h2>À propos de l\'auteur</h2>'
-            f'<p>{BIO_FIXE} {html.escape(phrase)}</p><ul>{lis}</ul></aside>')
+            f'<p class="ab-nom">{BIO_NOM}</p><p>{BIO_FIXE} {html.escape(phrase)}</p><ul>{lis}</ul></aside>')
 
 
 def en_bref(meta):
