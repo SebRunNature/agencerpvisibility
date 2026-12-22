@@ -15,7 +15,8 @@ NOM = CFG["nom"]
 
 NAV = [("services", "Services"), ("a-propos", "À propos"), ("blog", "Blog"), ("contact", "Contact")]
 PIED_SERVICES = [("services", "Services"), ("site-vitrine", "Site vitrine"), ("landing-page", "Landing page"),
-                 ("test-visibilite-ia-luxembourg", "Test de visibilité IA")]
+                 ("test-visibilite-ia-luxembourg", "Test de visibilité IA"),
+                 ("ebook-seo-geo-luxembourg", "E-book SEO &amp; GEO")]
 PIED = [("contact", "Contact"), ("blog", "Blog"), ("mentions-legales", "Mentions légales"), ("confidentialite", "Confidentialité")]
 e = html.escape
 import hashlib
@@ -187,7 +188,7 @@ def encart_audit():
             f'<a class="btn ea-btn" href="{BASE}/contact/?audit=gratuit">Je veux mon audit gratuit</a></div></aside>')
 
 
-POPUP_EXCLUS = ("contact", "mentions-legales", "confidentialite", "404")
+POPUP_EXCLUS = ("ebook-seo-geo-luxembourg", "contact", "mentions-legales", "confidentialite", "404")
 
 
 def balises_partage(image, alt):
@@ -221,7 +222,7 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False, imag
                    "logo": f"{URL}/images/logo-agence-rp-visibility.png",
                    "sameAs": [FACEBOOK_URL]}
         jsonld = f'<script type="application/ld+json">{json.dumps(donnees, ensure_ascii=False)}</script>\n'
-    # Pop-up « E-book gratuit » : partout sauf Contact, mentions légales et confidentialité.
+    # Pop-up « E-book gratuit » : partout sauf la page de l'e-book, Contact, mentions légales et confidentialité.
     popup = "" if chemin_url in POPUP_EXCLUS else f'<script src="{BASE}/popup-ebook.js?v={VERSION_JS}" data-lien="{EBOOK_URL}" data-image="{BASE}/images/ebook-seo-geo.webp" defer></script>\n'
     if chemin_url == "contact":
         popup = f'<script src="{BASE}/contact-audit.js?v={VERSION_JS}" defer></script>\n'
@@ -324,8 +325,8 @@ def main():
             continue
         encart = (f'<div class="a-carte a-carte-ia"><img class="a-ia" src="{BASE}/images/tete-ia.webp" alt="" width="260" height="285" loading="lazy"><h3>Votre site est-il lisible par les IA ?</h3><p>Un test technique gratuit, sans e-mail ni installation.</p><a class="a-lien a-lien-btn" href="{BASE}/test-visibilite-ia-luxembourg/">Faire le test gratuit →</a></div>'
                   if service else "")
-        corps = corps.replace("{{encart_test_ia}}", encart).replace("{{test_ia}}", service).replace("{{version_js}}", VERSION_JS)
-        ecrire(slug, page(slug, meta["titre"], meta["description"], remplacer(corps), robots, accueil=(slug == "")))
+        corps = corps.replace("{{encart_test_ia}}", encart).replace("{{test_ia}}", service).replace("{{version_js}}", VERSION_JS).replace("{{ebook}}", EBOOK_URL)
+        ecrire(slug, page(slug, meta["titre"], meta["description"], remplacer(corps), robots, accueil=(slug == ""), image=meta.get("partage")))
         if not robots:
             indexables.append(slug)
 

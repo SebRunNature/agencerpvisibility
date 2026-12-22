@@ -44,8 +44,24 @@ def article(svg):
     im.save(SORTIE / f"{svg.stem}.png")
 
 
+
+def ebook():
+    im = Image.new("RGB", (1200, 630), PRUNE)
+    couv = Image.open(RACINE / "content" / "images" / "ebook-seo-geo.webp").convert("RGB")
+    couv = couv.resize((round(couv.width * 530 / couv.height), 530), Image.LANCZOS)
+    im.paste(couv, (70, 50))
+    d = ImageDraw.Draw(im)
+    d.rectangle((69, 49, 70 + couv.width, 580), outline="#8e5ba8", width=2)
+    x = 70 + couv.width + 60
+    d.text((x, 170), "SEO & GEO", font=police(84), fill="white")
+    d.text((x, 290), "L'essentiel pour ceux qui\nn'ont pas le temps", font=police(38), fill="#e9deef", spacing=12)
+    d.text((x, 430), "E-book gratuit · PDF de 10 pages", font=police(28), fill="#ffd5a3")
+    im.save(SORTIE / "ebook-seo-geo.png")
+
+
 SORTIE.mkdir(parents=True, exist_ok=True)
 defaut()
+ebook()
 for f in sorted((RACINE / "content" / "illustrations").glob("*.svg")):
     if not f.stem.startswith("schema-"):
         article(f)

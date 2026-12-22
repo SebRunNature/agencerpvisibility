@@ -104,3 +104,8 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 
 ## Fichiers à télécharger (22 déc. 2026)
 - `content/telechargements/` est copié vers /telechargements/ par build.py. L'extension `url-helper-brave.zip` y est proposée par l'article « Soumettre son site à Brave Search » : remplacer le zip à chaque nouvelle version et vérifier que les captures de l'article correspondent encore.
+
+## Page de l'e-book (22 déc. 2026)
+- `content/ebook-seo-geo-luxembourg.html` → /ebook-seo-geo-luxembourg/ : présente l'e-book « SEO & GEO ». Un seul bouton Payhip (`{{ebook}}` = `EBOOK_URL`), volontairement en bas de page (demande de sébastien : lire avant de cliquer). La pop-up ne s'affiche pas sur cette page ; ailleurs elle mène toujours directement à Payhip.
+- Aperçus de pages : content/images/ebook-seo-geo-page-*.webp, à refaire si le PDF change. Image de partage : champ d'en-tête `partage:` (nom du fichier dans content/images/partage/), générée par `ebook()` dans tools/partage.py.
+- Liens vers la page : pied de page, Services, test de visibilité IA, articles GEO et Search Console.
