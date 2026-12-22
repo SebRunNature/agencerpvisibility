@@ -179,6 +179,18 @@ ICO_FACEBOOK = ('<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"
 EBOOK_URL = "https://payhip.com/b/M3Vr2"  # e-book gratuit (Payhip à 0 €, qui recueille l'e-mail)
 
 
+EBOOK_PAGE = "/ebook-seo-geo-luxembourg/"  # page de présentation de l'e-book
+
+
+def encart_ebook():
+    """Encart « E-book gratuit » de la colonne de droite des articles : mène à la page de présentation, jamais directement à Payhip."""
+    return (f'<aside class="encart-ebook" aria-label="E-book gratuit"><a class="ee-carte" href="{BASE}{EBOOK_PAGE}">'
+            f'<img src="{BASE}/images/ebook-seo-geo.webp" alt="Couverture de l\'e-book SEO &amp; GEO, l\'essentiel pour ceux qui n\'ont pas le temps" width="400" height="600" loading="lazy">'
+            '<strong>SEO &amp; GEO, l\'essentiel pour ceux qui n\'ont pas le temps</strong>'
+            '<span class="ee-txt">Le mémo gratuit de 10 pages pour être trouvé sur Google.</span>'
+            '<span class="btn ee-btn">Découvrir l\'e-book</span></a></aside>')
+
+
 def encart_audit():
     """Encart « Audit SEO gratuit » en relief, à la fin de chaque article (retiré de l'accueil le 17 déc. 2026)."""
     return (f'<aside class="encart-audit" aria-label="Audit SEO gratuit"><div class="ea-carte">'
@@ -351,7 +363,7 @@ def main():
     for slug, meta, corps in articles:
         chemin = f"blog/{slug}"
         ecrire(chemin, page(chemin, meta["titre"], meta["description"],
-                            f'{fil_ariane(meta["titre"])}\n<h1>{e(meta["titre"])}</h1>\n{illustration(meta)}\n{en_bref(meta)}\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}\n{a_lire_aussi(slug, meta, articles)}\n{encart_audit()}',
+                            f'{fil_ariane(meta["titre"])}\n<div class="mise-article"><div class="col-texte">\n<h1>{e(meta["titre"])}</h1>\n{illustration(meta)}\n{en_bref(meta)}\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}\n</div>\n{encart_ebook()}</div>\n{a_lire_aussi(slug, meta, articles)}\n{encart_audit()}',
                             image=meta.get("image")))
         indexables.append(chemin)
 

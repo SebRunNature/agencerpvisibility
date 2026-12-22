@@ -109,3 +109,7 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 - `content/ebook-seo-geo-luxembourg.html` → /ebook-seo-geo-luxembourg/ : présente l'e-book « SEO & GEO ». Un seul bouton Payhip (`{{ebook}}` = `EBOOK_URL`), volontairement en bas de page (demande de sébastien : lire avant de cliquer). La pop-up ne s'affiche pas sur cette page ; ailleurs elle mène toujours directement à Payhip.
 - Aperçus de pages : content/images/ebook-seo-geo-page-*.webp, à refaire si le PDF change. Image de partage : champ d'en-tête `partage:` (nom du fichier dans content/images/partage/), générée par `ebook()` dans tools/partage.py.
 - Liens vers la page : pied de page, Services, test de visibilité IA, articles GEO et Search Console.
+
+## Largeur des articles et colonne de droite (22 déc. 2026, demande de sébastien)
+- Comme sur l'annuaire : texte de 621,22 px et colonne de droite de 279 px (`.mise-article`), du titre à la bio, sur tous les articles. « À lire aussi » et l'encart audit restent en pleine largeur dessous. Une seule colonne sous 860 px : l'encart vient alors après la bio.
+- La colonne porte l'encart de l'e-book (`encart_ebook()` dans build.py), qui mène à /ebook-seo-geo-luxembourg/ (`EBOOK_PAGE`), jamais directement à Payhip.
