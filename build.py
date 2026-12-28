@@ -100,6 +100,31 @@ def vignette(meta):
     return '<div class="vign">' + svg.replace("<svg ", '<svg aria-hidden="true" ', 1) + "</div>"
 
 
+MOIS = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
+
+
+def dates_article(meta):
+    """Ligne « Publié le … · Mis à jour le … » d'après les champs `date:` et `maj:` (AAAA-MM-JJ)."""
+    def balise(jour):
+        a, m, j = jour.split("-")
+        return f'<time datetime="{jour}">{"1er" if int(j) == 1 else int(j)} {MOIS[int(m) - 1]} {a}</time>'
+    publie, maj = meta["date"][:10], meta.get("maj", "")[:10]
+    if maj and maj < publie:
+        raise SystemExit(f"Date de mise à jour antérieure à la publication : {meta['titre']}")
+    return ('<p class="dates"><span>Publié le ' + balise(publie) + "</span>"
+            + (" <span>Mis à jour le " + balise(maj) + "</span>" if maj and maj != publie else "") + "</p>")
+
+
+def donnees_article(chemin, meta):
+    """Données structurées BlogPosting : mêmes dates que celles affichées."""
+    donnees = {"@context": "https://schema.org", "@type": "BlogPosting", "headline": meta["titre"],
+               "url": f"{URL}/{chemin}/", "datePublished": meta["date"][:10],
+               "dateModified": (meta.get("maj") or meta["date"])[:10],
+               "author": {"@type": "Person", "name": BIO_NOM},
+               "publisher": {"@type": "Organization", "name": NOM, "url": f"{URL}/"}}
+    return f'<script type="application/ld+json">{json.dumps(donnees, ensure_ascii=False)}</script>\n'
+
+
 def fil_ariane(titre):
     """Fil d'Ariane des articles : Accueil › Blog › titre."""
     return (f'<nav class="crumbs" aria-label="Fil d\'Ariane"><a href="{BASE}/">Accueil</a> <span aria-hidden="true">›</span> '
@@ -216,7 +241,7 @@ def balises_partage(image, alt):
             f'<meta name="twitter:image" content="{adresse}">')
 
 
-def page(chemin_url, titre, description, corps, robots=None, accueil=False, image=None):
+def page(chemin_url, titre, description, corps, robots=None, accueil=False, image=None, jsonld=""):
     """chemin_url : '' pour l'accueil, sinon 'services' ou 'blog/mon-article'."""
     canon = f"{URL}/{chemin_url}/" if chemin_url else f"{URL}/"
     titre_complet = f"{NOM} – {titre}" if accueil else f"{titre} – {NOM}"
@@ -227,7 +252,6 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False, imag
     pied = " ·\n    ".join(f'<a href="{BASE}/{s}/">{n}</a>' for s, n in PIED if s != "blog" or BLOG_ACTIF)
     pied_services = " ·\n    ".join(f'<a href="{BASE}/{s}/">{n}</a>' for s, n in PIED_SERVICES
                                     if s != "test-visibilite-ia-luxembourg" or CFG.get("test_ia"))
-    jsonld = ""
     if accueil:
         donnees = {"@context": "https://schema.org", "@type": "Organization", "name": NOM, "url": f"{URL}/",
                    "description": description, "areaServed": "Luxembourg", "telephone": CFG.get("telephone", ""),
@@ -352,7 +376,7 @@ def main():
     articles.sort(key=lambda a: a[1]["date"], reverse=True)  # les plus récents en haut
     if articles:
         liste = '<div class="blog-liste">' + "\n".join(
-            f'<article class="carte-art">{vignette(m)}<h2><a href="{BASE}/blog/{s}/">{e(m["titre"])}</a></h2><p>{e(m["description"])}</p></article>'
+            f'<article class="carte-art">{vignette(m)}<h2><a href="{BASE}/blog/{s}/">{e(m["titre"])}</a></h2>{dates_article(m)}<p>{e(m["description"])}</p></article>'
             for s, m, _ in articles) + "</div>"
     else:
         liste = '<p class="card">Aucun article pour le moment.</p>'
@@ -363,8 +387,8 @@ def main():
     for slug, meta, corps in articles:
         chemin = f"blog/{slug}"
         ecrire(chemin, page(chemin, meta["titre"], meta["description"],
-                            f'{fil_ariane(meta["titre"])}\n<div class="mise-article"><div class="col-texte">\n<h1>{e(meta["titre"])}</h1>\n{illustration(meta)}\n{en_bref(meta)}\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}\n</div>\n{encart_ebook()}</div>\n{a_lire_aussi(slug, meta, articles)}\n{encart_audit()}',
-                            image=meta.get("image")))
+                            f'{fil_ariane(meta["titre"])}\n<div class="mise-article"><div class="col-texte">\n<h1>{e(meta["titre"])}</h1>\n{dates_article(meta)}\n{illustration(meta)}\n{en_bref(meta)}\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}\n</div>\n{encart_ebook()}</div>\n{a_lire_aussi(slug, meta, articles)}\n{encart_audit()}',
+                            image=meta.get("image"), jsonld=donnees_article(chemin, meta)))
         indexables.append(chemin)
 
     # 404 (à la racine du site ; GitHub Pages ne la sert que sur un domaine à la racine)

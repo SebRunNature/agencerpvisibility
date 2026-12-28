@@ -9,7 +9,7 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 - `email` : rpvisibility@proton.me (provisoire, l'adresse Proton doit être recréée).
 
 ## Contenu
-- Pages : content/*.html (en-tête `clé: valeur`, puis `---`, puis HTML). Blog : content/articles/<slug>.html (modèle `_modele.html`) ; /blog/ reste noindex tant qu'il n'y a aucun article ; pas de dates affichées. Le lien « Blog » (en-tête et pied de page) n'apparaît que s'il existe au moins un article.
+- Pages : content/*.html (en-tête `clé: valeur`, puis `---`, puis HTML). Blog : content/articles/<slug>.html (modèle `_modele.html`) ; /blog/ reste noindex tant qu'il n'y a aucun article ; dates affichées depuis le 28 déc. 2026 (voir « Page Blog »). Le lien « Blog » (en-tête et pied de page) n'apparaît que s'il existe au moins un article.
 - Style proche d'Annuaire Pro Luxembourg (même structure) mais couleurs du logo (accent #6b3f87, mauve #8e5ba8, prune #2e1a3d ; ancien violet #5e00f8 abandonné le 8 déc. 2026) ; pictogrammes SVG maison dans build.py (ICONES, appelés par {{icone:nom}}).
 - Référencement local (décidé le 2 déc. 2026) : « Luxembourg » dans le H1, et dans le titre quand le sujet est local, seulement si c'est naturel, sans règle systématique ni bourrage. Pour les nouveaux articles de blog et nouvelles pages à sujet local : « luxembourg » dans l'URL aussi (ex. /claude-assistant-seo-luxembourg/). Les pages déjà publiées et traitées gardent leur URL (GitHub Pages ne fait pas de vraie redirection 301). Le côté local se joue surtout dans le contenu, pas dans l'URL.
 - Rédaction : mêmes règles que l'annuaire (voir REDACTION.md de SebRunNature/annuaireprolux) : vouvoiement, ton sobre, aucune donnée, statistique ou témoignage inventés, pas de promesse de classement, ne pas vendre des « backlinks ».
@@ -101,7 +101,8 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 
 ## Page Blog (8 déc. 2026)
 - Chaque article y apparaît en carte avec son illustration en vignette (`vignette()` dans build.py), titre et description ; deux colonnes, une sur mobile. D'où : tout article a un champ `image:`.
-- Classement (8 déc. 2026) : les plus récents en haut, d'après le champ d'en-tête `date: AAAA-MM-JJ` (obligatoire ; heure facultative pour départager deux articles du même jour). La date n'est pas affichée.
+- Classement (8 déc. 2026) : les plus récents en haut, d'après le champ d'en-tête `date: AAAA-MM-JJ` (obligatoire ; heure facultative pour départager deux articles du même jour).
+- Dates affichées (28 déc. 2026, demande de sébastien) : « Publié le … » et « Mis à jour le … » sous le titre de l'article et sur les cartes du blog (`dates_article()` dans build.py), reprises dans les données structurées BlogPosting. Champ facultatif `maj: AAAA-MM-JJ`, à changer seulement quand le contenu change vraiment (information ajoutée ou corrigée), pas pour un lien, une faute ou une mise en page.
 
 ## Fichiers à télécharger (22 déc. 2026)
 - `content/telechargements/` est copié vers /telechargements/ par build.py. L'extension `url-helper-brave.zip` y est proposée par l'article « Soumettre son site à Brave Search » : remplacer le zip à chaque nouvelle version et vérifier que les captures de l'article correspondent encore.

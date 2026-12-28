@@ -466,3 +466,7 @@ main .eb-recevoir p { margin: 0 0 18px; text-align: center; hyphens: none; }
   .encart-ebook { width: 100%; max-width: 400px; margin: 12px auto 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ee-carte { transition: none; } .ee-carte:hover { translate: none; } }
+
+/* Dates des articles (28 déc. 2026) */
+main .dates { display: flex; flex-wrap: wrap; gap: 2px 18px; margin: 0 0 14px; color: var(--gris); font-size: .9rem; text-align: left; hyphens: none; }
+main .carte-art .dates { margin: 4px 18px 6px; font-size: .82rem; }
