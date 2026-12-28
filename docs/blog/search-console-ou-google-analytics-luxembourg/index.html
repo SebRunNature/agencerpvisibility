@@ -84,17 +84,18 @@
 <p>Un exemple de travail simple : repérer une page souvent affichée mais rarement cliquée, puis revoir son titre et sa description. Et si vos positions bougent d'un coup, voyez ce qu'il faut vérifier après une <a href="/blog/mise-a-jour-anti-spam-google-luxembourg/">mise à jour anti-spam de Google</a>.</p>
 
 <h2>Quel outil de tableau de bord pour la Google Search Console ?</h2>
-<p><strong>La Search Console a déjà le sien : la page « Vue d'ensemble », qui s'ouvre quand vous choisissez votre site. Pour un tableau de bord à votre façon, l'outil gratuit de Google est Data Studio, qui s'appelait encore Looker Studio début 2026.</strong></p>
-<table class="comp">
-  <thead><tr><th>Votre besoin</th><th>Où regarder</th></tr></thead>
-  <tbody>
-    <tr><td>Voir d'un coup d'œil les clics, l'indexation et les alertes</td><td>« Vue d'ensemble » de la Search Console</td></tr>
-    <tr><td>Savoir quelles recherches et quelles pages amènent des clics</td><td>Rapport « Performances » de la Search Console</td></tr>
-    <tr><td>Réunir plusieurs sources, ou partager les chiffres sous forme de rapport</td><td>Data Studio</td></tr>
-  </tbody>
-</table>
-<p>Pour relier les deux, créez une source de données dans Data Studio, choisissez le connecteur Search Console, puis votre site. Il faut utiliser le même compte Google des deux côtés, avec au moins un droit de lecture sur le site. Google détaille <a href="https://docs.cloud.google.com/data-studio/connect-to-search-console" rel="noopener" target="_blank">la connexion étape par étape</a>.</p>
-<p>Data Studio présente autrement les chiffres de recherche de la Search Console, il n'en ajoute pas. Pour un petit site suivi par une seule personne, les deux premières lignes du tableau suffisent donc en général.</p>
+<p><strong>Aucun outil à installer&nbsp;: la Search Console est déjà un tableau de bord.</strong> Quand vous l'ouvrez, la page «&nbsp;Vue d'ensemble&nbsp;» résume vos clics et l'état de vos pages dans Google. Pour le détail, tout se passe dans le rapport «&nbsp;Performances&nbsp;».</p>
+<p>Si vous voulez réunir ces chiffres avec d'autres dans un même rapport, Google propose aussi un outil gratuit, <a href="https://docs.cloud.google.com/data-studio/connect-to-search-console" rel="noopener" target="_blank">Data Studio</a>. Pour un petit site, vous pouvez vous en passer.</p>
+
+<h2>Une astuce&nbsp;: retrouver les longues recherches</h2>
+<p>Certaines personnes écrivent à Google comme elles parleraient à quelqu'un, avec une phrase entière. Un filtre de la Search Console permet d'isoler ces recherches&nbsp;:</p>
+<ol>
+  <li>Ouvrez le rapport «&nbsp;Performances&nbsp;», puis «&nbsp;Résultats de recherche&nbsp;».</li>
+  <li>Cliquez sur «&nbsp;Ajouter un filtre&nbsp;», puis «&nbsp;Requête&nbsp;», et choisissez «&nbsp;Personnalisé (regex)&nbsp;».</li>
+  <li>Collez cette formule&nbsp;: <code>^(\S+\s+){7,}\S+$</code></li>
+</ol>
+<p>La formule a l'air d'un chat passé sur le clavier, mais elle dit une chose simple&nbsp;: «&nbsp;montre-moi les recherches d'au moins huit mots&nbsp;». Repérez celles qui ont beaucoup d'affichages et peu de clics. Cliquez dessus, ouvrez l'onglet «&nbsp;Pages&nbsp;» pour voir quelle page Google affiche, puis ajoutez à cette page une réponse claire, en quelques phrases.</p>
+<p>Ces recherches ressemblent aux questions que l'on pose à une IA, sans que rien ne prouve qu'elles en viennent. Et si votre site est récent, la liste sera courte, d'autant que Google <a href="https://support.google.com/webmasters/answer/17010575?hl=en" rel="noopener" target="_blank">masque les recherches trop rares</a>.</p>
 
 <h2>La fiche Google compte déjà une partie des contacts</h2>
 <p>Pour un commerce local, c'est le complément naturel de la Search Console. Une fois votre fiche d'établissement validée, Google y indique <a href="https://support.google.com/business/answer/9918094?hl=fr" rel="noopener" target="_blank">les actions faites depuis la Recherche et Maps</a> :</p>
@@ -136,7 +137,7 @@
   <li><a href="https://developers.google.com/search/blog/2026/12/the-ai-search-conversation" rel="noopener" target="_blank">Google Search Central : clics et taux de clic dans le rapport sur l'IA générative</a></li>
   <li><a href="https://support.google.com/webmasters/answer/9133276?hl=fr" rel="noopener" target="_blank">Google : présentation des rapports de la Search Console</a></li>
   <li><a href="https://docs.cloud.google.com/data-studio/connect-to-search-console" rel="noopener" target="_blank">Google : relier la Search Console à Data Studio</a></li>
-  <li><a href="https://cloud.google.com/blog/products/data-analytics/looker-studio-is-data-studio" rel="noopener" target="_blank">Google Cloud : Looker Studio redevient Data Studio</a></li>
+  <li><a href="https://support.google.com/webmasters/answer/17010575?hl=en" rel="noopener" target="_blank">Google : écarts de données et recherches masquées dans la Search Console (en anglais)</a></li>
   <li><a href="https://support.google.com/business/answer/9918094?hl=fr" rel="noopener" target="_blank">Google : comprendre les performances de votre fiche d'établissement</a></li>
   <li><a href="https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview" rel="noopener" target="_blank">Bing : AI Performance dans Bing Webmaster Tools</a></li>
   <li><a href="https://blogs.bing.com/webmaster/2019/9/Import-sites-from-Search-Console-to-Bing-Webmaster-Tools/" rel="noopener" target="_blank">Bing : importer son site depuis Search Console</a></li>
