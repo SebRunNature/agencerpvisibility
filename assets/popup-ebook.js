@@ -19,11 +19,11 @@
     '.eb-couv{perspective:900px}' +
     '.eb-couv img{display:block;width:100%;height:auto;border-radius:4px 10px 10px 4px;transform:rotateY(-16deg) rotateX(3deg);transform-origin:left center;box-shadow:-2px 0 0 #4b2a61 inset,18px 22px 40px -12px rgba(46,26,61,.55),4px 4px 10px rgba(46,26,61,.18);transition:transform .6s cubic-bezier(.2,.8,.2,1)}' +
     '.eb:hover .eb-couv img{transform:rotateY(-8deg) rotateX(1deg)}' +
-    '.eb-label{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#6b3f87;background:#f1e8f6;border-radius:999px;padding:4px 10px;margin:0 0 14px}' +
-    '.eb-titre{font-size:24px;font-weight:700;line-height:1.22;margin:0 0 10px;letter-spacing:-.01em}' +
+    '.eb-label{display:inline-block;font-size:13.5px;font-weight:700;color:#6b3f87;background:#f1e8f6;border-radius:999px;padding:4px 10px;margin:0 0 14px}' +
+    '.eb-titre{font-size:25px;font-weight:800;line-height:1.14;margin:0 0 12px;letter-spacing:-.035em}' +
     '.eb-texte{font-size:15px;line-height:1.55;color:#4a3a57;margin:0 0 22px}' +
-    '.eb-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#7a4a94,#5c3376);color:#fff;border-radius:10px;padding:12px 20px;font-weight:600;text-decoration:none;box-shadow:0 10px 22px -8px rgba(46,26,61,.55);transition:transform .2s ease,filter .2s ease}' +
-    '.eb-btn:hover{transform:translateY(-2px);filter:brightness(1.07);text-decoration:none;color:#fff}' +
+    '.eb-btn{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(#ffc686,#ffae58);color:#2a1408;border-radius:14px;padding:12px 20px;font-weight:700;text-decoration:none;box-shadow:0 10px 22px -8px rgba(46,26,61,.55);transition:transform .2s ease,filter .2s ease}' +
+    '.eb-btn:hover{transform:translateY(-2px);filter:brightness(1.07);text-decoration:none;color:#2a1408}' +
     '.eb-note{font-size:12.5px;color:#6a5c76;margin:12px 0 0}' +
     '.eb-x{position:absolute;top:12px;right:12px;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(107,63,135,.07);color:#4a3a57;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s}' +
     '.eb-x:hover{background:rgba(107,63,135,.15)}' +

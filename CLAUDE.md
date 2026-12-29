@@ -49,9 +49,9 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 
 ## Pop-up « E-book gratuit » et encart audit (17 déc. 2026, remplace la pop-up audit du 13 déc.)
 - `assets/popup-ebook.js` (chargé par `page()` dans build.py) : e-book « SEO & GEO, l'essentiel pour ceux qui n'ont pas le temps », un seul bouton « Recevoir l'e-book gratuit » → https://payhip.com/b/M3Vr2 (`EBOOK_URL`, Payhip à 0 € recueille l'e-mail). S'ouvre après 8 s (choix du user : 20 s et 10 s jugés trop longs), une seule fois par visiteur (`localStorage`, clé `rp_popup_ebook_vu`, posée à l'affichage), aucun cookie. Ordinateur : fenêtre centrée, fond flouté (verre dépoli), couverture penchée en 3D (content/images/ebook-seo-geo.webp) ; mobile : panneau compact en bas, sans voile. Absente de /contact/, /mentions-legales/, /confidentialite/ et 404 (`POPUP_EXCLUS`).
-- Encart « Audit SEO gratuit » (`encart_audit()` dans build.py, classes `.encart-audit`/`.ea-*` dans style.css) : carte en relief avec ombre et apparition au défilement, à la fin de chaque article (après la bio). Retiré de l'accueil le 17 déc. 2026 (il jurait avec l'encart tasse de café) : sur Contact, l'encart « Audit SEO gratuit » du haut joue ce rôle. Accroche « Un audit SEO. Gratuit. Vraiment. » + « Positions, technique, concurrents, IA. Pas de jargon, pas de piège, pas d'engagement. » ; bouton « Je veux mon audit gratuit » → /contact/?audit=gratuit. Aucun délai de rapport annoncé.
+- Encart « Audit SEO gratuit » (`encart_audit()` dans build.py, classes `.encart-audit`/`.ea-*` dans style.css) : bande abricot sur toute la largeur, à la fin de chaque article (après la bio). Retiré de l'accueil le 17 déc. 2026 (il jurait avec l'encart tasse de café) : sur Contact, l'encart « Audit SEO gratuit » du haut joue ce rôle. Accroche « Un audit SEO. Gratuit. Vraiment. » + « Positions, technique, concurrents, IA. Pas de jargon, pas de piège, pas d'engagement. » ; bouton « Je veux mon audit gratuit » → /contact/?audit=gratuit. Aucun délai de rapport annoncé.
 - Une seule pop-up sur le site : ne pas en ajouter une seconde.
-- Encarts `.encart` (Services, Blog, Contact…) : relief, ombre, filet mauve à gauche, léger soulèvement au survol ; sur Contact, pictogramme dans une tuile blanche ombrée et arrivée en fondu au chargement (17 déc. 2026).
+- Encarts `.encart` : fond clair arrondi, sans filet (29 déc. 2026).
 - `assets/contact-audit.js` (page Contact seulement) : avec `?audit=gratuit`, préremplit le message (« Je souhaite un audit SEO gratuit. »), rend le champ « Adresse de votre site » obligatoire et met l'objet Formspree à jour, met l'encart « Audit SEO gratuit » en avant. L'encart est toujours visible en haut de la page Contact.
 
 - Formulaire de contact (13 déc. 2026) : six champs, trois facultatifs : entreprise, adresse du site (`site`), téléphone (`telephone`) ; la politique de confidentialité les mentionne.
@@ -63,11 +63,14 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 - Chaque page a og:image et twitter:card (`balises_partage()` dans build.py). Articles : content/images/partage/<image>.png ; autres pages : defaut.png.
 - Après l'ajout d'une illustration d'article : `python3 tools/partage.py`, puis build.
 
-## Design de l'accueil et défilement (14 déc. 2026, validé)
-- Encarts avec ombre et mouvement au survol ; « Comment ça se passe » en trois pastilles reliées ; bandeau de fin clair et compact (plus de grand bloc mauve).
-- Effets au défilement en CSS pur (`animation-timeline`), sous `@supports` et `prefers-reduced-motion` ; pour les apparitions utiliser `translate`, pas `transform`.
-- Boutons (14 déc. 2026, validé) : coins 10 px, dégradé mauve, ombre légère, léger soulèvement au survol, sur tout le site. Page de test : champ et résultats dans des cadres ombrés, icônes SVG sobres.
-- Dernier encart (14 déc. 2026, validé) : photo de tasse détourée (content/images/tasse-cafe.webp, fournie par le user) débordant sur le coin gauche ; l'encart arrive de la droite puis la tasse de la gauche. Pas de tasse dessinée façon emoji.
+## Design du site (29 déc. 2026, croquis validé par sébastien ; remplace celui du 14 déc.)
+- Inspiration : la page Letzfuel de pixelfoundry.lu, adaptée à l'agence. Fond prune `--nuit`, accent abricot `--abri`, bandes claires `--pale`, police Onest hébergée sur le site (`assets/onest.woff2`, licence OFL à côté ; ne pas charger de police depuis Google). Textes alignés à gauche.
+- Haut des pages : `<section class="tete">` (fond prune, ondes du logo, H1 + introduction), avec un objet à droite si `tete avec` + `.obj`. Accueil : `hero-a`, puis bandes `dit`, `nuit`, `clair`, `blanc`, `fin`. Dans une page de texte, une bande de couleur = `nuit pleine` ou `clair pleine`.
+- Démonstrations animées (téléphones, avant / après, plan, horaires) : content/demos/*.html, appelées par `{{demo:nom}}`, toujours `aria-hidden` et avec des exemples neutres (« Votre entreprise »), jamais une vraie entreprise ni une promesse de place.
+- `assets/site.js` : menu mobile et avancée des démonstrations au défilement (`data-p` → `--p`, `--q`, `--k`). Sans JavaScript ou avec animations réduites, tout s'affiche dans son état final.
+- Boutons : abricot, coins 14 px, léger soulèvement au survol ; `btn-n` (prune) sur fond abricot.
+- Tasse de café (content/images/tasse-cafe.webp) : bandeau de fin de l'accueil et haut de Contact. Pas de dessin façon emoji.
+- `espaces()` dans build.py met les espaces insécables avant ? ! : ; » : écrire une espace normale dans content/.
 
 ## Test technique « visibilité IA » (14 déc. 2026)
 - Étapes retenues : test technique + audit gratuit. Le test en direct auprès des IA est mis de côté. Aucune promesse de citation, pas de note chiffrée.
@@ -86,13 +89,13 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 - Articles liés : « Cloudflare, c'est quoi ? » (captures moinscher.lu) et GitHub Pages (captures Annuaire Pro Luxembourg), qui se renvoient l'un à l'autre ; le pied de page de l'annuaire pointe vers l'article Cloudflare.
 
 ## Accueil et référencement local (8 déc. 2026)
-- Accueil : titre « Être trouvé sur Google, sans jargon » avec dessin ordinateur + café ; 3 cartes (SEO, Référencement local, Contenus et présence en ligne) ; une phrase sur le GEO (pas de sigle AEO, pas de « référencement commercial / produit ») ; « Ce que nous avons construit » (Annuaire Pro Luxembourg, moinscher.lu, puis bouton « En voir plus » = `<details>` natif : texte sur les applications hébergées sur GitHub Pages et 3 cartes, Suivi trail, Minuteur d'intervalle, Montre de Vie, ajoutés le 9 déc. 2026 ; aperçus `apercu-*.jpg` 928×461 dans content/images/) ; 3 étapes ; foire aux questions en `<details>` ; bandeau de contact. Rester simple d'entretien : pas de vidéo, carrousel ni bibliothèque.
+- Accueil : titre « Être trouvé sur Google. Sans jargon. » avec trois téléphones ; 3 services avec démonstration (SEO, Référencement local, Contenus et présence en ligne) ; une phrase sur le GEO (pas de sigle AEO, pas de « référencement commercial / produit ») ; « Ce que nous avons construit » (Annuaire Pro Luxembourg, moinscher.lu, puis bouton « En voir plus » = `<details>` natif : texte sur les applications hébergées sur GitHub Pages et 3 cartes, Suivi trail, Minuteur d'intervalle, Montre de Vie, ajoutés le 9 déc. 2026 ; aperçus `apercu-*.jpg` 928×461 dans content/images/) ; 3 étapes ; foire aux questions en `<details>` ; bandeau de contact. Rester simple d'entretien : pas de vidéo, carrousel ni bibliothèque.
 - Haut de l'accueil (22 déc. 2026, demande de sébastien) : un seul bouton, « Tester mon site gratuitement » → /test-visibilite-ia-luxembourg/. Ne pas y remettre « Parlons de votre site », déjà dans le menu.
 - L'agence crée ou améliore les fiches Google (Google Business Profile) ; ne jamais garantir une place sur la carte.
 - Le texte fixe de la bio d'auteur (`BIO_FIXE`) ne parle plus de trail ni de course à pied.
 
 ## En-tête et téléphone (8 déc. 2026)
-- En-tête blanc : logo (content/images/logo-agence-rp-visibility.png, cliquable, alt « Agence R-P Visibility, référencement SEO au Luxembourg »), menu, bouton « Parlons de votre site », numéro fixe avec combiné SVG ; icône d'appel seule sur mobile.
+- En-tête flottant prune (29 déc. 2026) : logo clair (content/images/logo-agence-rp-visibility-clair.png, cliquable ; la version foncée sert aux données structurées et aux images de partage, alt « Agence R-P Visibility, référencement SEO au Luxembourg »), menu, bouton « Parlons de votre site », numéro fixe avec combiné SVG ; numéro visible aussi sur mobile, icône seule sous 370 px.
 - Numéro : fixe 26 33 11 04 (site.json), affiché en clair et cliquable partout. Il remplace le GSM : ne plus publier le GSM ni utiliser de bouton « Voir le numéro ».
 
 ## Phrases d'avertissement et hébergement (8 déc. 2026)
@@ -100,7 +103,7 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 - Hébergement : l'agence travaille avec GitHub Pages (Annuaire Pro Luxembourg) et Cloudflare (moinscher.lu) ; présenter le choix selon le projet, pas GitHub seul.
 
 ## Page Blog (8 déc. 2026)
-- Chaque article y apparaît en carte avec son illustration en vignette (`vignette()` dans build.py), titre et description ; deux colonnes, une sur mobile. D'où : tout article a un champ `image:`.
+- Chaque article y apparaît en carte avec son illustration en vignette (`vignette()` dans build.py), titre et description ; le plus récent en grand, puis deux colonnes, une sur mobile. D'où : tout article a un champ `image:`.
 - Classement (8 déc. 2026) : les plus récents en haut, d'après le champ d'en-tête `date: AAAA-MM-JJ` (obligatoire ; heure facultative pour départager deux articles du même jour).
 - Dates affichées (28 déc. 2026, demande de sébastien) : « Publié le … » et « Mis à jour le … » sous le titre de l'article et sur les cartes du blog (`dates_article()` dans build.py), reprises dans les données structurées BlogPosting. Champ facultatif `maj: AAAA-MM-JJ`, à changer seulement quand le contenu change vraiment (information ajoutée ou corrigée), pas pour un lien, une faute ou une mise en page.
 
@@ -113,5 +116,5 @@ Site vitrine statique (GitHub Pages, branche main, dossier /docs). Générateur 
 - Liens vers la page : pied de page, Services, test de visibilité IA, articles GEO et Search Console.
 
 ## Largeur des articles et colonne de droite (22 déc. 2026, demande de sébastien)
-- Comme sur l'annuaire : texte de 621,22 px et colonne de droite de 279 px (`.mise-article`), du titre à la bio, sur tous les articles. « À lire aussi » et l'encart audit restent en pleine largeur dessous. Une seule colonne sous 860 px : l'encart vient alors après la bio.
+- Comme sur l'annuaire : texte de 621,22 px et colonne de droite de 279 px (`.mise-article`), de l'illustration à la bio (le titre est dans la bande sombre depuis le 29 déc. 2026), sur tous les articles. « À lire aussi » et l'encart audit restent en pleine largeur dessous. Une seule colonne sous 860 px : l'encart vient alors après la bio.
 - La colonne porte l'encart de l'e-book (`encart_ebook()` dans build.py), qui mène à /ebook-seo-geo-luxembourg/ (`EBOOK_PAGE`), jamais directement à Payhip.

@@ -20,7 +20,7 @@ PIED_SERVICES = [("services", "Services"), ("site-vitrine", "Site vitrine"), ("l
 PIED = [("contact", "Contact"), ("blog", "Blog"), ("mentions-legales", "Mentions légales"), ("confidentialite", "Confidentialité")]
 e = html.escape
 import hashlib
-VERSION_JS = hashlib.md5(b"".join((RACINE / "assets" / f).read_bytes() for f in ("popup-ebook.js", "contact-audit.js", "test-ia.js"))).hexdigest()[:8]
+VERSION_JS = hashlib.md5(b"".join((RACINE / "assets" / f).read_bytes() for f in ("site.js", "popup-ebook.js", "contact-audit.js", "test-ia.js"))).hexdigest()[:8]
 VERSION_CSS = hashlib.md5((RACINE / "assets" / "style.css").read_bytes()).hexdigest()[:8]  # change à chaque modif du CSS : évite l'ancien CSS en cache
 BLOG_ACTIF = any(not f.name.startswith("_") for f in (RACINE / "content" / "articles").glob("*.html"))  # lien Blog visible seulement s'il y a des articles
 
@@ -157,7 +157,19 @@ def schema(nom):
     return f'<figure class="illu">{svg}</figure>'
 
 
+def demo(nom):
+    """Démonstration animée (téléphone, navigateur…) : {{demo:nom}} = content/demos/nom.html, qui peut en contenir une autre."""
+    return remplacer((RACINE / "content" / "demos" / f"{nom}.html").read_text(encoding="utf-8").strip())
+
+
+def tete(contenu):
+    """Haut de page sombre des pages intérieures (titre et introduction sur fond prune)."""
+    return ('<section class="tete"><div class="ondes" aria-hidden="true"><i></i><i></i><i></i></div>'
+            f'<div class="txt">{contenu}</div></section>')
+
+
 def remplacer(texte):
+    texte = re.sub(r"\{\{demo:([\w-]+)\}\}", lambda m: demo(m.group(1)), texte)
     texte = re.sub(r"\{\{icone:(\w+)\}\}", lambda m: icone(m.group(1)), texte)
     texte = re.sub(r"\{\{svg:([\w-]+)\}\}", lambda m: schema(m.group(1)), texte)
     return (texte.replace("{{base}}", BASE).replace("{{email}}", CFG["email"])
@@ -177,8 +189,6 @@ def telephone(classe="tel"):
     return (f'<a class="{classe}" href="tel:{num.replace(" ", "")}" aria-label="Appeler l\'agence au {court}">'
             f'{ICO_TEL}<span>{court}</span></a>')
 
-
-SCRIPT_PLX = """<script>(function(){var l=document.querySelectorAll('.plx-l');if(!l.length||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;var t=false;function m(){t=false;var y=window.scrollY||0;for(var i=0;i<l.length;i++){l[i].style.transform='translate3d(0,'+(y*l[i].getAttribute('data-vitesse')).toFixed(1)+'px,0)';}}window.addEventListener('scroll',function(){if(!t){t=true;requestAnimationFrame(m);}},{passive:true});})();</script>"""
 
 def formulaire():
     if not CFG.get("formspree"):
@@ -225,6 +235,7 @@ def encart_audit():
             f'<a class="btn ea-btn" href="{BASE}/contact/?audit=gratuit">Je veux mon audit gratuit</a></div></aside>')
 
 
+CLASSE_PAGE = ' class="wrap"'
 POPUP_EXCLUS = ("ebook-seo-geo-luxembourg", "contact", "mentions-legales", "confidentialite", "404")
 
 
@@ -249,8 +260,8 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False, imag
         robots = "noindex,nofollow"
     balise_robots = f'<meta name="robots" content="{robots}">\n' if robots else ""
     nav = "".join(f'<a href="{BASE}/{s}/">{n}</a>\n      ' for s, n in NAV if s != "blog" or BLOG_ACTIF)
-    pied = " ·\n    ".join(f'<a href="{BASE}/{s}/">{n}</a>' for s, n in PIED if s != "blog" or BLOG_ACTIF)
-    pied_services = " ·\n    ".join(f'<a href="{BASE}/{s}/">{n}</a>' for s, n in PIED_SERVICES
+    pied = "\n    ".join(f'<a href="{BASE}/{s}/">{n}</a>' for s, n in PIED if s != "blog" or BLOG_ACTIF)
+    pied_services = "\n    ".join(f'<a href="{BASE}/{s}/">{n}</a>' for s, n in PIED_SERVICES
                                     if s != "test-visibilite-ia-luxembourg" or CFG.get("test_ia"))
     if accueil:
         donnees = {"@context": "https://schema.org", "@type": "Organization", "name": NOM, "url": f"{URL}/",
@@ -278,12 +289,13 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False, imag
 <meta property="og:url" content="{canon}">
 {balises_partage(image, titre_complet)}
 <link rel="icon" type="image/svg+xml" href="{BASE}/favicon.svg">
+<link rel="preload" href="{BASE}/onest.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{BASE}/style.css?v={VERSION_CSS}">
 {jsonld}</head>
 <body>
 <header class="top">
-  <div class="wrap">
-    <a class="brand" href="{BASE}/"><img src="{BASE}/images/logo-agence-rp-visibility.png" alt="Agence R-P Visibility, référencement SEO au Luxembourg" width="239" height="60"></a>
+  <div class="w">
+    <a class="brand" href="{BASE}/"><img src="{BASE}/images/logo-agence-rp-visibility-clair.png" alt="Agence R-P Visibility, référencement SEO au Luxembourg" width="239" height="60"></a>
     <nav id="menu-principal">
       {nav.rstrip()}
       <a class="nav-cta" href="{BASE}/contact/">Parlons de votre site</a>
@@ -292,20 +304,20 @@ def page(chemin_url, titre, description, corps, robots=None, accueil=False, imag
     <button class="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="menu-principal"><span></span><span></span><span></span></button>
   </div>
 </header>
-<script>document.querySelector(".burger").addEventListener("click",function(){{var o=document.querySelector(".top").classList.toggle("ouvert");this.setAttribute("aria-expanded",o);this.setAttribute("aria-label",o?"Fermer le menu":"Ouvrir le menu");}});</script>
-<main class="wrap">
+<main{"" if accueil else CLASSE_PAGE}>
 {corps}
 </main>
 <footer class="foot">
-  <div class="wrap">
-    <p>{pied_services}</p>
-    <p>{pied}</p>
-    <p>{telephone("pied-tel")}</p>
-    <p><a class="pied-fb" href="{FACEBOOK_URL}" rel="me noopener">{ICO_FACEBOOK}Suivez-nous sur Facebook</a></p>
-    <p>Édité par {e(NOM)} · Luxembourg · © {CFG["annee"]}</p>
+  <div class="w">
+    <a class="pied-logo" href="{BASE}/"><img src="{BASE}/images/logo-agence-rp-visibility-clair.png" alt="{e(NOM)}, retour à l'accueil" width="191" height="48" loading="lazy"></a>
+    <p class="pied-l">{pied_services}</p>
+    <p class="pied-l">{pied}</p>
+    <p class="pied-c">{telephone("pied-tel")} <a class="pied-fb" href="{FACEBOOK_URL}" rel="me noopener">{ICO_FACEBOOK}Suivez-nous sur Facebook</a></p>
+    <p class="pied-n">Édité par {e(NOM)}, Luxembourg. © {CFG["annee"]}</p>
   </div>
 </footer>
-{SCRIPT_PLX if 'plx-l' in corps else ""}{popup}</body>
+<script src="{BASE}/site.js?v={VERSION_JS}" defer></script>
+{popup}</body>
 </html>
 '''
 
@@ -331,8 +343,17 @@ def liens_externes(contenu):
     return re.sub(r"<a\s[^>]*>", un_lien, contenu)
 
 
+def espaces(contenu):
+    """Espace insécable avant ? ! : ; » et après « dans le texte affiché : le signe ne passe jamais seul à la ligne."""
+    tete_html, corps = contenu.split("<body>", 1)
+    morceaux = re.split(r"(<(script|style|pre|code|textarea)\b.*?</\2>|<[^>]+>)", corps, flags=re.S)
+    for i in range(0, len(morceaux), 3):
+        morceaux[i] = re.sub(r"« ", "«\u00a0", re.sub(r" (?=[?!:;»])", "\u00a0", morceaux[i]))
+    return tete_html + "<body>" + "".join(m for i, m in enumerate(morceaux) if i % 3 != 2)
+
+
 def ecrire(chemin_url, contenu):
-    contenu = liens_externes(contenu)
+    contenu = espaces(liens_externes(contenu))
     dossier = SORTIE / chemin_url if chemin_url else SORTIE
     dossier.mkdir(parents=True, exist_ok=True)
     (dossier / "index.html").write_text(contenu, encoding="utf-8")
@@ -342,7 +363,7 @@ def main():
     if SORTIE.exists():
         shutil.rmtree(SORTIE)
     SORTIE.mkdir()
-    for f in ("style.css", "favicon.svg", "popup-ebook.js", "contact-audit.js", "test-ia.js"):
+    for f in ("style.css", "favicon.svg", "onest.woff2", "onest-LICENSE.txt", "site.js", "popup-ebook.js", "contact-audit.js", "test-ia.js"):
         shutil.copy(RACINE / "assets" / f, SORTIE / f)
     if (RACINE / "content" / "images").is_dir():  # captures d'écran et images des articles -> /images/
         shutil.copytree(RACINE / "content" / "images", SORTIE / "images")
@@ -359,7 +380,7 @@ def main():
         service = CFG.get("test_ia", "")
         if slug == "test-visibilite-ia-luxembourg" and not service:
             continue
-        encart = (f'<div class="a-carte a-carte-ia"><img class="a-ia" src="{BASE}/images/tete-ia.webp" alt="" width="260" height="285" loading="lazy"><h3>Votre site est-il lisible par les IA ?</h3><p>Un test technique gratuit, sans e-mail ni installation.</p><a class="a-lien a-lien-btn" href="{BASE}/test-visibilite-ia-luxembourg/">Faire le test gratuit →</a></div>'
+        encart = (f'<div class="a-carte a-carte-ia"><img class="a-ia" src="{BASE}/images/tete-ia.webp" alt="" width="260" height="285" loading="lazy"><h3>Votre site est-il lisible par les IA ?</h3><p>Un test technique gratuit, sans e-mail ni installation.</p><a class="btn" href="{BASE}/test-visibilite-ia-luxembourg/">Faire le test gratuit</a></div>'
                   if service else "")
         corps = corps.replace("{{encart_test_ia}}", encart).replace("{{test_ia}}", service).replace("{{version_js}}", VERSION_JS).replace("{{ebook}}", EBOOK_URL)
         ecrire(slug, page(slug, meta["titre"], meta["description"], remplacer(corps), robots, accueil=(slug == ""), image=meta.get("partage")))
@@ -375,19 +396,19 @@ def main():
         articles.append((fichier.stem, meta, corps))
     articles.sort(key=lambda a: a[1]["date"], reverse=True)  # les plus récents en haut
     if articles:
-        liste = '<div class="blog-liste">' + "\n".join(
+        liste = '<div class="blog-liste une">' + "\n".join(
             f'<article class="carte-art">{vignette(m)}<h2><a href="{BASE}/blog/{s}/">{e(m["titre"])}</a></h2>{dates_article(m)}<p>{e(m["description"])}</p></article>'
             for s, m, _ in articles) + "</div>"
     else:
         liste = '<p class="card">Aucun article pour le moment.</p>'
     ecrire("blog", page("blog", "Blog", "Articles de l'Agence R-P Visibility sur le référencement et la visibilité en ligne.",
-                        f"<h1>Blog</h1>\n<div class=\"encart\"><p>Des articles sur le référencement et la visibilité en ligne : essais, guides et consignes des moteurs expliquées simplement. Les sources sont indiquées en fin d'article.</p></div>\n{liste}", None if articles else "noindex,follow"))
+                        tete("<h1>Blog</h1><p>Des articles sur le référencement et la visibilité en ligne : essais, guides et consignes des moteurs expliquées simplement. Les sources sont indiquées en fin d'article.</p>") + "\n" + liste, None if articles else "noindex,follow"))
     if articles:
         indexables.append("blog")
     for slug, meta, corps in articles:
         chemin = f"blog/{slug}"
         ecrire(chemin, page(chemin, meta["titre"], meta["description"],
-                            f'{fil_ariane(meta["titre"])}\n<div class="mise-article"><div class="col-texte">\n<h1>{e(meta["titre"])}</h1>\n{dates_article(meta)}\n{illustration(meta)}\n{en_bref(meta)}\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}\n</div>\n{encart_ebook()}</div>\n{a_lire_aussi(slug, meta, articles)}\n{encart_audit()}',
+                            tete(f'{fil_ariane(meta["titre"])}\n<h1>{e(meta["titre"])}</h1>\n{dates_article(meta)}') + f'\n<div class="mise-article"><div class="col-texte">\n{illustration(meta)}\n{en_bref(meta)}\n{remplacer(corps)}\n{bio_auteur(meta.get("bio"))}\n</div>\n{encart_ebook()}</div>\n{a_lire_aussi(slug, meta, articles)}\n{encart_audit()}',
                             image=meta.get("image"), jsonld=donnees_article(chemin, meta)))
         indexables.append(chemin)
 
@@ -395,17 +416,17 @@ def main():
     svg404 = (
         '<svg viewBox="0 0 520 220" role="img" aria-labelledby="e4-t e4-d"><title id="e4-t">Erreur 404</title>'
         '<desc id="e4-d">Les chiffres 4, 0 et 4. Le 0 est une loupe qui cherche en vain, avec un point d\'interrogation à l\'intérieur.</desc>'
-        '<g font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="170" fill="#6b3f87">'
+        '<g font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="170" fill="#ffb86b">'
         '<text x="30" y="170">4</text><text x="370" y="170">4</text></g>'
-        '<circle cx="260" cy="104" r="62" fill="#f6f0f9" stroke="#6b3f87" stroke-width="14"/>'
-        '<path d="M306 150 L350 196" stroke="#6b3f87" stroke-width="18" stroke-linecap="round"/>'
-        '<text x="260" y="128" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="76" fill="#6b3f87">?</text>'
+        '<circle cx="260" cy="104" r="62" fill="#2e1a3d" stroke="#fff" stroke-width="14"/>'
+        '<path d="M306 150 L350 196" stroke="#fff" stroke-width="18" stroke-linecap="round"/>'
+        '<text x="260" y="128" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="76" fill="#fff">?</text>'
         '<circle cx="222" cy="86" r="5" fill="#12372a" fill-opacity="0"/></svg>')
     liens404 = [("", "Retour à l'accueil", True), ("/services/", "Voir les services", False),
                 ("/site-vitrine/", "Site vitrine sans abonnement", False), ("/contact/", "Nous écrire", False)]
     boutons404 = " ".join(f'<a class="btn{"" if p else " btn-sec"}" href="{BASE}{u or "/"}">{t}</a>' for u, t, p in liens404)
     corps404 = (
-        '<section class="e404"><div class="e404-svg">' + svg404 + '</div>'
+        '<section class="tete e404"><div class="ondes" aria-hidden="true"><i></i><i></i><i></i></div><div class="e404-svg">' + svg404 + '</div>'
         '<h1>Oups, cette page a fait l\'école buissonnière</h1>'
         '<p class="lead">Elle n\'existe pas, ou plus. Nous l\'avons cherchée partout, y compris sous le canapé. '
         'Même un bon référencement ne retrouve pas une page qui n\'existe pas.</p>'
@@ -416,8 +437,8 @@ def main():
         '<script>(function(){var a=document.getElementById("e404-auto"),n=document.getElementById("e404-n"),s=document.getElementById("e404-stop");'
         'if(!a||!n||!s)return;var t=15;a.hidden=false;var h=setInterval(function(){t--;n.textContent=t;if(t<=0){clearInterval(h);location.replace("' + (BASE or "") + '/");}},1000);'
         's.addEventListener("click",function(){clearInterval(h);a.hidden=true;});})();</script>')
-    (SORTIE / "404.html").write_text(page("404", "Page introuvable", "Cette page n'existe pas.", corps404,
-        "noindex,follow"), encoding="utf-8")
+    (SORTIE / "404.html").write_text(espaces(page("404", "Page introuvable", "Cette page n'existe pas.", corps404,
+        "noindex,follow")), encoding="utf-8")
 
     # robots.txt et sitemap.xml
     if INDEXABLE:
