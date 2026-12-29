@@ -385,6 +385,7 @@ table.comp tbody th { width: 22%; background: var(--pale); }
 .col-texte :is(p, li) { overflow-wrap: break-word; }
 .illu { margin: 0 0 28px; padding: 18px 22px; border-radius: 26px; background: var(--pale); }
 .illu svg { display: block; width: 100%; height: auto; }
+pre { margin: 18px 0; padding: 14px 18px; background: var(--pale); border-radius: 14px; overflow-x: auto; }
 .capture { margin: 30px 0; }
 .capture img { display: block; width: 100%; height: auto; border-radius: 16px; box-shadow: 0 0 0 1px var(--bord), var(--ombre); }
 .capture figcaption { margin-top: 14px; color: var(--gris); font-size: .93rem; }

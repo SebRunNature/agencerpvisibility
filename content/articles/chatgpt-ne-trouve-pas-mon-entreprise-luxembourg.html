@@ -1,0 +1,102 @@
+date: 2026-12-30
+titre: ChatGPT ne trouve pas mon entreprise : que faire ?
+description: ChatGPT ne cite pas votre entreprise ? Ce que vous pouvez corriger vous-même, et mon essai de la fiche d'entreprise ChatGPT depuis le Luxembourg.
+bio: J'ai essayé de créer la fiche de mon agence dans ChatGPT avant d'écrire cet article.
+question: Pourquoi ChatGPT ne connaît-il pas mon entreprise ?
+bref: Souvent parce qu'il trouve peu de choses sur elle, ou parce qu'il ne peut pas lire son site. Commencez par votre site et vos coordonnées en ligne. Depuis novembre 2026, vous pouvez aussi demander une fiche d'entreprise dans ChatGPT. J'ai essayé depuis le Luxembourg : la mienne est restée en brouillon.
+image: chatgpt-ne-trouve-pas
+voir: recherche-ia-geo-ce-que-google-demande, annuaires-entreprises-luxembourg, soumettre-site-brave-search-extension-chrome
+---
+<p>Vous avez demandé à ChatGPT de vous conseiller une entreprise de votre métier, dans votre ville. Il en cite trois, et pas la vôtre. C'est vexant, mais ça se comprend, et une partie est entre vos mains.</p>
+
+<h2>Commencez par poser la bonne question</h2>
+<p>Ouvrez une nouvelle conversation et faites deux essais :</p>
+<ol>
+  <li><strong>Avec votre nom :</strong> « Que sais-tu de [votre entreprise], à [votre ville] ? »</li>
+  <li><strong>Sans votre nom :</strong> « Peux-tu me conseiller un électricien à Mersch ? », avec votre métier et votre ville.</li>
+</ol>
+<p>Le premier essai montre s'il vous connaît, et si ce qu'il dit est juste. Le second montre s'il pense à vous. Regardez aussi les sites qu'il cite : ce sont eux qu'il a lus. Les réponses changent d'une fois à l'autre, donc refaites l'essai un autre jour avant de conclure.</p>
+
+<h2>Pourquoi il ne vous trouve pas</h2>
+<ul>
+  <li><strong>Il ne peut pas lire votre site.</strong> ChatGPT envoie un robot, OAI-SearchBot. Si votre site le bloque, <a href="https://developers.openai.com/api/docs/bots" rel="noopener">OpenAI indique</a> que vos pages ne seront pas montrées dans ses réponses de recherche.</li>
+  <li><strong>Il trouve trop peu d'informations.</strong> Pas de site, une seule page, ou un métier et une ville écrits nulle part.</li>
+  <li><strong>Vos coordonnées se contredisent.</strong> Une ancienne adresse ici, un autre numéro là.</li>
+  <li><strong>Une autre entreprise porte presque votre nom.</strong> Ça m'est arrivé, j'y viens.</li>
+</ul>
+
+<h2>Ce que vous pouvez corriger vous-même</h2>
+<ol>
+  <li><strong>Vérifiez que votre site est lisible.</strong> Le <a href="{{base}}/test-visibilite-ia-luxembourg/">test de visibilité IA de l'agence</a> regarde si les robots peuvent entrer. Il est gratuit, sans rien à installer ni e-mail à donner.</li>
+  <li><strong>Écrivez l'évidence.</strong> Votre métier, votre ville et vos services, en toutes lettres, sur la page d'accueil. Une image avec du texte dessus ne suffit pas.</li>
+  <li><strong>Mettez les mêmes coordonnées partout :</strong> votre site, votre fiche Google et les annuaires. J'ai comparé les <a href="{{base}}/blog/annuaires-entreprises-luxembourg/">annuaires d'entreprises du Luxembourg</a>, dont Annuaire Pro Luxembourg, que l'agence édite.</li>
+</ol>
+
+<h3>Le fichier robots.txt : la porte d'entrée</h3>
+<p>Ce petit fichier dit aux robots où ils ont le droit d'aller. Pour voir le vôtre, tapez l'adresse de votre site suivie de <code>/robots.txt</code>. S'il contient ces deux lignes, ChatGPT est prié de rester dehors :</p>
+<pre><code>User-agent: OAI-SearchBot
+Disallow: /</code></pre>
+<p>Regardez aussi s'il y a <code>Disallow: /</code> sous <code>User-agent: *</code> : l'étoile veut dire « tous les robots », et le bloc s'adresse alors à ceux qui n'ont pas le leur. Pour laisser entrer celui de ChatGPT, il suffit d'écrire :</p>
+<pre><code>User-agent: OAI-SearchBot
+Allow: /</code></pre>
+<p>Ne le confondez pas avec GPTBot, l'autre robot d'OpenAI. Celui-là collecte des pages qui peuvent servir à entraîner ses modèles. <a href="https://developers.openai.com/api/docs/bots" rel="noopener">Les deux réglages sont indépendants</a> : vous pouvez refuser l'entraînement et rester visible dans la recherche de ChatGPT. Après un changement, comptez environ 24 heures.</p>
+<p>Si votre fichier est en ordre et que le robot reste dehors, demandez à votre hébergeur si une protection contre les robots est active.</p>
+
+<h3>Vos coordonnées, aussi dans le code</h3>
+<p>Votre nom, votre téléphone et votre adresse doivent d'abord être écrits sur la page, en texte. On peut ensuite les répéter dans le code, dans un petit bloc que les visiteurs ne voient pas : les « données structurées ». C'est une carte de visite pour les robots. Google s'en sert pour <a href="https://developers.google.com/search/docs/appearance/structured-data/local-business" rel="noopener">mieux comprendre une entreprise</a>. OpenAI ne dit pas que ChatGPT en a besoin : c'est un plus, pas une clé magique.</p>
+<p>Demandez à la personne qui gère votre site d'y mettre :</p>
+<ul>
+  <li>le nom exact de l'entreprise et l'adresse du site ;</li>
+  <li>le téléphone, avec l'indicatif +352 ;</li>
+  <li>l'adresse et les horaires, si vous recevez du public ;</li>
+  <li>une fourchette de prix, seulement si vos prix sont affichés sur le site.</li>
+</ul>
+<p>Le code doit dire la même chose que la page. Un prix dans le code et un autre à l'écran, c'est pire que pas de prix du tout.</p>
+
+<h2>La fiche d'entreprise dans ChatGPT : mon essai</h2>
+<p>Le 10 novembre 2026, OpenAI a lancé en bêta les <a href="https://openai.com/fr-FR/index/introducing-businesses-chatgpt/" rel="noopener">profils d'entreprise dans ChatGPT</a>. L'endroit où on les gère s'appelle Business Hub. J'ai voulu créer la fiche de mon agence le 29 décembre. Voici comment ça s'est passé.</p>
+
+<h3>Premier piège : ce n'était pas mon entreprise</h3>
+<p>J'ai tapé l'adresse de mon site dans la recherche. ChatGPT m'a proposé une autre entreprise, et je ne l'ai pas vu tout de suite.</p>
+<figure class="capture"><img src="{{base}}/images/chatgpt-fiche-recherche.jpg" alt="Recherche de l'adresse agence-r-p-visibility.eu dans ChatGPT : le résultat proposé est une autre agence, dont le nom est masqué" width="585" height="270" loading="lazy"><figcaption>Mon adresse en haut, une autre agence en dessous (nom masqué).</figcaption></figure>
+<p>Pour prouver que l'entreprise est à moi, ChatGPT m'a demandé d'ajouter un petit code chez EuroDNS, là où j'ai acheté mon nom de domaine. Je l'ai fait, et la vérification a échoué. L'explication était sous mes yeux : l'écran affichait l'adresse du site d'une autre agence, au nom très proche du mien.</p>
+<figure class="capture"><img src="{{base}}/images/chatgpt-fiche-mauvais-domaine.jpg" alt="Écran de ChatGPT demandant d'ajouter un enregistrement TXT, avec le domaine d'une autre agence, masqué" width="525" height="466" loading="lazy"><figcaption>L'adresse à lire est dans le titre, en gros. Je l'ai masquée, car ce n'était pas la mienne.</figcaption></figure>
+<p><strong>Avant de vérifier quoi que ce soit, lisez l'adresse du site affichée.</strong> Si ce n'est pas la vôtre, revenez en arrière et créez une nouvelle fiche avec l'adresse de votre site.</p>
+<figure class="capture"><img src="{{base}}/images/chatgpt-fiche-import-site.jpg" alt="Écran de ChatGPT où l'on saisit l'adresse de son site pour importer les informations de l'entreprise" width="595" height="270" loading="lazy"><figcaption>Cette fois, c'est bien mon site.</figcaption></figure>
+
+<h3>Trois façons de prouver que le site est à vous</h3>
+<figure class="capture"><img src="{{base}}/images/chatgpt-fiche-verification.jpg" alt="Les trois méthodes de vérification proposées par ChatGPT : balise HTML, fichier HTML, enregistrement DNS" width="600" height="435" loading="lazy"><figcaption>Les trois méthodes proposées.</figcaption></figure>
+<ul>
+  <li><strong>Une balise HTML :</strong> une ligne à coller dans le code de la page d'accueil.</li>
+  <li><strong>Un fichier HTML :</strong> à déposer sur votre site.</li>
+  <li><strong>Un enregistrement DNS :</strong> une ligne à ajouter là où vous avez acheté votre nom de domaine. C'est ce que j'ai choisi, parce qu'on ne touche pas au site.</li>
+</ul>
+<figure class="capture"><img src="{{base}}/images/chatgpt-fiche-ligne-dns.jpg" alt="Ligne TXT ajoutée chez EuroDNS, avec le code de vérification masqué" width="660" height="150" loading="lazy"><figcaption>La ligne ajoutée chez EuroDNS. Le code est masqué : le vôtre ne regarde que vous.</figcaption></figure>
+<p>Le changement n'est pas toujours visible tout de suite. Attendez un peu avant de recommencer.</p>
+
+<h3>Le questionnaire, pensé pour tout le monde</h3>
+<ul>
+  <li><strong>La catégorie :</strong> je n'ai trouvé ni « référencement » ni « agence web ». J'ai pris « Agence de marketing ».</li>
+  <li><strong>Les photos :</strong> il en faut trois. Avec une seule, on ne peut que continuer sans photo. Préparez-les avant, au format 600 × 600 pixels par exemple.</li>
+  <li><strong>La livraison et les retours :</strong> ChatGPT demande quelles options vous proposez. Pour une agence, la question est vite réglée : je ne livre rien, et on ne me renvoie rien.</li>
+</ul>
+<figure class="capture" style="max-width:434px;margin-left:auto;margin-right:auto"><img src="{{base}}/images/chatgpt-fiche-apercu.jpg" alt="Aperçu de la fiche de l'agence dans ChatGPT, avec les images de 600 × 600 pixels" width="434" height="428" loading="lazy"><figcaption>L'aperçu de ma fiche. Dans le champ du nom, j'ai laissé l'adresse du site : mettez plutôt le nom de votre entreprise.</figcaption></figure>
+
+<h3>Là où je me suis arrêté</h3>
+<figure class="capture"><img src="{{base}}/images/chatgpt-fiche-brouillon.jpg" alt="Message de ChatGPT : le profil est créé, mais enregistré comme brouillon" width="540" height="292" loading="lazy"><figcaption>Une belle coche bleue, puis le mot « brouillon » en dessous.</figcaption></figure>
+<p>Mon profil est enregistré, mais en brouillon. Pour aller plus loin, il faut faire vérifier son identité et son entreprise. On m'a demandé un numéro de TVA, et je n'en ai pas. J'ai pourtant une autorisation d'établissement.</p>
+<figure class="capture"><img src="{{base}}/images/chatgpt-fiche-identite.jpg" alt="Vue d'ensemble de la fiche, marquée Brouillon, avec une demande de vérification d'identité" width="785" height="240" loading="lazy"><figcaption>La dernière étape : vérifier son identité avec une pièce officielle.</figcaption></figure>
+<p>Je ne suis pas le seul : <a href="https://www.velut.ai/en/blog/ai-visibility/claim-your-business-in-chatgpt" rel="noopener">un indépendant raconte le même blocage</a>, réglé au deuxième essai avec un certificat de l'administration fiscale. Si vous avez un numéro de TVA, vous irez peut-être plus loin que moi.</p>
+
+<h2>Faut-il s'en occuper maintenant ?</h2>
+<p>Si vous avez une demi-heure et un numéro de TVA, essayez. Sinon, commencez par votre site et vos coordonnées. Même avec une fiche, <a href="https://www.journaldunet.com/seo/1560645-chatgpt-a-sa-fiche-d-entreprise-ce-que-business-hub-change-vraiment/" rel="noopener">ChatGPT peut continuer à utiliser d'autres sources</a>, et la fiche ne garantit pas d'être recommandé. Votre site, lui, sert aussi à Google et à vos clients.</p>
+<p>Je mettrai cet article à jour si ma fiche finit par passer. Et si la vôtre est passée du premier coup, <a href="{{base}}/contact/">racontez-moi</a>, je suis curieux.</p>
+
+<h2>Sources</h2>
+<ul>
+  <li><a href="https://openai.com/fr-FR/index/introducing-businesses-chatgpt/" rel="noopener">Présentation des entreprises dans ChatGPT</a>, OpenAI, 10 novembre 2026.</li>
+  <li><a href="https://developers.openai.com/api/docs/bots" rel="noopener">Les robots d'OpenAI</a>, OpenAI.</li>
+  <li><a href="https://developers.google.com/search/docs/appearance/structured-data/local-business" rel="noopener">Données structurées pour une entreprise locale</a>, Google.</li>
+  <li><a href="https://www.journaldunet.com/seo/1560645-chatgpt-a-sa-fiche-d-entreprise-ce-que-business-hub-change-vraiment/" rel="noopener">ChatGPT a sa fiche d'entreprise : ce que Business Hub change vraiment</a>, Journal du Net, 21 décembre 2026.</li>
+  <li><a href="https://www.velut.ai/en/blog/ai-visibility/claim-your-business-in-chatgpt" rel="noopener">Claim your business in ChatGPT</a>, Velut.</li>
+</ul>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" role="img" aria-labelledby="cg-t cg-d"><title id="cg-t">Une entreprise absente de la réponse d'une IA</title><desc id="cg-d">Une bulle de conversation liste trois entreprises ; à côté, une boutique attend sous une loupe, reliée par des pointillés.</desc>
+<rect width="640" height="240" rx="16" fill="#f6f0f9"/>
+<path d="M72 36h226a16 16 0 0 1 16 16v118a16 16 0 0 1-16 16H136l-34 28v-28H72a16 16 0 0 1-16-16V52a16 16 0 0 1 16-16z" fill="#fff" stroke="#6b3f87" stroke-width="4" stroke-linejoin="round"/>
+<g fill="#6b3f87"><circle cx="88" cy="72" r="10"/><circle cx="88" cy="111" r="10"/><circle cx="88" cy="150" r="10"/></g>
+<g fill="#dcc9e6"><rect x="110" y="67" width="172" height="10" rx="5"/><rect x="110" y="106" width="140" height="10" rx="5"/><rect x="110" y="145" width="158" height="10" rx="5"/></g>
+<path d="M332 112h66" stroke="#8e5ba8" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 14"/>
+<g stroke="#6b3f87" stroke-width="4" stroke-linejoin="round"><path d="M430 104h128v92H430z" fill="#fff"/><path d="M430 60h128l16 44H414z" fill="#dcc9e6"/><path d="M452 196v-58h34v58" fill="#f6f0f9"/><path d="M504 138h36v30h-36z" fill="#f6f0f9"/></g>
+<circle cx="548" cy="138" r="38" fill="#fff" fill-opacity=".75" stroke="#6b3f87" stroke-width="7"/><path d="M576 166l28 28" stroke="#6b3f87" stroke-width="11" stroke-linecap="round"/>
+<path d="M537 128a11 11 0 1 1 16 10c-4 2-5 4-5 8" fill="none" stroke="#6b3f87" stroke-width="5" stroke-linecap="round"/><circle cx="548" cy="156" r="3.5" fill="#6b3f87"/>
+</svg>
